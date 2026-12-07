@@ -2,7 +2,7 @@
 
 What we are working on, what comes next, and where you can help.
 
-Updated: 2026-11-02
+Updated: 2026-12-07
 
 Dungeon Settlers Modded is made of three repos. Each item below is listed once, in the repo that does the work:
 
@@ -20,6 +20,7 @@ Dungeon Settlers Modded is made of three repos. Each item below is listed once, 
 
 ## Done
 
+- **0.1.51 (2026-12-07, kit v0.1.33).** Synced shared code with Multiplayer (including the ground-loot recovery fix), fixed Windows web requests, and hardened JSON and save handling.
 - **0.1.50 (2026-11-02, kit v0.1.32).** Unit and team names with quotes, accents written as codes (like \u00ef) or emoji now show as written in My Units, on the Test Fights squad cards, in Bring Units, World Units and the Gallery.
 - **0.1.49 (2026-11-02, kit v0.1.31).** Test Fights shows a card for each unit of the squad: portrait, in-game look, name and level. "Bring Buffs and Effects from the Save" is on by default. A new Advanced switch, "Start Next to the Scarecrow", puts each unit on its own tile next to the scarecrow in a DPS Check. The DPS meter keeps every unit and monster apart in big fights.
 - **0.1.48 (2026-11-02, kit v0.1.30).** Test Fights keep all your choices, also after a restart, and every section folds. A new Advanced section: Time of Day (day by default), Weather (clear by default) and a DPS Meter switch for Custom and Boss fights. Test units start with Auto Skill off. "Open in Wiki Builder" sends your world's units to the wiki's Character Builder. The DPS meter shows every unit, keeps its size when you fold it, and in a DPS Check every unit first gets a move order toward the scarecrow.

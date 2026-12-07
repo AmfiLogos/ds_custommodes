@@ -4,6 +4,12 @@ What changed in each version, newest first. Downloads: the GitHub releases of th
 
 ## Units Laboratory (custom-modes)
 
+### 0.1.51 (2026-12-07)
+
+- Synced shared code with the Multiplayer mod, including the Foreign Expedition ground-loot fix so items dropped on the ground come home properly.
+- Windows: fixed web requests for the Wiki Build Gallery and Test Fights when host names contain non-ASCII characters.
+- Hardened save and JSON handling against out-of-memory and malformed data edge cases.
+
 ### 0.1.50 (2026-11-02)
 
 My Units:
