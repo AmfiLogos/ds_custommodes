@@ -1,7 +1,11 @@
 /* pvp_wiki - DS wiki builder team link decoder (see pvp_wiki.h). */
 #include "pvp_wiki.h"
 #include "pvp_wiki_tables.h"
+#if __has_include("i18n/ds_i18n.h")
 #include "i18n/ds_i18n.h"
+#else
+#include "ds_i18n.h"
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -236,7 +240,11 @@ uint64_t wk_hash(const wk_build *b, int n) {
 }
 
 /* ---- builder JSON build -> wk_build (dsbEncBuild's packing; see pvp_wiki.h) */
+#if __has_include("fe/fe_json.h")
 #include "fe/fe_json.h"
+#else
+#include "fe_json.h"
+#endif
 #include <math.h>
 static int key_ix(const char *const *tab, int n, const jv *v) {
     if (!v || v->t != JN_STR) return -1;

@@ -61,7 +61,8 @@ static int run_script(sg_engine *e, const char *src, size_t n, const char *name,
 
 /* ---- natives for sg_prelude.js */
 static JSValue js_template(JSContext *c, JSValueConst this_val, int argc, JSValueConst *argv) {
-    (void)this_val; (void)argc;
+    (void)this_val;
+    if (argc < 1) return JS_ThrowTypeError(c, "template requires a filename");
     sg_engine *e = JS_GetContextOpaque(c);
     const char *file = JS_ToCString(c, argv[0]);
     if (!file) return JS_EXCEPTION;
@@ -75,8 +76,10 @@ static JSValue js_template(JSContext *c, JSValueConst this_val, int argc, JSValu
 }
 
 unsigned char *sg_inflate_raw(const unsigned char *in, size_t n, size_t *out_n) {
+    if (n > (64u << 20)) return NULL;
     size_t cap = n * 4 + 1024;
-    for (int k = 0; k < 8; k++, cap *= 4) {
+    if (cap > (64u << 20)) cap = (64u << 20);
+    for (int k = 0; k < 8; k++) {
         unsigned char *o = malloc(cap);
         if (!o) return NULL;
         unsigned int dl = (unsigned int)cap;
@@ -84,18 +87,21 @@ unsigned char *sg_inflate_raw(const unsigned char *in, size_t n, size_t *out_n) 
         if (r == TINF_OK) { *out_n = dl; return o; }
         free(o);
         if (r != TINF_BUF_ERROR) return NULL;
-        if (cap > (64u << 20)) return NULL;
+        if (cap >= (64u << 20)) return NULL;
+        cap = cap > (16u << 20) ? (64u << 20) : cap * 4;
     }
     return NULL;
 }
 
 static JSValue js_inflate(JSContext *c, JSValueConst this_val, int argc, JSValueConst *argv) {
-    (void)this_val; (void)argc;
+    (void)this_val;
+    if (argc < 1) return JS_ThrowTypeError(c, "inflate requires an argument");
     /* latin1 in -> latin1 out (one char per byte); links are small */
     uint32_t len;
     JSValue lv = JS_GetPropertyStr(c, argv[0], "length");
     if (JS_ToUint32(c, &len, lv)) { JS_FreeValue(c, lv); return JS_EXCEPTION; }
     JS_FreeValue(c, lv);
+    if (len > (64u << 20)) return JS_ThrowRangeError(c, "inflate input too large");
     unsigned char *in = malloc(len ? len : 1);
     if (!in) return JS_ThrowOutOfMemory(c);
     JSValue code_at = JS_GetPropertyStr(c, argv[0], "charCodeAt");
@@ -109,6 +115,7 @@ static JSValue js_inflate(JSContext *c, JSValueConst this_val, int argc, JSValue
     unsigned char *out = sg_inflate_raw(in, len, &on);
     free(in);
     if (!out) return JS_ThrowTypeError(c, "Decompression failed");
+    if (on > (64u << 20)) { free(out); return JS_ThrowRangeError(c, "inflate output too large"); }
     /* bytes -> JS string of code units 0..255: build through a UTF-8 encoding of each byte */
     char *u8 = malloc(on * 2 + 1); size_t k = 0;
     if (!u8) { free(out); return JS_ThrowOutOfMemory(c); }

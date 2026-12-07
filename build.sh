@@ -11,6 +11,7 @@
 #      MP_GAME  = Windows only: the game files + dump folder win/25846389 the Windows build reads (never in git;
 #                 default $MP_REPO/win/25846389). Needs ~/tools/llvm-mingw.
 set -e; H="${0:A:h}"; cd "$H"; WHAT=${1:-all}
+python3 $H/tools/check_shared_sync.py > /dev/null || { python3 $H/tools/check_shared_sync.py >&2; exit 1; }
 MP_REPO=${MP_REPO:-$H/build/ds_multiplayer}
 [[ -d $MP_REPO/.git ]] || git clone -q https://github.com/AmfiLogos/ds_multiplayer $MP_REPO
 PIN=${MP_PIN:-$(head -1 mp_pin.txt)}

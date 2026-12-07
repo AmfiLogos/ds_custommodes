@@ -51,3 +51,7 @@ int  mu_save_bar_order(const char *save_path, char (*out)[40], int max, char *er
 /* The save files of a folder, newest first (the fe_game.c fe_list_saves name filter: *.json, not mp_sync*, MPFE_*,
  * *SaveHeaderCache*). out[i] = full path. No file is parsed here. Returns the count (0 when the folder is missing). */
 int  mu_save_files(const char *dir, char (*out)[1024], int max);
+
+/* E3: a builder unit (Units Laboratory My Units / Unit Builder, pb_entry) carries its folded conditional passives in its
+ * permanent stats; pvp_game.c then skips that skill's live grant (no double bonus). 1 = folded (stat = its stat name). */
+int  mu_folded_skill(const char *key, char *stat, size_t n);

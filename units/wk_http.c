@@ -22,8 +22,11 @@ static int win_get(const char *url, int timeout_ms, int *status, char *loc, size
     if (strncmp(url, "https://", 8)) { snprintf(err, errn, "%s", TR("https only")); return -1; }
     const char *h = url + 8, *p = strchr(h, '/'); if (!p) p = h + strlen(h);
     wchar_t host[256], path[2048];
-    MultiByteToWideChar(CP_UTF8, 0, h, (int)(p - h), host, 255); host[p - h < 255 ? p - h : 255] = 0;
-    if (!MultiByteToWideChar(CP_UTF8, 0, *p ? p : "/", -1, path, 2047)) { snprintf(err, errn, "%s", TR("bad url")); return -1; }
+    int hl = (int)(p - h);
+    int wn = hl > 0 ? MultiByteToWideChar(CP_UTF8, 0, h, hl, host, 255) : 0;
+    if (wn <= 0 || wn >= 256) { snprintf(err, errn, "%s", TR("bad url")); return -1; }
+    host[wn] = 0;
+    if (!MultiByteToWideChar(CP_UTF8, 0, *p ? p : "/", -1, path, 2048)) { snprintf(err, errn, "%s", TR("bad url")); return -1; }
     int rc = -1; HINTERNET s = NULL, c = NULL, r = NULL;
     s = WinHttpOpen(L"DungeonSettlersMod/1", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!s) s = WinHttpOpen(L"DungeonSettlersMod/1", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);

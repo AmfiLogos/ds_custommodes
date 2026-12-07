@@ -27,13 +27,21 @@ int mu_builder_present(void);
 
 const DSLUi *mu_kit(void);
 const DSLHost *mu_host(void);
-void mu_ui_init(const DSLHost *host, DSLPlugin *self);    /* cm_units_init */
+DSLPlugin *mu_plugin(void);
+void mu_ui_init(const DSLHost *host, DSLPlugin *self);    /* cm_units_init / mp_cards_host */
 void mu_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 
 /* the game's UI scale (Settings > UI scale), 1 when unknown. KIT-SCALE: our windows apply it themselves (mu_shell_open,
    mu_centre_scaled, gallery win_size: fit 0 / fit 1 and the 40-unit margin the kit's scale_follow has not). The kit's
    scale is opt-in per window (dsl_scale_follow, kit bdcb603): never call it on these windows (it would scale them twice) */
 float mu_ui_scale(void);
+int mu_ui_scale_set(float v);                                /* test only: UIScaleManager.SetScale (the Settings slider) */
+/* M7: screen rect (pixels, y up: x0, y0, x1, y1) of a shown widget on an overlay canvas; 1 = shown. hit: the point is on it */
+int mu_ui_screen_rect(DSLObj rt, float r[4]);
+int mu_ui_screen_hit(DSLObj rt, float x, float y);
+int mu_ui_canvas_order(DSLObj rt);                           /* test: sorting order of its nearest Canvas, -1 = none */
+/* plain window: a panel centred on the kit's screen layer, w x h clamped to the layer minus a margin. title in Cinzel. */
+DSLObj mu_window(const char *title, float want_w, float want_h, float *w, float *h);
 /* the one window of Units Laboratory (owner 2026-10-25, UX review U1 / U5): My Units, the Unit Builder, the Wiki Build
    Gallery and Test Fights are the kit's window template (dsl_window_std DSL_WIN_MODAL, owner rule "existing places move onto
    the template"): a dim backdrop over the whole screen that takes every click, the window centred, the header (the title in
@@ -106,14 +114,22 @@ float  mu_card_h(int flags);                   /* the card's height for these fl
 const char *mu_card_teams_shown(void);
 const char *mu_card_note_shown(void);
 DSLObj mu_card_note_obj(void);                /* the last card's note holder (it takes the hover), NULL none */
+/* compact card for the Bring Units window (owner 2026-10-20: "about 8 units at once instead of 3"): one row of
+   MU_CARD_CH: face, name, "Lv n  race / background / weapon", then two icon rows (worn items | skill bar; branches |
+   milestones | passives | inscriptions | soul stones | traits), "+N" when a row is full. No in-game character picture. */
+#define MU_CARD_CH 58.f
+DSLObj mu_card_draw_compact(DSLObj parent, float x, float y, float w, const mu_card *c, const char *name, int level,
+                            const char *portrait_key, const char *const *bar, int nbar);
 
-/* frame tick: fn runs on the game's main thread between frames every ~ms while registered (mu_clip.c, OS timer) */
+/* frame tick: fn runs on the game's main thread between frames every ~ms while registered (mu_clip.c / mu_timer.c, OS timer) */
 int  mu_tick_add(void (*fn)(void));
 void mu_tick_remove(void (*fn)(void));
-int  mu_os_timer(void (*fn)(void), int ms);               /* mu_clip.c: the OS main-thread timer behind mu_tick */
+int  mu_os_timer(void (*fn)(void), int ms);               /* mu_clip.c / mu_timer.c: the OS main-thread timer behind mu_tick */
 
 /* test support (overflow test): every text / icon drawn into cards since the last reset, with its card */
 typedef struct mu_drawn { DSLObj o; int card, is_text; } mu_drawn;
 int  mu_drawn_list(const mu_drawn **out);
 DSLObj mu_drawn_card(int i);
 void mu_drawn_reset(void);
+int  mu_drawn_sprites(void);                               /* card icons drawn with a game sprite since the reset */
+void mp_cards_host(const DSLHost *host, DSLPlugin *self);  /* multiplayer module host entry (see mu_ui.c) */

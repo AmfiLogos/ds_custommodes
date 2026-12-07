@@ -14,11 +14,33 @@
 #define MU_MTIME_NS(st) ((long long)(st).st_mtimespec.tv_sec * 1000000000LL + (st).st_mtimespec.tv_nsec)
 #endif
 #include "mu_save.h"
+#if __has_include("mp_worldsave.h")
+#include "mp_worldsave.h"
+#else
+#include <ctype.h>
+#include <string.h>
+static inline int mp_world_save_name(const char *f) {
+    static const char *const tmp[] = { "mp_sync", "mp_fullcheck", "mp_hub", "MPFE_", "MPHub_", "MPPvP_" };
+    for (size_t i = 0; i < sizeof tmp / sizeof *tmp; i++) if (!strncmp(f, tmp[i], strlen(tmp[i]))) return 1;
+    static const char *const pre[] = { "fe5ea00", "fe5eb", "b45e0" };
+    for (const char *p = strchr(f, '_'); p; p = strchr(p + 1, '_')) {
+        size_t k = 0; while (k < 32 && isxdigit((unsigned char)p[1 + k])) k++;
+        if (k != 32 || isxdigit((unsigned char)p[33])) continue;
+        for (size_t i = 0; i < sizeof pre / sizeof *pre; i++) if (!strncasecmp(p + 1, pre[i], strlen(pre[i]))) return 1;
+    }
+    return 0;
+}
+#endif
 #include "pvp_wiki_tables.h"
 #include "pvp_unit_tables.h"
 #include "mu_card_tables.h"
+#if __has_include("fe/fe_json.h")
 #include "fe/fe_json.h"
 #include "fe/fe_save.h"
+#else
+#include "fe_json.h"
+#include "fe_save.h"
+#endif
 #include <dirent.h>
 #include <math.h>
 #ifdef _WIN32
@@ -32,7 +54,11 @@ static pthread_mutex_t lock_ = PTHREAD_MUTEX_INITIALIZER;
 #define LOCK() pthread_mutex_lock(&lock_)
 #define UNLOCK() pthread_mutex_unlock(&lock_)
 #endif
+#if __has_include("i18n/ds_i18n.h")
 #include "i18n/ds_i18n.h"
+#else
+#include "ds_i18n.h"
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -469,8 +495,7 @@ int mu_save_files(const char *dir, char (*out)[1024], int max) {
     int n = 0; double *mt = malloc(sizeof(double) * (size_t)(max > 0 ? max : 1));
     for (struct dirent *e; (e = readdir(dp)) && n < max; ) {
         size_t l = strlen(e->d_name);
-        if (l < 6 || strcmp(e->d_name + l - 5, ".json") || !strncmp(e->d_name, "mp_sync", 7) || !strncmp(e->d_name, "MPFE_", 5)
-            || !strncmp(e->d_name, "MPPvP_", 6) || !strncmp(e->d_name, "MPHub_", 6) || strstr(e->d_name, "SaveHeaderCache")) continue;   /* custom-mode worlds (PvP match, hub) are no regular saves: as pvp_ui.c's list */
+        if (l < 6 || strcmp(e->d_name + l - 5, ".json") || mp_world_save_name(e->d_name) || strstr(e->d_name, "SaveHeaderCache")) continue;   /* the mod's own worlds (hub, PvP) are no real worlds: mp_worldsave.h */
         char p[1024]; if ((size_t)snprintf(p, sizeof p, "%s/%s", dir, e->d_name) >= sizeof p) continue;
         struct stat st; if (stat(p, &st) || !S_ISREG(st.st_mode)) continue;
         memcpy(out[n], p, sizeof p); mt[n] = MU_MTIME_NS(st) / 1e9; n++;
@@ -482,4 +507,17 @@ int mu_save_files(const char *dir, char (*out)[1024], int max) {
     }
     free(mt);
     return n;
+}
+
+/* E3: a builder unit (Units Laboratory My Units / Unit Builder, pb_entry) carries its folded conditional passives in its
+   permanent stats; pvp_game.c then skips that skill's live grant (no double bonus). Same rule as ds_custommodes
+   units/pvp_build.c pb_folded_skill (tables: pvp_unit_tables.h WU_PG). 1 = folded (stat = its stat name). */
+int mu_folded_skill(const char *key, char *stat, size_t n) {
+    for (int sk = 0; sk < WK_SKILL_N; sk++) if (!strcmp(WK_SKILL[sk], key)) {
+        const wu_pgrant *g = &WU_PG[sk];
+        if (!g->known || !g->cond || g->nthr || !g->adj) return 0;
+        const char *eq = strchr(g->adj, '='); if (!eq) return 0;
+        snprintf(stat, n, "%.*s", (int)(eq - g->adj), g->adj); return 1;
+    }
+    return 0;
 }

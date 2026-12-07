@@ -193,8 +193,6 @@ def set_start_near(want):
     cmf(cmd='scroll', name='fights:r.startnear', pos=0); time.sleep(0.8)
     if bool(tfs().get('startnear')) != want:
         click('fights:r.startnear', 1.0)
-    if bool(tfs().get('startnear')) != want:
-        log('start option: screen click missed; the widget click', cmf(cmd='click', name='fights:r.startnear')); time.sleep(1.0)
     shot('advanced_startnear_' + ('on' if want else 'off'))
     check(f'(item 28) Advanced > "Start Next to the Scarecrow" {"on" if want else "off"}', bool(tfs().get('startnear')) == want, tfs().get('startnear'))
 

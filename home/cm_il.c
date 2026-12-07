@@ -1,6 +1,10 @@
 // cm_il.c - il2cpp by name for Custom Modes (interface in cm_il.h). Names checked in the 25846389 dump.
 #include "cm_il.h"
+#if __has_include("i18n/ds_i18n.h")
 #include "i18n/ds_i18n.h"
+#else
+#include "ds_i18n.h"
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
