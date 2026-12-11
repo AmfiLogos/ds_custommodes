@@ -298,11 +298,12 @@ def main():
     try:
         os.makedirs(os.path.dirname(LIB), exist_ok=True)
         fx = json.load(open(os.path.join(REPO, 'units', 'test', 'data', 'launcher_library.json')))
-        json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': '25846389', 'units': fx['units'][:2], 'teams': []}, open(LIB, 'w'), indent=1)
+        ds_build = os.environ.get('DS_BUILD', '25846389')
+        json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': ds_build, 'units': fx['units'][:2], 'teams': []}, open(LIB, 'w'), indent=1)
         os.makedirs(GAME_SAVES, exist_ok=True)
         cp = os.path.join(GAME_SAVES, os.path.basename(SAVE)); shutil.copy2(SAVE, cp)
         if os.path.exists(DATA):                              # a fresh data folder each run (never deleted: set aside)
-            aside = os.path.expanduser(f'~/ToDelete_2026-10-25/dstitle/data_{time.strftime("%H%M%S")}')
+            aside = os.path.expanduser(f'~/ToDelete_{time.strftime("%Y-%m-%d")}/dstitle.noindex/data_{time.strftime("%H%M%S")}')
             os.makedirs(os.path.dirname(aside), exist_ok=True); shutil.move(DATA, aside)
         HP.make_copy(X)
         pk = {'custom-modes': zip_dir(os.path.join(HP.BUILD, 'mods', 'custom-modes'), 'custom-modes'), 'font-probe': probe_pkg()}

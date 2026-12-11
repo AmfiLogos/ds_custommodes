@@ -290,8 +290,8 @@ static size_t title_state(char *out, size_t cap) {
         void *k_csl = H->find_class("Refactor", "CampaignSaveLoader");
         if (k_tpc) o_sel = H->field_offset(k_tpc, "_currentSaveSelection");
         if (k_sel) { o_valid = H->field_offset(k_sel, "<IsValid>k__BackingField"); o_hdr = H->field_offset(k_sel, "<Header>k__BackingField"); }
-        if (k_hdr) { int32_t g0 = H->field_offset(k_hdr, "CampaignGuid"), n0 = H->field_offset(k_hdr, "SaveName");   /* value type: offsets count the object header */
-                     if (g0 >= 0 && n0 > g0) { h_guid = 0; h_name = n0 - g0; } }
+        if (k_hdr) { int32_t g0 = H->field_offset(k_hdr, "CampaignGuid"), n0 = H->field_offset(k_hdr, "SaveName");   /* value type: offsets count the 16-byte object header */
+                     if (g0 >= 16 && n0 >= 16) { h_guid = g0 - 16; h_name = n0 - 16; } }
         if (k_tmv) o_cont = H->field_offset(k_tmv, "_continueSaveName");
         if (k_mf) o_ldr = H->field_offset(k_mf, "_campaignSaveLoader");
         if (k_csl) { o_lname = H->field_offset(k_csl, "_saveName"); o_cdc = H->field_offset(k_csl, "_campaignDataContainer"); }

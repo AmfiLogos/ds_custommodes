@@ -365,11 +365,12 @@ def main():
         for i, u in enumerate(units):
             u['id'] = f'{0xa0 + i:02x}' * 8
         os.makedirs(os.path.dirname(LIB), exist_ok=True)
-        json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': '25846389', 'units': units,
+        ds_build = os.environ.get('DS_BUILD', '25846389')
+        json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': ds_build, 'units': units,
                    'teams': [{'id': 'cc' * 8, 'name': 'Setup squad', 'unit_ids': [u['id'] for u in units]}]}, open(LIB, 'w'), indent=1)
         os.makedirs(GAME_SAVES, exist_ok=True); shutil.copy2(SAVE, os.path.join(GAME_SAVES, os.path.basename(SAVE)))
         if os.path.exists(DATA):                                      # a fresh data folder each run (never deleted: set aside)
-            aside = os.path.expanduser(f'~/ToDelete_{time.strftime("%Y-%m-%d")}/setup_test/data_{time.strftime("%H%M%S")}')
+            aside = os.path.expanduser(f'~/ToDelete_{time.strftime("%Y-%m-%d")}/setup_test.noindex/data_{time.strftime("%H%M%S")}')
             os.makedirs(os.path.dirname(aside), exist_ok=True); shutil.move(DATA, aside)
         HP.make_copy(X)
         tf_fresh.fresh_settings(DATA, OUT)
