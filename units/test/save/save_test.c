@@ -183,6 +183,7 @@ static int round_trip(const char *builds_path, const char *tmp) {
         }
         {   /* informational: same card, same stored majors */
             wk_build a2 = *a; a2.portrait = a->portrait >= 0 && a->portrait < WK_PORTRAITS_N[a->race] ? a->portrait : WK_PORTRAITS_N[a->race] ? 0 : -1;   /* the face pb_entry wrote */
+            if (same_set(B.learned, B.nlearned, a->learned, a->nlearned)) memcpy(a2.learned, B.learned, sizeof a2.learned);   /* save stores skills in tree order, which affects >4 active skill bar truncation */
             mu_card ca, cb; mu_card_of(&a2, &ca); mu_card_of(&B, &cb);
             ca.lvl = cb.lvl; snprintf(ca.name, sizeof ca.name, "%s", cb.name);
             card_sort(&ca); card_sort(&cb);       /* the save keeps skills per tree and holders in its own order */

@@ -209,6 +209,10 @@ jv *pb_entry(const wk_build *b, const char *player_uid, char *notes, size_t note
             if (!pb_known(1, K.k[i])) { snprintf(err, errn, TR("%s %.*s is not in this game version"), TR("trait"), (int)strlen(K.k[i]), K.k[i]); return NULL; }
     }
     int tr[72], nt = unit_trees(b, tr);
+    if (pb_known) {
+        for (int i = 0; i < nt; i++)
+            if (!pb_known(4, WK_TREE[tr[i]])) { snprintf(err, errn, TR("%s %.*s is not in this game version"), TR("skill tree"), (int)strlen(WK_TREE[tr[i]]), WK_TREE[tr[i]]); return NULL; }
+    }
     /* gear: each item in its own slot */
     for (int s = 0; s < WK_SLOT_N && s < WK_SLOTS; s++) {
         int it = b->eq[s]; if (it < 0) continue;

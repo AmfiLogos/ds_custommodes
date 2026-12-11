@@ -8,13 +8,13 @@ H=${0:A:h}; C=${H:h}; R=${MP_ROOT:-${C:h}}; [[ -n $MP_ROOT || -f $R/src/mp_api.h
 # the engine, cache and gallery client only (the game windows need custom/home + custom/units: custom/build_module.sh)
 SRCS=($(cat $C/fights/sources.txt $C/gallery/sources.txt | grep -v -E 'cm_win|cm_work|cm_gtip|cm_prefs|tf_|gal_ui') fe/fe_json.c units/test/dsi_impl.c)   # dsi_impl: the TR tables (English)
 # same as custom/build_module.sh CF (+ -fwrapv, which QuickJS needs)
-CF=(-O2 -Wall -Wno-unused-function -fwrapv -I$R/sdk -I$R/src -I$C -I$C/fe -I$C/pvp -I$C/units)
+CF=(-O2 -Wall -Wno-unused-function -fwrapv -I$R/sdk -I$C -I$C/fe -I$C/pvp -I$C/units -I$R/src)
 obj() { print -r -- ${1//\//_}; }
 if [[ $1 == win ]]; then
   TC=~/tools/llvm-mingw/bin/x86_64-w64-mingw32-clang
   for s in $SRCS; do
     o=$B/objwin/$(obj ${s:r}).o
-    [[ $o -nt $C/$s && $o -nt $H/sg_prelude.js && $o -nt $H/sg_glue.js ]] || nice -n 19 $TC $CF -D__USE_MINGW_ANSI_STDIO -c $C/$s -o $o
+    [[ $o -nt $C/$s && $o -nt $H/sg_prelude.js && $o -nt $H/sg_glue.js && $o -nt $C/units/pvp_wiki_tables.h && $o -nt $C/units/pvp_unit_tables.h && $o -nt $C/units/mu_card_tables.h ]] || nice -n 19 $TC $CF -D__USE_MINGW_ANSI_STDIO -c $C/$s -o $o
   done
   echo "win objects ok: $B/objwin"
   exit 0
@@ -23,7 +23,7 @@ CF=(-arch arm64 -mmacosx-version-min=12.0 -D_DARWIN_C_SOURCE $CF)
 OBJS=()
 for s in $SRCS; do
   o=$B/obj/$(obj ${s:r}).o; OBJS+=($o)
-  [[ $o -nt $C/$s && $o -nt $H/sg_prelude.js && $o -nt $H/sg_glue.js ]] || nice -n 19 clang $CF -c $C/$s -o $o &
+  [[ $o -nt $C/$s && $o -nt $H/sg_prelude.js && $o -nt $H/sg_glue.js && $o -nt $C/units/pvp_wiki_tables.h && $o -nt $C/units/pvp_unit_tables.h && $o -nt $C/units/mu_card_tables.h ]] || nice -n 19 clang $CF -c $C/$s -o $o &
   while (( $(jobs | wc -l) >= 4 )); do sleep 0.2; done
 done
 wait

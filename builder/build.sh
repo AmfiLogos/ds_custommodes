@@ -13,7 +13,7 @@ SRCS=(fights/qjs_quickjs.c fights/qjs_cutils.c fights/qjs_dtoa.c fights/qjs_rege
 OBJS=()
 for s in $SRCS; do
   o=$B/obj/${${s:r}//\//_}.o; OBJS+=($o)
-  [[ $o -nt $C/$s && $o -nt $H/bld_glue.js ]] || nice -n 19 clang $CF -c $C/$s -o $o &
+  [[ $o -nt $C/$s && $o -nt $H/bld_glue.js && $o -nt $C/units/pvp_wiki_tables.h && $o -nt $C/units/pvp_unit_tables.h && $o -nt $C/units/mu_card_tables.h ]] || nice -n 19 clang $CF -c $C/$s -o $o &
   while (( $(jobs | wc -l) >= 4 )); do sleep 0.2; done
 done
 wait

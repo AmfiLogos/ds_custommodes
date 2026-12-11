@@ -146,12 +146,15 @@ static int f_show(void *ud, const char *guid, const char *save_name, int toggle_
 /* ---------------------------------------------------------------- wiki-made saves: no "Lock Consecration" box */
 /* SaveLoadHelper.DeserializeCampaignSaveDataSafely(string json, JsonSerializerSettings, string saveFilePath), static: every
    campaign load reads the file text and hands it here. A wiki-made save gets the fixed text; anything else goes through. */
-/* it returns Refactor.CampaignSaveData, a STRUCT of 0x3B0 bytes (dump: last field StoragePolicySaveData at 0x3A8, one
-   reference): returned through the caller's result pointer (arm64 x8, x64 hidden first argument), so the hook is typed
-   with the same struct and the size is checked against the runtime before hooking */
-typedef struct { uint8_t b[0x3B0]; } CampaignSaveData;
-typedef CampaignSaveData (*deser_fn)(Obj json, Obj settings, Obj path, const void *mi);
-static deser_fn o_deser;
+/* it returns Refactor.CampaignSaveData, a STRUCT of 0x3B0 bytes (build 25846389) or 0x3F8 bytes (build 27316807):
+   returned through the caller's result pointer (arm64 x8, x64 hidden first argument), so each known size has a hook typed
+   with the matching struct and the size is checked against the runtime before hooking */
+typedef struct { uint8_t b[0x3B0]; } CampaignSaveData25;
+typedef struct { uint8_t b[0x3F8]; } CampaignSaveData27;
+typedef CampaignSaveData25 (*deser25_fn)(Obj json, Obj settings, Obj path, const void *mi);
+typedef CampaignSaveData27 (*deser27_fn)(Obj json, Obj settings, Obj path, const void *mi);
+static deser25_fn o_deser25;
+static deser27_fn o_deser27;
 static Obj fix_text(Obj json, const char *stem) {
     int32_t len = json ? CM_AT(json, 0x10, int32_t) : 0;
     if (len <= 0 || len > 512 * 1024 * 1024 / 3) return NULL;
@@ -168,14 +171,20 @@ static Obj fix_text(Obj json, const char *stem) {
     jfree(s);
     return r;
 }
-static CampaignSaveData h_deser(Obj json, Obj settings, Obj path, const void *mi) {
+static Obj deser_prepare(Obj json, Obj path) {
     char p[1100]; cm_il_utf8(path, p, sizeof p);
     const char *b = p; for (const char *c = p; *c; c++) if (*c == '/' || *c == '\\') b = c + 1;
     char stem[300]; snprintf(stem, sizeof stem, "%s", b);
     size_t l = strlen(stem); if (l > 5 && !strcmp(stem + l - 5, ".json")) stem[l - 5] = 0;
     if (tfw_wiki_made(stem)) { Obj f = fix_text(json, stem); if (f) json = f; }
     tf_dps_world(stem);                                  /* the DPS Check's panel and hit log: on in its world only */
-    return o_deser(json, settings, path, mi);
+    return json;
+}
+static CampaignSaveData25 h_deser25(Obj json, Obj settings, Obj path, const void *mi) {
+    return o_deser25(deser_prepare(json, path), settings, path, mi);
+}
+static CampaignSaveData27 h_deser27(Obj json, Obj settings, Obj path, const void *mi) {
+    return o_deser27(deser_prepare(json, path), settings, path, mi);
 }
 
 /* ---------------------------------------------------------------- the title never shows a test world */
@@ -240,11 +249,12 @@ static void title_init(const DSLHost *host, DSLPlugin *self) {
     void *k_hdr = cm_il_class("Refactor", "CampaignSaveHeader"), *k_sel = cm_il_class("Refactor.UI", "LatestCampaignSaveSelector");
     k_csl = cm_il_class("Refactor", "CampaignSaveLoader");
     int32_t g0 = k_hdr ? cm_il_field(k_hdr, "CampaignGuid") : -1, n0 = k_hdr ? cm_il_field(k_hdr, "SaveName") : -1;   /* value type: offsets count the object header */
+    int32_t hdr = (int32_t)(2 * sizeof(void *));   /* boxed Il2CppObject header (0x10 on 64-bit) */
     hd_size = vsize && k_hdr ? vsize(k_hdr, NULL) : 0;
-    if (g0 >= 0 && n0 > g0) { hd_guid = 0; hd_name = n0 - g0; }
+    if (g0 >= hdr && n0 >= hdr) { hd_guid = g0 - hdr; hd_name = n0 - hdr; }
     off_cand = k_sel ? cm_il_field(k_sel, "_candidateHeaders") : -1;
     *(void **)&f_exist = host->find_method_address ? host->find_method_address("Refactor", "CampaignSaveLoader", "IsExistFile", 1) : NULL;
-    if (hd_name < 0 || hd_size < (uint32_t)hd_name + 8 || hd_size % 8 || !x_obj_class || !k_csl) {
+    if (hd_guid < 0 || hd_name < 0 || hd_size < (uint32_t)hd_guid + 16 || hd_size < (uint32_t)hd_name + 8 || hd_size % 8 || !x_obj_class || !k_csl) {
         cmw_log("tf: CampaignSaveHeader not read (guid %d name %d size %#x): the title may show test worlds", g0, n0, hd_size); return;
     }
     int r1 = host->hook_method ? host->hook_method(self, "Refactor", "TitleBasePreviewSaveSelector", "TryLoadCampaignSaveData", 4, (void *)h_tryload, (void **)&o_tryload) : -1;
@@ -263,11 +273,12 @@ static void title_init(const DSLHost *host, DSLPlugin *self) {
    CampaignSaveLoader.TryLoad(name, out data, out reason), called for every world the game loads, tells which world it is.
    UserCampaignLog.json is left as it is: a test changes only its PlayerApplicationMinute (minutes the game was on), as
    any session does. */
-typedef struct { Obj tut, items, credits, unlock; } OutGameSaveData;   /* Refactor.Main.OutGameSaveData: 4 references */
-static int32_t off_mf_og = -1, off_og_tut = -1, off_og_items = -1, off_og_cred = -1, off_og_unl = -1, off_unl_on = -1, off_unld_on = -1;
-static void *k_mf; static cm_m m_og_create, m_tut_ctor, m_items_ctor, m_cred_ctor;
+typedef struct { Obj tut, items, credits, unlock; } OutGameSaveData4;                  /* 25846389: 4 references */
+typedef struct { Obj tut, items, killed, traits, credits, unlock; } OutGameSaveData6;  /* 27316807: 6 references */
+static int32_t off_mf_og = -1, off_og_tut = -1, off_og_items = -1, off_og_kill = -1, off_og_trait = -1, off_og_cred = -1, off_og_unl = -1, off_unl_on = -1, off_unld_on = -1;
+static void *k_mf; static cm_m m_og_create, m_tut_ctor, m_items_ctor, m_kill_ctor, m_trait_ctor, m_cred_ctor;
 static uintptr_t (*x_hnew)(Obj, bool); static Obj (*x_hget)(uintptr_t); static void (*x_hfree)(uintptr_t);
-static uintptr_t snap[4]; static int og_ok;
+static uintptr_t snap[6]; static int og_ok, og_n;
 static Obj og_records(void) {
     Obj mf = k_mf ? cm_find(k_mf, false) : NULL;
     return mf && off_mf_og >= 0 ? CM_AT(mf, off_mf_og, Obj) : NULL;
@@ -276,33 +287,47 @@ static void og_snapshot(void) {
     if (!og_ok) return;
     Obj rc = og_records();
     if (!rc || !m_og_create.fn || !x_hnew) { cmw_log("tf: player's records not copied (container %p): a test may change them", rc); return; }
-    OutGameSaveData d = CM_CALL(m_og_create, OutGameSaveData, Obj, const void *)(rc, m_og_create.mi);
-    Obj o[4] = { d.tut, d.items, d.credits, d.unlock };
-    for (int i = 0; i < 4; i++) snap[i] = o[i] ? x_hnew(o[i], false) : 0;   /* strong: our copy lives until the test ends */
-    cmw_log("tf: test world: the player's records copied, OutGame.json writes held");
+    Obj o[6] = { 0 };
+    if (og_n == 6) {
+        OutGameSaveData6 d = CM_CALL(m_og_create, OutGameSaveData6, Obj, const void *)(rc, m_og_create.mi);
+        o[0] = d.tut; o[1] = d.items; o[2] = d.killed; o[3] = d.traits; o[4] = d.credits; o[5] = d.unlock;
+    } else {
+        OutGameSaveData4 d = CM_CALL(m_og_create, OutGameSaveData4, Obj, const void *)(rc, m_og_create.mi);
+        o[0] = d.tut; o[1] = d.items; o[4] = d.credits; o[5] = d.unlock;
+    }
+    for (int i = 0; i < 6; i++) snap[i] = o[i] ? x_hnew(o[i], false) : 0;   /* strong: our copy lives until the test ends */
+    cmw_log("tf: test world: the player's records copied (%d), OutGame.json writes held", og_n);
 }
 static void og_restore(void) {
-    if (!snap[0] && !snap[1] && !snap[2] && !snap[3]) return;
-    Obj rc = og_records(), d[4];
-    for (int i = 0; i < 4; i++) { d[i] = snap[i] ? x_hget(snap[i]) : NULL; }
+    int any = 0; for (int i = 0; i < 6; i++) any |= snap[i] != 0;
+    if (!any) return;
+    Obj rc = og_records(), d[6];
+    for (int i = 0; i < 6; i++) d[i] = snap[i] ? x_hget(snap[i]) : NULL;
     Obj tut = rc && off_og_tut >= 0 ? CM_AT(rc, off_og_tut, Obj) : NULL, items = rc && off_og_items >= 0 ? CM_AT(rc, off_og_items, Obj) : NULL;
+    Obj kill = rc && off_og_kill >= 0 ? CM_AT(rc, off_og_kill, Obj) : NULL, trait = rc && off_og_trait >= 0 ? CM_AT(rc, off_og_trait, Obj) : NULL;
     Obj cred = rc && off_og_cred >= 0 ? CM_AT(rc, off_og_cred, Obj) : NULL, unl = rc && off_og_unl >= 0 ? CM_AT(rc, off_og_unl, Obj) : NULL;
     int ok = 0;
     if (tut && d[0] && m_tut_ctor.fn) { CM_CALL(m_tut_ctor, void, Obj, Obj, const void *)(tut, d[0], m_tut_ctor.mi); ok++; }
     if (items && d[1] && m_items_ctor.fn) { CM_CALL(m_items_ctor, void, Obj, Obj, const void *)(items, d[1], m_items_ctor.mi); ok++; }
-    if (cred && d[2] && m_cred_ctor.fn) { CM_CALL(m_cred_ctor, void, Obj, Obj, const void *)(cred, d[2], m_cred_ctor.mi); ok++; }
-    if (unl && d[3] && off_unl_on >= 0 && off_unld_on >= 0) { CM_AT(unl, off_unl_on, uint8_t) = CM_AT(d[3], off_unld_on, uint8_t); ok++; }
-    for (int i = 0; i < 4; i++) if (snap[i]) { x_hfree(snap[i]); snap[i] = 0; }
-    cmw_log("tf: test left: the player's records set back (%d of 4)", ok);
+    if (og_n == 6 && kill && d[2] && m_kill_ctor.fn) { CM_CALL(m_kill_ctor, void, Obj, Obj, const void *)(kill, d[2], m_kill_ctor.mi); ok++; }
+    if (og_n == 6 && trait && d[3] && m_trait_ctor.fn) { CM_CALL(m_trait_ctor, void, Obj, Obj, const void *)(trait, d[3], m_trait_ctor.mi); ok++; }
+    if (cred && d[4] && m_cred_ctor.fn) { CM_CALL(m_cred_ctor, void, Obj, Obj, const void *)(cred, d[4], m_cred_ctor.mi); ok++; }
+    if (unl && d[5] && off_unl_on >= 0 && off_unld_on >= 0) { CM_AT(unl, off_unl_on, uint8_t) = CM_AT(d[5], off_unld_on, uint8_t); ok++; }
+    for (int i = 0; i < 6; i++) if (snap[i]) { x_hfree(snap[i]); snap[i] = 0; }
+    cmw_log("tf: test left: the player's records set back (%d of %d)", ok, og_n);
 }
-typedef void (*saveog_fn)(OutGameSaveData d, const void *mi);
-static saveog_fn o_saveog;
-static void h_saveog(OutGameSaveData d, const void *mi) {
+typedef void (*saveog4_fn)(OutGameSaveData4 d, const void *mi);
+typedef void (*saveog6_fn)(OutGameSaveData6 d, const void *mi);
+static saveog4_fn o_saveog4;
+static saveog6_fn o_saveog6;
+static int og_hold_check(void) {
     static int said;
-    if (in_test && og_ok) { if (!said++) cmw_log("tf: OutGame.json write held (test world)"); return; }
+    if (in_test && og_ok) { if (!said++) cmw_log("tf: OutGame.json write held (test world)"); return 1; }
     said = 0;
-    o_saveog(d, mi);
+    return 0;
 }
+static void h_saveog4(OutGameSaveData4 d, const void *mi) { if (!og_hold_check()) o_saveog4(d, mi); }
+static void h_saveog6(OutGameSaveData6 d, const void *mi) { if (!og_hold_check()) o_saveog6(d, mi); }
 typedef uint8_t (*load_fn)(Obj self, Obj name, void *data, Obj *reason, const void *mi);
 static load_fn o_load;
 static uint8_t h_load(Obj self, Obj name, void *data, Obj *reason, const void *mi) {
@@ -319,6 +344,7 @@ static uint8_t h_load(Obj self, Obj name, void *data, Obj *reason, const void *m
     return o_load(self, name, data, reason, mi);
 }
 static void og_init(const DSLHost *host, DSLPlugin *self) {
+    uint32_t (*vsize)(void *, uint32_t *) = host->il2cpp_fn ? (uint32_t (*)(void *, uint32_t *))host->il2cpp_fn("il2cpp_class_value_size") : NULL;
     *(void **)&x_hnew = host->il2cpp_fn ? host->il2cpp_fn("il2cpp_gchandle_new") : NULL;
     *(void **)&x_hget = host->il2cpp_fn ? host->il2cpp_fn("il2cpp_gchandle_get_target") : NULL;
     *(void **)&x_hfree = host->il2cpp_fn ? host->il2cpp_fn("il2cpp_gchandle_free") : NULL;
@@ -327,26 +353,42 @@ static void og_init(const DSLHost *host, DSLPlugin *self) {
     void *k_unld = cm_il_class("Refactor.Main", "DifficultyUnlockSaveData"), *k_ogd = cm_il_class("Refactor.Main", "OutGameSaveData");
     off_mf_og = k_mf ? cm_il_field(k_mf, "_outGameRecord") : -1;
     if (k_og) { off_og_tut = cm_il_field(k_og, "_tutorialContainer"); off_og_items = cm_il_field(k_og, "_itemObtainedContainer");
+                off_og_kill = cm_il_field(k_og, "_killedEnemyContainer"); off_og_trait = cm_il_field(k_og, "_traitObtainedContainer");
                 off_og_cred = cm_il_field(k_og, "_creditRollRecordContainer"); off_og_unl = cm_il_field(k_og, "_difficultyUnlockRecordContainer"); }
     off_unl_on = k_unl ? cm_il_field(k_unl, "_isDownfallUnlocked") : -1;
     off_unld_on = k_unld ? cm_il_field(k_unld, "IsDownfallUnlocked") : -1;
     m_og_create = cm_il_method("Refactor.Main", "OutGameRecordContainer", "CreateSaveData", 0, NULL);
     m_tut_ctor = cm_il_method("Refactor.Main", "TutorialContainer", ".ctor", 1, NULL);
     m_items_ctor = cm_il_method("Refactor.Main", "ItemObtainedContainer", ".ctor", 1, NULL);
+    m_kill_ctor = cm_il_method("Refactor.Main", "KilledEnemyContainer", ".ctor", 1, NULL);
+    m_trait_ctor = cm_il_method("Refactor.Main", "TraitObtainedContainer", ".ctor", 1, NULL);
     m_cred_ctor = cm_il_method("Refactor.Main", "CreditRollRecordContainer", ".ctor", 1, NULL);
-    /* OutGameSaveData = TutorialSaveData, ItemObtainedSaveData, CreditRollSaveData, DifficultyUnlockSaveData, in that order */
-    int32_t f0 = k_ogd ? cm_il_field(k_ogd, "TutorialSaveData") : -1, f3 = k_ogd ? cm_il_field(k_ogd, "DifficultyUnlockSaveData") : -1;
-    int lay = f0 >= 0 && f3 - f0 == 3 * (int32_t)sizeof(Obj) && k_ogd && cm_il_field(k_ogd, "ItemObtainedSaveData") - f0 == (int32_t)sizeof(Obj)
-              && cm_il_field(k_ogd, "CreditRollSaveData") - f0 == 2 * (int32_t)sizeof(Obj);
+    /* OutGameSaveData: 4 refs (25846389) or 6 refs (27316807: +KilledEnemySaveData, TraitObtainedSaveData) */
+    uint32_t og_sz = vsize && k_ogd ? vsize(k_ogd, NULL) : 0;
+    int32_t f0 = k_ogd ? cm_il_field(k_ogd, "TutorialSaveData") : -1, p = (int32_t)sizeof(Obj);
+    int lay4 = og_sz == sizeof(OutGameSaveData4) && f0 >= 0 && k_ogd
+               && cm_il_field(k_ogd, "ItemObtainedSaveData") - f0 == p
+               && cm_il_field(k_ogd, "CreditRollSaveData") - f0 == 2 * p
+               && cm_il_field(k_ogd, "DifficultyUnlockSaveData") - f0 == 3 * p;
+    int lay6 = og_sz == sizeof(OutGameSaveData6) && f0 >= 0 && k_ogd
+               && cm_il_field(k_ogd, "ItemObtainedSaveData") - f0 == p
+               && cm_il_field(k_ogd, "KilledEnemySaveData") - f0 == 2 * p
+               && cm_il_field(k_ogd, "TraitObtainedSaveData") - f0 == 3 * p
+               && cm_il_field(k_ogd, "CreditRollSaveData") - f0 == 4 * p
+               && cm_il_field(k_ogd, "DifficultyUnlockSaveData") - f0 == 5 * p;
+    og_n = lay6 ? 6 : lay4 ? 4 : 0;
     /* the world loads first: they also end our own load's wait (loading 2), with or without the records */
     int r1 = host->hook_method ? host->hook_method(self, "Refactor", "CampaignSaveLoader", "TryLoad", 3, (void *)h_load, (void **)&o_load) : -1;
     load_seen = !r1;
-    og_ok = lay && off_mf_og >= 0 && off_og_tut >= 0 && off_og_items >= 0 && off_og_cred >= 0 && off_og_unl >= 0 && m_og_create.fn
+    int extra_ok = og_n == 4 || (off_og_kill >= 0 && off_og_trait >= 0 && m_kill_ctor.fn && m_trait_ctor.fn);
+    og_ok = og_n && extra_ok && off_mf_og >= 0 && off_og_tut >= 0 && off_og_items >= 0 && off_og_cred >= 0 && off_og_unl >= 0 && m_og_create.fn
             && m_tut_ctor.fn && m_items_ctor.fn && m_cred_ctor.fn && x_hnew && x_hget && x_hfree;
-    int r2 = og_ok && load_seen && host->hook_method ? host->hook_method(self, "Refactor", "SaveLoadHelper", "SaveOutGameRecord", 1, (void *)h_saveog, (void **)&o_saveog) : -1;
+    void *og_hook = og_n == 6 ? (void *)h_saveog6 : (void *)h_saveog4;
+    void **og_orig = og_n == 6 ? (void **)&o_saveog6 : (void **)&o_saveog4;
+    int r2 = og_ok && load_seen && host->hook_method ? host->hook_method(self, "Refactor", "SaveLoadHelper", "SaveOutGameRecord", 1, og_hook, og_orig) : -1;
     if (r2) og_ok = 0;
-    cmw_log("tf: world loads %s (%d); a test leaves OutGame.json as it was: %s (%d; layout %d, MainFlow %d, ctors %p %p %p)", r1 ? "hook refused" : "seen", r1,
-            og_ok ? "on" : "OFF", r2, lay, off_mf_og, m_tut_ctor.fn, m_items_ctor.fn, m_cred_ctor.fn);
+    cmw_log("tf: world loads %s (%d); a test leaves OutGame.json as it was: %s (%d; layout %d/%#x, MainFlow %d, ctors %p %p %p)", r1 ? "hook refused" : "seen", r1,
+            og_ok ? "on" : "OFF", r2, og_n, og_sz, off_mf_og, m_tut_ctor.fn, m_items_ctor.fn, m_cred_ctor.fn);
 }
 
 int tfw_init(const DSLHost *host, DSLPlugin *self) {
@@ -361,12 +403,14 @@ int tfw_init(const DSLHost *host, DSLPlugin *self) {
     void *k_csd = cm_il_class("Refactor", "CampaignSaveData");
     uint32_t sz = vsize && k_csd ? vsize(k_csd, NULL) : 0;
     deser_on = 0;
-    if (sz != sizeof(CampaignSaveData)) {
-        cmw_log("tf: CampaignSaveData is %#x bytes, not %#zx: wiki-made save fix off (DPS Check uses TryLoad)", sz, sizeof(CampaignSaveData));
+    void *d_hook = sz == sizeof(CampaignSaveData25) ? (void *)h_deser25 : sz == sizeof(CampaignSaveData27) ? (void *)h_deser27 : NULL;
+    void **d_orig = sz == sizeof(CampaignSaveData25) ? (void **)&o_deser25 : (void **)&o_deser27;
+    if (!d_hook) {
+        cmw_log("tf: CampaignSaveData is %#x bytes (expected %#zx or %#zx): wiki-made save fix off (DPS Check uses TryLoad)", sz, sizeof(CampaignSaveData25), sizeof(CampaignSaveData27));
     } else {
-        int hr = host->hook_method ? host->hook_method(self, "Refactor", "SaveLoadHelper", "DeserializeCampaignSaveDataSafely", 3, (void *)h_deser, (void **)&o_deser) : -1;
+        int hr = host->hook_method ? host->hook_method(self, "Refactor", "SaveLoadHelper", "DeserializeCampaignSaveDataSafely", 3, d_hook, d_orig) : -1;
         deser_on = !hr;
-        cmw_log("tf: wiki-made saves load without the Lock Consecration box: %s (%d)", hr ? "hook refused" : "on", hr);
+        cmw_log("tf: wiki-made saves load without the Lock Consecration box: %s (%d, CampaignSaveData %#x)", hr ? "hook refused" : "on", hr, sz);
     }
     if (deser_on || load_seen) tf_dps_init(host, self);
     return r;

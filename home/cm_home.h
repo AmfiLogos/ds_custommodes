@@ -43,8 +43,8 @@ void cm_home_close(void);
 int  cm_build_supported(const char *build_id);
 /* the running game's save header Version ("DS_B." + Application.version, e.g. "DS_B.0.4.29"). 0 ok, -1 unavailable. */
 int  cm_game_version(char *out, size_t n);
-/* 1 = key exists in the running game's DataSheetManager (or table not ready yet); 0 = definitely missing.
-   kind: 0 item, 1 affecter/trait, 2 skill, 3 unit profile. Main thread only. */
+/* 1 = key exists in the running game's DataSheetManager / skill-tree enums (or table not ready yet); 0 = definitely missing.
+   kind: 0 item, 1 affecter/trait, 2 skill, 3 unit profile, 4 skill tree. Main thread only. */
 int  cm_game_known(int kind, const char *key);
 
 #ifdef __cplusplus

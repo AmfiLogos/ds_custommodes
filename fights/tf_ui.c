@@ -1470,18 +1470,21 @@ __attribute__((visibility("default"))) int tf_test_tip(const char *s, char *out,
 }
 
 /* test only (the units test driver's "call"; nothing in play calls it): the game writes the running world as save `s`
-   (CampaignSaveLoader.Save(name, false, name), the call behind its own Save), so a test reads what the game holds after a
-   Test Fights load: World units' bag and affecters (fights/test/saveunits_game_test.py). 0 ok. */
+   (CampaignSaveLoader.Save(name, false, name[, null]), the call behind its own Save), so a test reads what the game holds
+   after a Test Fights load: World units' bag and affecters (fights/test/saveunits_game_test.py). 0 ok. */
 __attribute__((visibility("default"))) int tf_test_save(const char *s, char *out, size_t cap) {
     void *k_mf = cm_il_class("Refactor.Main", "MainFlow");
     int32_t off = k_mf ? cm_il_field(k_mf, "_campaignSaveLoader") : -1;
     cm_m sv = cm_il_method("Refactor", "CampaignSaveLoader", "Save", 3, NULL);
+    int argc = 3;
+    if (!sv.fn) { sv = cm_il_method("Refactor", "CampaignSaveLoader", "Save", 4, NULL); argc = 4; }
     Obj mf = k_mf ? cm_find(k_mf, true) : NULL, ld = cm_alive(mf) && off >= 0 ? CM_AT(mf, off, Obj) : NULL;
     if (!ld || !sv.fn || !s || !*s) { snprintf(out, cap, "no save loader (MainFlow %p, field %d, Save %p)", mf, off, sv.fn); return -1; }
     Obj nm = cm_il_str(s);
-    bool ok = CM_CALL(sv, bool, Obj, Obj, bool, Obj, const void *)(ld, nm, false, nm, sv.mi);
+    bool ok = argc == 4 ? CM_CALL(sv, bool, Obj, Obj, bool, Obj, Obj, const void *)(ld, nm, false, nm, NULL, sv.mi)
+                        : CM_CALL(sv, bool, Obj, Obj, bool, Obj, const void *)(ld, nm, false, nm, sv.mi);
     snprintf(out, cap, "saved %d", ok);
-    cmw_log("tf: test save %s: %d", s, ok);
+    cmw_log("tf: test save %s: %d (Save/%d)", s, ok, argc);
     return ok ? 0 : -2;
 }
 

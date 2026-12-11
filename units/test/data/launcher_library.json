@@ -1,7 +1,7 @@
 {
   "format": "ds-launcher-units",
   "version": 1,
-  "game_build": "25846389",
+  "game_build": "27316807",
   "units": [
     {
       "id": "3e0b151998896644",
@@ -11,7 +11,7 @@
       "build": {
         "name": "Unit 0",
         "race": "AFFECTER_Elf",
-        "lvl": 10.0,
+        "lvl": 10,
         "offer": "Least",
         "roll": "max",
         "bg": "AFFECTER_Hunter",
@@ -42,12 +42,12 @@
         "tags": {
           "Accessory1": [
             {
-              "i": 1.0,
+              "i": 1,
               "v": 12.8
             },
             {
-              "i": 1.0,
-              "v": 15.0
+              "i": 1,
+              "v": 15
             }
           ]
         },
@@ -69,7 +69,7 @@
       "build": {
         "name": "Élodie Ünïcødé 1",
         "race": "AFFECTER_Human",
-        "lvl": 1.0,
+        "lvl": 1,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_TavernRunner",
@@ -82,7 +82,9 @@
           "Agility": "Exceptional",
           "Perception": "Moderate"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Stake"
+        ],
         "learned": [
           "SKILL_RecklessAssault",
           "SKILL_FireCloak"
@@ -101,10 +103,10 @@
         "tags": {
           "Accessory1": [
             {
-              "i": 2.0
+              "i": 2
             },
             {
-              "i": 4.0,
+              "i": 4,
               "v": 6.38
             }
           ]
@@ -115,7 +117,7 @@
         "addShield": false,
         "hideHead": false,
         "passiveStacks": {
-          "SKILL_DeepWater": 120.0
+          "SKILL_DeepWater": 120
         },
         "shelf": {
           "Blunt": [
@@ -141,7 +143,7 @@
       "build": {
         "name": "\"Quoted\" \\ back 2",
         "race": "AFFECTER_LizardMan",
-        "lvl": 6.0,
+        "lvl": 6,
         "offer": "Least",
         "roll": "min",
         "bg": "AFFECTER_Slave",
@@ -154,7 +156,9 @@
           "Agility": "Outstanding",
           "Perception": "Moderate"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Guardian"
+        ],
         "learned": [
           "SKILL_ShieldHandling"
         ],
@@ -174,8 +178,8 @@
         "tags": {
           "Accessory1": [
             {
-              "i": 16.0,
-              "v": 20.0
+              "i": 16,
+              "v": 20
             }
           ]
         },
@@ -202,7 +206,7 @@
       "build": {
         "name": "LongLongLongLongLongLongLongLongLongLong3",
         "race": "AFFECTER_Lycan",
-        "lvl": 3.0,
+        "lvl": 3,
         "offer": "Least",
         "roll": "min",
         "bg": "AFFECTER_Miner",
@@ -215,7 +219,10 @@
           "Agility": "Exceptional",
           "Perception": "Outstanding"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Guardian",
+          "Stake"
+        ],
         "learned": [
           "SKILL_Bastion",
           "SKILL_RecklessAssault"
@@ -238,7 +245,7 @@
         },
         "tags": {
           "Accessory1": [
-            3.0
+            3
           ]
         },
         "portrait": "LycanFemale_001",
@@ -259,7 +266,7 @@
       "build": {
         "name": "日本語 4",
         "race": "AFFECTER_Elf",
-        "lvl": 11.0,
+        "lvl": 11,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Peddler",
@@ -307,7 +314,7 @@
       "build": {
         "name": "Plain5",
         "race": "AFFECTER_Human",
-        "lvl": 4.0,
+        "lvl": 4,
         "offer": "Least",
         "roll": "max",
         "bg": "AFFECTER_CursedChild",
@@ -335,11 +342,11 @@
         "tags": {
           "Accessory1": [
             {
-              "i": 2.0,
+              "i": 2,
               "d": 1
             },
             {
-              "i": 3.0,
+              "i": 3,
               "v": 0.15
             }
           ]
@@ -347,13 +354,13 @@
         "portrait": "HumanStandardMale_022",
         "advanced": false,
         "manual": {
-          "Intelligence": 39.0,
+          "Intelligence": 39,
           "CrossbowSkillAptitude": "33.5"
         },
         "addShield": false,
         "hideHead": false,
         "passiveStacks": {
-          "SKILL_SharpShooter": 120.0
+          "SKILL_SharpShooter": 120
         },
         "shelf": {
           "Blitz": [
@@ -372,7 +379,7 @@
       "build": {
         "name": "Unit 6",
         "race": "AFFECTER_LizardMan",
-        "lvl": 4.0,
+        "lvl": 4,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Hunter",
@@ -385,7 +392,10 @@
           "Agility": "Outstanding",
           "Perception": "Exceptional"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Blitz",
+          "Harmony"
+        ],
         "learned": [
           "SKILL_FastHand",
           "SKILL_TwinThrust",
@@ -429,7 +439,7 @@
       "build": {
         "name": "Élodie Ünïcødé 7",
         "race": "AFFECTER_Lycan",
-        "lvl": 12.0,
+        "lvl": 12,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Begger",
@@ -442,7 +452,9 @@
           "Agility": "Moderate",
           "Perception": "Moderate"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Fortress"
+        ],
         "learned": [
           "SKILL_ArrowRain",
           "SKILL_IronClad",
@@ -462,7 +474,7 @@
         "tags": {
           "Accessory1": [
             {
-              "i": 5.0,
+              "i": 5,
               "v": 14.1
             }
           ]
@@ -485,7 +497,7 @@
       "build": {
         "name": "\"Quoted\" \\ back 8",
         "race": "AFFECTER_Elf",
-        "lvl": 8.0,
+        "lvl": 8,
         "offer": "Least",
         "roll": "min",
         "bg": "AFFECTER_Begger",
@@ -498,7 +510,9 @@
           "Agility": "Outstanding",
           "Perception": "Moderate"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Fortress"
+        ],
         "learned": [
           "SKILL_AnkleBreak",
           "SKILL_BarrierResurge"
@@ -534,7 +548,7 @@
       "build": {
         "name": "LongLongLongLongLongLongLongLongLongLong9",
         "race": "AFFECTER_Human",
-        "lvl": 6.0,
+        "lvl": 6,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Blacksmith",
@@ -547,7 +561,10 @@
           "Agility": "Outstanding",
           "Perception": "Outstanding"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Fortress",
+          "Blitz"
+        ],
         "learned": [
           "SKILL_BattleStomp",
           "SKILL_DestructiveSplit",
@@ -574,7 +591,7 @@
         "addShield": false,
         "hideHead": false,
         "passiveStacks": {
-          "SKILL_SharpShooter": 120.0
+          "SKILL_SharpShooter": 120
         },
         "shelf": {
           "Blunt": [
@@ -596,7 +613,7 @@
       "build": {
         "name": "日本語 10",
         "race": "AFFECTER_LizardMan",
-        "lvl": 2.0,
+        "lvl": 2,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_CursedChild",
@@ -628,15 +645,15 @@
         },
         "tags": {
           "Accessory1": [
-            1.0,
+            1,
             {
-              "i": 1.0,
+              "i": 1,
               "v": 14.5
             }
           ],
           "Accessory2": [
             {
-              "i": 5.0,
+              "i": 5,
               "v": 8.65
             }
           ]
@@ -659,7 +676,7 @@
       "build": {
         "name": "Plain11",
         "race": "AFFECTER_Lycan",
-        "lvl": 5.0,
+        "lvl": 5,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Miner",
@@ -672,7 +689,9 @@
           "Agility": "Exceptional",
           "Perception": "Genius"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Fortress"
+        ],
         "learned": [
           "SKILL_Fortified"
         ],
@@ -711,7 +730,7 @@
       "build": {
         "name": "Unit 12",
         "race": "AFFECTER_Elf",
-        "lvl": 12.0,
+        "lvl": 12,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Squire",
@@ -724,7 +743,9 @@
           "Agility": "Genius",
           "Perception": "Exceptional"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Guardian"
+        ],
         "learned": [
           "SKILL_Bastion"
         ],
@@ -771,7 +792,7 @@
       "build": {
         "name": "Élodie Ünïcødé 13",
         "race": "AFFECTER_Human",
-        "lvl": 12.0,
+        "lvl": 12,
         "offer": "Least",
         "roll": "max",
         "bg": "AFFECTER_ExiledLord",
@@ -784,7 +805,9 @@
           "Agility": "Outstanding",
           "Perception": "Poor"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Guardian"
+        ],
         "learned": [
           "SKILL_Bastion"
         ],
@@ -806,18 +829,18 @@
         "tags": {
           "Accessory1": [
             {
-              "i": 3.0,
+              "i": 3,
               "v": 6.71
             }
           ],
           "Accessory2": [
             {
-              "i": 5.0,
-              "v": 4.0
+              "i": 5,
+              "v": 4
             },
             {
-              "i": 1.0,
-              "v": 10.0
+              "i": 1,
+              "v": 10
             }
           ]
         },
@@ -827,7 +850,7 @@
         "addShield": false,
         "hideHead": false,
         "passiveStacks": {
-          "SKILL_DeepWater": 2600.0
+          "SKILL_DeepWater": 2600
         },
         "shelf": {
           "Sword": [
@@ -849,7 +872,7 @@
       "build": {
         "name": "\"Quoted\" \\ back 14",
         "race": "AFFECTER_LizardMan",
-        "lvl": 7.0,
+        "lvl": 7,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Blacksmith",
@@ -862,7 +885,9 @@
           "Agility": "Genius",
           "Perception": "Exceptional"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Fortress"
+        ],
         "learned": [
           "SKILL_Fortified",
           "SKILL_ArrowRain",
@@ -902,7 +927,7 @@
       "build": {
         "name": "LongLongLongLongLongLongLongLongLongLong15",
         "race": "AFFECTER_Lycan",
-        "lvl": 8.0,
+        "lvl": 8,
         "offer": "Least",
         "roll": "max",
         "bg": "AFFECTER_Wanderer",
@@ -948,7 +973,7 @@
       "build": {
         "name": "日本語 16",
         "race": "AFFECTER_Elf",
-        "lvl": 11.0,
+        "lvl": 11,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Peddler",
@@ -961,7 +986,9 @@
           "Agility": "Poor",
           "Perception": "Outstanding"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Burst"
+        ],
         "learned": [
           "SKILL_Ignition",
           "SKILL_FireProof",
@@ -982,11 +1009,11 @@
         "tags": {
           "Accessory2": [
             {
-              "i": 3.0,
+              "i": 3,
               "v": 7.5
             },
             {
-              "i": 2.0,
+              "i": 2,
               "v": 7.5,
               "d": 1
             }
@@ -1017,7 +1044,7 @@
       "build": {
         "name": "Plain17",
         "race": "AFFECTER_Human",
-        "lvl": 10.0,
+        "lvl": 10,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Begger",
@@ -1046,7 +1073,7 @@
         },
         "tags": {
           "Accessory1": [
-            2.0
+            2
           ]
         },
         "portrait": "HumanStandardFemale_021",
@@ -1058,7 +1085,7 @@
         "addShield": false,
         "hideHead": false,
         "passiveStacks": {
-          "SKILL_DeepWater": 5.0
+          "SKILL_DeepWater": 5
         },
         "shelf": {
           "Tide": [
@@ -1077,7 +1104,7 @@
       "build": {
         "name": "Unit 18",
         "race": "AFFECTER_LizardMan",
-        "lvl": 6.0,
+        "lvl": 6,
         "offer": "Least",
         "roll": "max",
         "bg": "AFFECTER_Messenger",
@@ -1113,7 +1140,7 @@
         "tags": {
           "Accessory1": [
             {
-              "i": 9.0,
+              "i": 9,
               "v": 14.35
             }
           ]
@@ -1136,7 +1163,7 @@
       "build": {
         "name": "Élodie Ünïcødé 19",
         "race": "AFFECTER_Lycan",
-        "lvl": 1.0,
+        "lvl": 1,
         "offer": "Least",
         "roll": "min",
         "bg": "AFFECTER_NobleAdventurer",
@@ -1149,7 +1176,9 @@
           "Agility": "Exceptional",
           "Perception": "Exceptional"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Blitz"
+        ],
         "learned": [
           "SKILL_FastHand"
         ],
@@ -1181,7 +1210,7 @@
       "build": {
         "name": "\"Quoted\" \\ back 20",
         "race": "AFFECTER_Elf",
-        "lvl": 11.0,
+        "lvl": 11,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Blacksmith",
@@ -1194,7 +1223,9 @@
           "Agility": "Exceptional",
           "Perception": "Moderate"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Fortress"
+        ],
         "learned": [
           "SKILL_Slay",
           "SKILL_BattleStomp",
@@ -1214,7 +1245,7 @@
         "tags": {
           "Accessory2": [
             {
-              "i": 12.0,
+              "i": 12,
               "v": 7.5
             }
           ]
@@ -1241,7 +1272,7 @@
       "build": {
         "name": "LongLongLongLongLongLongLongLongLongLong21",
         "race": "AFFECTER_Human",
-        "lvl": 8.0,
+        "lvl": 8,
         "offer": "Least",
         "roll": "max",
         "bg": "AFFECTER_CityGuard",
@@ -1276,7 +1307,7 @@
         "addShield": false,
         "hideHead": false,
         "passiveStacks": {
-          "SKILL_DeepWater": 5.0
+          "SKILL_DeepWater": 5
         },
         "shelf": {
           "Tide": [
@@ -1295,7 +1326,7 @@
       "build": {
         "name": "日本語 22",
         "race": "AFFECTER_LizardMan",
-        "lvl": 4.0,
+        "lvl": 4,
         "offer": "Least",
         "roll": "max",
         "bg": "AFFECTER_Messenger",
@@ -1344,7 +1375,7 @@
       "build": {
         "name": "Plain23",
         "race": "AFFECTER_Lycan",
-        "lvl": 5.0,
+        "lvl": 5,
         "offer": "Least",
         "roll": "min",
         "bg": "AFFECTER_Carter",
@@ -1357,7 +1388,9 @@
           "Agility": "Poor",
           "Perception": "Outstanding"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Execution"
+        ],
         "learned": [
           "SKILL_CrimsonRecoil"
         ],
@@ -1377,8 +1410,8 @@
         "tags": {
           "Accessory2": [
             {
-              "i": 4.0,
-              "v": 10.0
+              "i": 4,
+              "v": 10
             }
           ]
         },
@@ -1407,7 +1440,7 @@
       "build": {
         "name": "Unit 24",
         "race": "AFFECTER_Elf",
-        "lvl": 12.0,
+        "lvl": 12,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_CursedChild",
@@ -1420,7 +1453,9 @@
           "Agility": "Poor",
           "Perception": "Exceptional"
         },
-        "insctrees": [],
+        "insctrees": [
+          "Harmony"
+        ],
         "learned": [
           "SKILL_HealingTouch",
           "SKILL_BlazingEcho"
@@ -1464,7 +1499,7 @@
       "build": {
         "name": "Élodie Ünïcødé 25",
         "race": "AFFECTER_Human",
-        "lvl": 5.0,
+        "lvl": 5,
         "offer": "Least",
         "roll": "max",
         "bg": "AFFECTER_Slave",
@@ -1500,7 +1535,7 @@
         "addShield": false,
         "hideHead": false,
         "passiveStacks": {
-          "SKILL_DeepWater": 5.0
+          "SKILL_DeepWater": 5
         },
         "shelf": {
           "Fortress": [
@@ -1528,7 +1563,7 @@
       "build": {
         "name": "\"Quoted\" \\ back 26",
         "race": "AFFECTER_LizardMan",
-        "lvl": 7.0,
+        "lvl": 7,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Mercenary",
@@ -1579,7 +1614,7 @@
       "build": {
         "name": "LongLongLongLongLongLongLongLongLongLong27",
         "race": "AFFECTER_Lycan",
-        "lvl": 3.0,
+        "lvl": 3,
         "offer": "Least",
         "roll": "max",
         "bg": "AFFECTER_Gambler",
@@ -1624,7 +1659,7 @@
       "build": {
         "name": "日本語 28",
         "race": "AFFECTER_Elf",
-        "lvl": 1.0,
+        "lvl": 1,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_CursedChild",
@@ -1674,7 +1709,7 @@
       "build": {
         "name": "Plain29",
         "race": "AFFECTER_Human",
-        "lvl": 9.0,
+        "lvl": 9,
         "offer": "Least",
         "roll": "avg",
         "bg": "AFFECTER_Deserter",
@@ -1709,7 +1744,7 @@
         "addShield": false,
         "hideHead": false,
         "passiveStacks": {
-          "SKILL_DeepWater": 30.0
+          "SKILL_DeepWater": 30
         },
         "shelf": {
           "Guardian": [

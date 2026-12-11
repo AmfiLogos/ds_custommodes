@@ -23,6 +23,7 @@ static void *k_raycaster, *k_mask2d, *k_tbase;
 static cm_m m_finds, m_tb_id, m_scr_w;
 static int32_t ctx_size, f_hidehold = -1;
 static Obj (*array_new)(void *klass, uintptr_t n);
+static Obj (*x_invoke)(const void *mi, void *obj, void **params, Obj *exc);
 
 static void tick(void *ud);
 static void init(void) {
@@ -37,6 +38,7 @@ static void init(void) {
     ctx_size = k_ctx && value_size ? (int32_t)value_size(k_ctx, NULL) : 0;
     int32_t o = cm_il_field(k_ctx, "<HideHoldLayout>k__BackingField"); f_hidehold = o >= 0x10 ? o - 0x10 : -1;   /* value type: minus the header */
     *(void **)&array_new = H->il2cpp_fn("il2cpp_array_new");
+    *(void **)&x_invoke = H->il2cpp_fn("il2cpp_runtime_invoke");
     k_v3 = cm_il_class("UnityEngine", "Vector3"); k_canvas = cm_il_class("UnityEngine", "Canvas");
     m_mouse = cm_il_method("UnityEngine", "Input", "get_mousePosition", 0, NULL);
     m_corners = cm_il_method("UnityEngine", "RectTransform", "GetWorldCorners", 1, NULL);
@@ -55,7 +57,7 @@ static void init(void) {
     m_finds = cm_il_method("UnityEngine", "Object", "FindObjectsOfType", 1, "System.Type");
     m_tb_id = cm_il_method("Refactor.UI", "Tooltip_Base", "get_TooltipID", 0, NULL);
     m_scr_w = cm_il_method("UnityEngine", "Screen", "get_width", 0, NULL);
-    ok = k_tui && m_show.fn && m_hide.fn && ctx_size > 0 && ctx_size <= 0xC0 && f_hidehold >= 0 && f_hidehold < ctx_size &&
+    ok = k_tui && m_show.mi && m_hide.fn && x_invoke && ctx_size > 0 && ctx_size <= 0x180 && f_hidehold >= 0 && f_hidehold < ctx_size &&
          array_new && k_v3 && m_mouse.fn && m_corners.fn;
     cmw_log("tf: game hover cards %s (TooltipContext %#x, HideHoldLayout %#x)", ok ? "on" : "OFF", ctx_size, f_hidehold);
     if (ok) cmw_tick_add(tick, NULL);
@@ -172,9 +174,13 @@ static int move_screen(float dx, float dy) {
     return 1;
 }
 static void show_at(int i, V2 pos) {
-    Obj v = view(); if (!v) return;
-    struct { uint8_t b[0xC0]; } ctx; memset(&ctx, 0, sizeof ctx); ctx.b[f_hidehold] = 1;   /* no "hold for more" part */
-    CM_CALL(m_show, void, Obj, Guid, int, Obj, V2, int, __typeof__(ctx), const void *)(v, TIP_ID, T[i].type, cm_il_str(T[i].key), pos, 0, ctx, m_show.mi);
+    Obj v = view(); if (!v || !x_invoke || !m_show.mi) return;
+    uint8_t ctx[0x180]; memset(ctx, 0, sizeof ctx); ctx[f_hidehold] = 1;   /* no "hold for more" part */
+    Guid g = TIP_ID; int type = T[i].type, talent = 0;
+    void *a[6] = { &g, &type, cm_il_str(T[i].key), &pos, &talent, ctx };
+    Obj exc = NULL;
+    x_invoke(m_show.mi, v, a, &exc);
+    if (exc) cmw_log("tf: game hover card threw for %s", T[i].key);
 }
 /* the side, once the card's width is known: right of the window, else left of it, each only inside the screen and NEXT TO
    the element (loader kit dsl_ui.c tip_choose, owner 2026-11-01: a card at the window's far side is "kind of off"; near_px =

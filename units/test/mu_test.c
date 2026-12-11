@@ -442,6 +442,13 @@ static void t_dual_build(const char *tmpdir, const char *link) {
         CHECK(en != NULL, "dual: unknown portrait falls back cleanly: %s", e);
         jfree(en);
     }
+    int tree_ix = A[0].ntrees > 0 ? A[0].trees[0] : (A[0].bg >= 0 && WU_BG_MAINS[A[0].bg][0] >= 0 ? WU_BG_MAINS[A[0].bg][0] : -1);
+    if (tree_ix >= 0) {
+        deny_kind = 4; deny_key = WK_TREE[tree_ix];
+        en = pb_entry(&A[0], "test", notes, sizeof notes, e, sizeof e);
+        CHECK(!en && strstr(e, "not in this game version"), "dual: unknown skill tree rejected: %s", e);
+        jfree(en);
+    }
     deny_kind = -1; deny_key = NULL;
     pb_set_known_check(NULL);
 }

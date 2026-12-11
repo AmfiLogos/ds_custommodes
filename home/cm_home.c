@@ -255,7 +255,8 @@ int cm_game_version(char *out, size_t n) {
 }
 
 int cm_game_known(int kind, const char *key) {
-    static void *k_dsm;
+    static void *k_dsm, *k_mtree, *k_stree;
+    static void *(*f_by_name)(void *, const char *);
     static cm_m m_ready, m_item, m_aff, m_skill, m_prof;
     static int tried;
     if (!key || !*key) return 0;
@@ -263,11 +264,18 @@ int cm_game_known(int kind, const char *key) {
     if (!tried) {
         tried = 1;
         k_dsm = cm_il_class("Refactor.Util", "DataSheetManager");
+        k_mtree = cm_il_class("Refactor", "MainSkillTreeType");
+        k_stree = cm_il_class("Refactor", "SubSkillTreeType");
+        *(void **)&f_by_name = H->il2cpp_fn ? H->il2cpp_fn("il2cpp_class_get_field_from_name") : NULL;
         m_ready = cm_il_method("Refactor.Util", "DataSheetManager", "get_IsReady", 0, NULL);
         m_item = cm_il_method("Refactor.Util", "DataSheetManager", "GetItemData", 1, "System.String");
         m_aff = cm_il_method("Refactor.Util", "DataSheetManager", "GetAffecterData", 1, "System.String");
         m_skill = cm_il_method("Refactor.Util", "DataSheetManager", "GetSkillData", 1, "System.String");
         m_prof = cm_il_method("Refactor.Util", "DataSheetManager", "GetUnitProfileData", 1, "System.String");
+    }
+    if (kind == 4) {
+        if (!f_by_name || (!k_mtree && !k_stree)) return 1;
+        return (k_mtree && f_by_name(k_mtree, key) != NULL) || (k_stree && f_by_name(k_stree, key) != NULL);
     }
     cm_m m = kind == 0 ? m_item : kind == 1 ? m_aff : kind == 2 ? m_skill : kind == 3 ? m_prof : (cm_m){ 0 };
     Obj dsm = k_dsm ? cm_find(k_dsm, true) : NULL;
