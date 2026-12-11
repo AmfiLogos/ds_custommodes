@@ -4,6 +4,12 @@ What changed in each version, newest first. Downloads: the GitHub releases of th
 
 ## Units Laboratory (custom-modes)
 
+### 0.1.52 (2026-12-11)
+
+- Mac: added dual-build support for both the current game build (`25846389`, `DS_B.0.4.29`) and Update 4 Beta (`27316807`, `DS_B.0.4.38`) in one build.
+- Refreshed built-in wiki, card, and unit tables for Update 4 Beta (`DS_B.0.4.38`), including the 7 new sub skill trees and new items/inscriptions, while guarding older game builds cleanly against newer keys and skill trees.
+- Test Fights: updated save-header, save-data, `OutGame.json` record protection (including killed-enemy and trait-obtained records), hover-card context, and save-loader support for `DS_B.0.4.38` alongside `DS_B.0.4.29`, and improved wiki cache switching across builds.
+
 ### 0.1.51 (2026-12-07)
 
 - Synced shared code with the Multiplayer mod, including the Foreign Expedition ground-loot fix so items dropped on the ground come home properly.
