@@ -12,6 +12,7 @@
 #include "cm_i18n.h"
 #include "cm_look.h"
 #include "mu_look.h"
+#include "fe/fe_json.h"
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -203,8 +204,80 @@ static void lang_changed(void) {
     if (cm_i18n_loader_relabels()) dsl_title_add_button(H, ME, TR("Units Laboratory"), 110, NULL, on_title, NULL);
 }
 
+/* ------------------------------------------------------------------ supported game builds (mod.json) & runtime game info */
+#define SUP_BMAX 16
+static char sup_builds[SUP_BMAX][32];
+static int nsup_builds, sup_any;
+
+static void load_supported_builds(const DSLHost *host, DSLPlugin *self) {
+    nsup_builds = 0; sup_any = 0;
+    const char *md = cm_mod_dir();
+    if (!md || !*md) return;
+    char p[1240], e[200];
+    snprintf(p, sizeof p, "%s/mod.json", md);
+    jv *m = jload(p, e, sizeof e);
+    if (!m) { host->log(self, "home: mod.json not read (%s): only host build accepted", e); return; }
+    jv *a = jget(m, "game_builds");
+    for (size_t i = 0; a && a->t == JN_ARR && i < a->cnt; i++) {
+        if (!a->v[i] || a->v[i]->t != JN_STR || !a->v[i]->n) continue;
+        if (a->v[i]->n == 1 && a->v[i]->s[0] == '*') { sup_any = 1; continue; }
+        if (nsup_builds < SUP_BMAX)
+            snprintf(sup_builds[nsup_builds++], sizeof sup_builds[0], "%.*s", (int)a->v[i]->n, a->v[i]->s);
+    }
+    jfree(m);
+    host->log(self, "home: supported game_builds from mod.json: %d%s (host: %s)", nsup_builds, sup_any ? " (*)" : "",
+              host->game_build ? host->game_build : "");
+}
+
+int cm_build_supported(const char *build_id) {
+    if (!build_id || !*build_id) return 0;
+    if (H && H->game_build && H->game_build[0] && !strcmp(build_id, H->game_build)) return 1;
+    if (sup_any) return 1;
+    for (int i = 0; i < nsup_builds; i++) if (!strcmp(build_id, sup_builds[i])) return 1;
+    return 0;
+}
+
+int cm_game_version(char *out, size_t n) {
+    if (!out || !n) return -1;
+    out[0] = 0;
+    static char cached[64];
+    if (cached[0]) { snprintf(out, n, "%s", cached); return 0; }
+    if (!H || cm_il_init(H, ME) != 1) return -1;
+    cm_m m = cm_il_method("UnityEngine", "Application", "get_version", 0, NULL);
+    if (!m.fn) return -1;
+    Obj s = CM_CALL(m, Obj, const void *)(m.mi);
+    char v[56] = "";
+    if (s) cm_il_utf8(s, v, sizeof v);
+    if (!v[0]) return -1;
+    snprintf(cached, sizeof cached, "%s%s", strncmp(v, "DS_B.", 5) ? "DS_B." : "", v);
+    snprintf(out, n, "%s", cached);
+    return 0;
+}
+
+int cm_game_known(int kind, const char *key) {
+    static void *k_dsm;
+    static cm_m m_ready, m_item, m_aff, m_skill, m_prof;
+    static int tried;
+    if (!key || !*key) return 0;
+    if (!H || cm_il_init(H, ME) != 1) return 1;
+    if (!tried) {
+        tried = 1;
+        k_dsm = cm_il_class("Refactor.Util", "DataSheetManager");
+        m_ready = cm_il_method("Refactor.Util", "DataSheetManager", "get_IsReady", 0, NULL);
+        m_item = cm_il_method("Refactor.Util", "DataSheetManager", "GetItemData", 1, "System.String");
+        m_aff = cm_il_method("Refactor.Util", "DataSheetManager", "GetAffecterData", 1, "System.String");
+        m_skill = cm_il_method("Refactor.Util", "DataSheetManager", "GetSkillData", 1, "System.String");
+        m_prof = cm_il_method("Refactor.Util", "DataSheetManager", "GetUnitProfileData", 1, "System.String");
+    }
+    cm_m m = kind == 0 ? m_item : kind == 1 ? m_aff : kind == 2 ? m_skill : kind == 3 ? m_prof : (cm_m){ 0 };
+    Obj dsm = k_dsm ? cm_find(k_dsm, true) : NULL;
+    if (!m.fn || !cm_alive(dsm) || (m_ready.fn && !CM_CALL(m_ready, bool, Obj, const void *)(dsm, m_ready.mi))) return 1;
+    return CM_CALL(m, Obj, Obj, Obj, const void *)(dsm, cm_il_str(key), m.mi) != NULL;
+}
+
 int cm_home_init(const DSLHost *host, DSLPlugin *self) {
     H = host; ME = self; U = cm_look_ui(host, self);
+    load_supported_builds(host, self);
     cm_test_register("home", cm_home_test_button, home_state);
     if (!U) { host->log(self, "home: no widget kit (loader older than API 3): the Custom Modes button is off"); return 0; }
     int r = dsl_title_add_button(host, self, TR("Units Laboratory"), 110, NULL, on_title, NULL);

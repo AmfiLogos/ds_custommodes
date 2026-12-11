@@ -18,3 +18,12 @@ void pb_stored_majors(const wk_build *b, double out[6]);
 
 /* 1 when the import folds this skill (builder passive model) as a permanent grant; stat = its first stat name */
 int pb_folded_skill(const char *key, char *stat, size_t n);
+
+/* runtime save header Version ("DS_B.<Application.version>") stamped into manifest.home_save_version so fe_build_hub
+   accepts Units Laboratory units on every supported game build; NULL/"" falls back to WU_GAME_VERSION. */
+void pb_set_game_version(const char *ver);
+
+/* optional runtime table guard (NULL = off, e.g. standalone tests): kind 0 item, 1 affecter/trait, 2 skill, 3 unit profile.
+   Return 1 if known in the running game (or not ready yet), 0 if missing. Keeps an older build safe when tables are newer. */
+typedef int (*pb_known_fn)(int kind, const char *key);
+void pb_set_known_check(pb_known_fn fn);

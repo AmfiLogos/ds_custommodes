@@ -29,6 +29,11 @@ void sgc_init(sgc *c, const char *root) {
     c->timeout_ms = 30000;
 }
 
+void sgc_prefer_build(sgc *c, const char *game_build) {
+    if (!c) return;
+    snprintf(c->prefer_build, sizeof c->prefer_build, "%s", game_build ? game_build : "");
+}
+
 void sgc_default_root(const char *pdp, char *out, size_t n) {
 #ifdef _WIN32
     snprintf(out, n, "%s\\Mods\\custom-modes\\wiki", pdp);
@@ -100,8 +105,18 @@ static int load_cached(sgc *c, sg_sources *o) {
     return 0;
 }
 
-/* all three or nothing; the tags of data.js and savegen.js must agree (one deploy) */
-static int download_set(sgc *c, char *err, size_t errn) {
+static int cached_data_tag(sgc *c, char *out, size_t on) {
+    char p[1100]; snprintf(p, sizeof p, "%s/builder/%s", c->root, SCRIPTS[0]);
+    size_t n = 0; char *d = slurp(p, &n);
+    if (!d) return -1;
+    int rc = sgc_tag_of_data(d, n, out, on);
+    free(d);
+    return rc;
+}
+
+/* all three or nothing; the tags of data.js and savegen.js must agree (one deploy).
+   Returns 0 downloaded, 1 kept exact-match cache (wiki serves another build), -1 error. */
+static int download_set(sgc *c, int keep_exact, char *err, size_t errn) {
     cmh_resp r[3]; memset(r, 0, sizeof r);
     int rc = -1;
     for (int i = 0; i < 3; i++) {
@@ -114,6 +129,7 @@ static int download_set(sgc *c, char *err, size_t errn) {
         snprintf(err, errn, "%s", TR("the wiki's files do not say which game version they are for")); goto out;
     }
     if (strcmp(t1, t2)) { snprintf(err, errn, TR("the wiki is between two updates (data %s, generator %s); try again in a minute"), t1, t2); goto out; }
+    if (keep_exact && c->prefer_build[0] && strcmp(t1, c->prefer_build)) { rc = 1; goto out; }
     char dir[1100]; snprintf(dir, sizeof dir, "%s/builder", c->root); mkdirs(dir);
     for (int i = 0; i < 3; i++) {
         char p[1100]; snprintf(p, sizeof p, "%s/%s", dir, SCRIPTS[i]);
@@ -126,21 +142,24 @@ out:
 }
 
 int sgc_scripts(sgc *c, long max_age_s, sg_sources *out, char *status, size_t sn, char *err, size_t errn) {
-    char p[1100], e2[300] = "";
+    char p[1100], e2[300] = "", ctag[32] = "";
     snprintf(p, sizeof p, "%s/builder/%s", c->root, SCRIPTS[0]);
     struct stat st;
     int have = stat(p, &st) == 0;
+    int have_exact = have && c->prefer_build[0] && !cached_data_tag(c, ctag, sizeof ctag) && !strcmp(ctag, c->prefer_build);
     long age = have ? (long)(time(NULL) - st.st_mtime) : -1;
-    int want = !have || (max_age_s >= 0 && age > max_age_s);
+    int want = !have || (max_age_s >= 0 && (age > max_age_s || (c->prefer_build[0] && ctag[0] && !have_exact)));
     const char *what = "cached";
     if (want) {
-        if (download_set(c, e2, sizeof e2) == 0) what = "downloaded";
+        int dr = download_set(c, have_exact, e2, sizeof e2);
+        if (dr == 0) what = "downloaded";
+        else if (dr == 1) what = "cached";
         else if (!have) { snprintf(err, errn, "%s", e2); return -1; }
         else what = "offline";
     }
     if (load_cached(c, out)) {
         /* a damaged set: one fresh try */
-        if (download_set(c, e2, sizeof e2) || load_cached(c, out)) { snprintf(err, errn, TR("the cached wiki files are unreadable: %s"), e2); return -1; }
+        if (download_set(c, 0, e2, sizeof e2) || load_cached(c, out)) { snprintf(err, errn, TR("the cached wiki files are unreadable: %s"), e2); return -1; }
         what = "downloaded";
     }
     if (status && sn) {

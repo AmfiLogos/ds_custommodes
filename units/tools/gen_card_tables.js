@@ -77,4 +77,4 @@ out.push(`#define MUC_PG_ORDER_N ${Object.keys(D.passiveGrants).length}`);
 out.push(`#define MUC_SLOT_ORDER_N ${D.slots.length}`);
 out.push(`#define MUC_QUICK_SLOTS ${c.quickSlotCount()}`);
 out.push(`#define MUC_BANKED_NEEDS_SKILL ${D.consts.bankedNeedsSkill ? 1 : 0}`);
-process.stdout.write(out.join('\n').replace(/static const char \*const/g, 'static const char *const') + '\n');
+process.stdout.write(out.join('\n').replace(/static const char \*const/g, 'static const char *const') + '\n', () => process.exit(0));

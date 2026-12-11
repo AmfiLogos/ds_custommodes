@@ -26,6 +26,6 @@ builder:
 	nice -n 10 node builder_vs_c.js $(O)/card_tool $(N) 11
 	nice -n 10 node builder_vs_c.js $(O)/card_tool $(N) 424242
 tables:
-	node ../tools/gen_card_tables.js > ../mu_card_tables.h.new && mv ../mu_card_tables.h.new ../mu_card_tables.h
 	node ../tools/gen_wiki_tables.js > $(U)/pvp_wiki_tables.h.new && mv $(U)/pvp_wiki_tables.h.new $(U)/pvp_wiki_tables.h
+	node ../tools/gen_card_tables.js > ../mu_card_tables.h.new && mv ../mu_card_tables.h.new ../mu_card_tables.h
 .PHONY: test builder tables

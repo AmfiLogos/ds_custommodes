@@ -5,8 +5,8 @@
 set -e
 # R = the ds_multiplayer root (headers src/ sdk/, build output): MP_ROOT, else the parent folder when this repo sits in it as custom/, else ~/ds_multiplayer
 H=${0:A:h}; C=${H:h}; R=${MP_ROOT:-${C:h}}; [[ -n $MP_ROOT || -f $R/src/mp_api.h ]] || R=$HOME/ds_multiplayer; B=$R/build_bld; mkdir -p $B/obj
-CF=(-arch arm64 -mmacosx-version-min=12.0 -D_DARWIN_C_SOURCE -O2 -Wall -Wno-unused-function -fwrapv -I$R/sdk -I$R/src
-    -I$C -I$C/fe -I$C/fights -I$C/units -I$C/builder)
+CF=(-arch arm64 -mmacosx-version-min=12.0 -D_DARWIN_C_SOURCE -O2 -Wall -Wno-unused-function -fwrapv -I$R/sdk
+    -I$C -I$C/fe -I$C/fights -I$C/units -I$C/builder -I$R/src)
 SRCS=(fights/qjs_quickjs.c fights/qjs_cutils.c fights/qjs_dtoa.c fights/qjs_regexp.c fights/qjs_unicode.c fights/tinf/tinflate.c
       fights/sg_embed.c builder/bld_js.c builder/bld_embed.c
       fe/fe_json.c fe/fe_save.c units/pvp_wiki.c units/pvp_build.c units/myunits.c units/wk_link.c units/wk_http.c units/test/dsi_impl.c)

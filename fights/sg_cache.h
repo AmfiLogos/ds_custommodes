@@ -13,9 +13,11 @@
 typedef struct sgc {
     char root[1024];
     int  timeout_ms;          /* per request; default 30000 */
+    char prefer_build[32];    /* optional: running game build id (keeps an exact-match cache; refreshes a mismatched cache at once) */
 } sgc;
 
 void sgc_init(sgc *c, const char *root);
+void sgc_prefer_build(sgc *c, const char *game_build);
 
 /* <persistent data path>/Mods/custom-modes/wiki (same base folder as Mods/units/library.json) */
 void sgc_default_root(const char *persistent_data_path, char *out, size_t n);

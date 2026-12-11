@@ -191,6 +191,10 @@ void pb_stored_majors(const wk_build *b, double out[6]) {
 static const char *const FLAT_ITEM_STATS[11] = { "CriticalChance", "CriticalDamageBonus", "CooldownReduction", "HitChance", "DodgeChance",
     "GuardChance", "GuardDamageReduction", "PhysicalResistance", "MagicResistance", "MovementSpeed", "HealthPercentageRegeneration" };
 static const char *const ZERO = "00000000-0000-0000-0000-000000000000";
+static char pb_game_ver[64];
+static pb_known_fn pb_known;
+void pb_set_game_version(const char *ver) { snprintf(pb_game_ver, sizeof pb_game_ver, "%s", ver ? ver : ""); }
+void pb_set_known_check(pb_known_fn fn) { pb_known = fn; }
 static void empty_slot(sb *o) { sp(o, "{\"Guid\":\"%s\",\"Key\":\"\",\"Amount\":0,\"AutoFixed\":false}", ZERO); }
 
 jv *pb_entry(const wk_build *b, const char *player_uid, char *notes, size_t notesn, char *err, size_t errn) {
@@ -200,11 +204,16 @@ jv *pb_entry(const wk_build *b, const char *player_uid, char *notes, size_t note
     for (int m = 0; m < 6; m++) if (b->tal[m] < 0 || b->tal[m] > 4) { snprintf(err, errn, "%s", TR("talent tier out of range")); return NULL; }
     keys K = { 0 }; stats S, PG; majors M;
     unit_affecters(b, &K); unit_stats(b, &K, &S); passive_grants(b, &PG); add_grants(&S, &PG); calc_majors(b, &K, &S, &M);
+    if (pb_known) {
+        for (int i = 0; i < K.n; i++)
+            if (!pb_known(1, K.k[i])) { snprintf(err, errn, TR("%s %.*s is not in this game version"), TR("trait"), (int)strlen(K.k[i]), K.k[i]); return NULL; }
+    }
     int tr[72], nt = unit_trees(b, tr);
     /* gear: each item in its own slot */
     for (int s = 0; s < WK_SLOT_N && s < WK_SLOTS; s++) {
         int it = b->eq[s]; if (it < 0) continue;
         if (it >= WK_ITEM_N || WU_ITEM[it].slot != s) { snprintf(err, errn, TR("%s cannot go in the %s slot"), wk_item_key(it), wk_slot_name(s)); return NULL; }
+        if (pb_known && !pb_known(0, WK_ITEM[it])) { snprintf(err, errn, TR("item %.*s is not in this game version"), (int)strlen(WK_ITEM[it]), WK_ITEM[it]); return NULL; }
         for (int k = 0; k < b->ntag[s]; k++) {
             int ix = b->tag[s][k].idx; if (ix >= WU_ITEM[it].ntag) { snprintf(err, errn, TR("%s: bonus %d is not in its pool"), WK_ITEM[it], ix); return NULL; }
             const float *lh = WU_TAG_LOHI[WU_ITEM[it].tag_at + ix];
@@ -217,6 +226,7 @@ jv *pb_entry(const wk_build *b, const char *player_uid, char *notes, size_t note
     for (int i = 0; i < b->nlearned; i++) {
         int sk = b->learned[i], t = WU_SKILL[sk].tree;
         if (t < 0 || !has_tree(b, tr, nt, t)) { snprintf(err, errn, TR("%s is not in one of this unit's skill trees"), WK_SKILL[sk]); return NULL; }
+        if (pb_known && !pb_known(2, WK_SKILL[sk])) { snprintf(err, errn, TR("%s %.*s is not in this game version"), TR("skill"), (int)strlen(WK_SKILL[sk]), WK_SKILL[sk]); return NULL; }
         int kind = WU_TREE_KIND[t]; if (kind < 0) { snprintf(err, errn, TR("tree %s has no pool"), WK_TREE[t]); return NULL; }
         double apt = WU_TREE_APT[t] ? rhe(sflat(&S, WU_TREE_APT[t])) : 0;
         used[kind] += kind == 0 ? WU_SKILL[sk].sp - apt : WU_SKILL[sk].sp;
@@ -232,6 +242,12 @@ jv *pb_entry(const wk_build *b, const char *player_uid, char *notes, size_t note
     /* profile */
     int pi = b->portrait >= 0 && b->portrait < WU_PROF_N[b->race] ? b->portrait : 0;
     const wu_profile *P = &WU_PROF[b->race][pi];
+    if (pb_known && !pb_known(3, P->key)) {
+        const wu_profile *fb = NULL;
+        for (int j = 0; j < WU_PROF_N[b->race]; j++) if (pb_known(3, WU_PROF[b->race][j].key)) { fb = &WU_PROF[b->race][j]; break; }
+        if (!fb) { snprintf(err, errn, TR("race %s has no look (portraits) in this game build"), wk_race_key(b->race)); return NULL; }
+        P = fb;
+    }
     char defname[96]; snprintf(defname, sizeof defname, "TEXTKEY_PLAYERNAME_%s_%s_0", WU_RACE_NAME[b->race], P->gender ? "Female" : "Male");
     /* a name that is a text key (a save unit never renamed: TEXTKEY_PLAYERNAME_...) goes in BOTH name fields, as the game
      * keeps such a unit. The game shows UnitNameTextKey as typed when it is not DefaultUnitNameTextKey (a renamed unit;
@@ -266,6 +282,7 @@ jv *pb_entry(const wk_build *b, const char *player_uid, char *notes, size_t note
     for (int i = 0; i < K.n; i++) sp(&o, "%s{\"Key\":\"%s\",\"Stack\":1,\"Duration\":0.0,\"InitialDuration\":0.0}", nh++ ? "," : "", K.k[i]);
     for (int sk = 0; sk < WK_SKILL_N; sk++) {                         /* milestone counters (see milestone_count) */
         int n = milestone_count(b, sk, tr, nt); if (n <= 0 || khas(&K, WU_PG[sk].aff)) continue;
+        if (pb_known && !pb_known(1, WU_PG[sk].aff)) continue;
         sp(&o, "%s{\"Key\":\"%s\",\"Stack\":%d,\"Duration\":0.0,\"InitialDuration\":0.0}", nh++ ? "," : "", WU_PG[sk].aff, n);
     }
     for (int i = 0; i < b->npstk; i++) if (!WU_PG[b->pstk[i].skill].known || !WU_PG[b->pstk[i].skill].nthr)
@@ -292,6 +309,7 @@ jv *pb_entry(const wk_build *b, const char *player_uid, char *notes, size_t note
         int it = b->eq[s]; if (it < 0) continue;
         for (int k = 0; k < WU_ITEM[it].nskill; k++) {
             const char *sk = WU_ITEM_SKILLS[WU_ITEM[it].skill_at + k]; int ty = WU_ITEM_SKILL_TYPE[WU_ITEM[it].skill_at + k];
+            if (pb_known && !pb_known(2, sk)) continue;
             if (ty == 2) ADDU(basic, nb, sk); else if (ty == 1) { ADDU(pas, np, sk); ADDU(extra, ne, sk); } else { ADDU(act, na, sk); ADDU(extra, ne, sk); }
         }
     }
@@ -355,7 +373,8 @@ jv *pb_entry(const wk_build *b, const char *player_uid, char *notes, size_t note
     fe_new_id(id); snprintf(h, sizeof h, "%016llx", (unsigned long long)jhash(cl)); fe_progress_sig(cl, ps);
     snprintf(hv, sizeof hv, "%016llx", (unsigned long long)wk_hash(b, 1));
     jset(m, "export_id", jstrv(id)); jset(m, "player_uid", jstrv(player_uid ? player_uid : ""));
-    jset(m, "home_campaign_guid", jstrv(ZERO)); jset(m, "home_save_name", jstrv("wiki link")); jset(m, "home_save_version", jstrv(WU_GAME_VERSION));   /* fe_build_hub refuses a unit of another version */
+    jset(m, "home_campaign_guid", jstrv(ZERO)); jset(m, "home_save_name", jstrv("wiki link"));
+    jset(m, "home_save_version", jstrv(pb_game_ver[0] ? pb_game_ver : WU_GAME_VERSION));   /* fe_build_hub matches running hub Version */
     jset(m, "unit_guid", jstrv(ug)); jset(m, "closure_hash", jstrv(h)); jset(m, "progress_sig", jstrv(ps));
     jv *pr = fe_comp(jpath(cl, "unit.components"), 10);
     jset(m, "name_key", jcopy(jget(pr, "UnitNameTextKey"))); jset(m, "level", jnum_i(b->lvl)); jset(m, "exp", jnum_i(0));

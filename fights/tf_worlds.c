@@ -121,7 +121,7 @@ int tf_restart(void) {
  * (LoadCampaign: MoveSceneToTitle, then TryLoad), so "the title is gone" alone would remove the world it is loading.
  * Checked every 30 frames. */
 static int loading, frames;
-static int load_seen;                                             /* TryLoad hooked (below); in_test: a test world is loaded */
+static int load_seen, deser_on;                                   /* TryLoad / Deserialize hooks; in_test: a test world is loaded */
 static void og_restore(void);
 void tfw_loading(void) { loading = 1; }
 static void tick(void *ud) {
@@ -315,6 +315,7 @@ static uint8_t h_load(Obj self, Obj name, void *data, Obj *reason, const void *m
         if (in_test) og_restore();
         in_test = 0; loading = 0;
     }
+    if (!deser_on && n[0]) tf_dps_world(n);                         /* fallback when DeserializeCampaignSaveDataSafely is off */
     return o_load(self, name, data, reason, mi);
 }
 static void og_init(const DSLHost *host, DSLPlugin *self) {
@@ -359,9 +360,14 @@ int tfw_init(const DSLHost *host, DSLPlugin *self) {
     uint32_t (*vsize)(void *, uint32_t *) = host->il2cpp_fn ? (uint32_t (*)(void *, uint32_t *))host->il2cpp_fn("il2cpp_class_value_size") : NULL;
     void *k_csd = cm_il_class("Refactor", "CampaignSaveData");
     uint32_t sz = vsize && k_csd ? vsize(k_csd, NULL) : 0;
-    if (sz != sizeof(CampaignSaveData)) { cmw_log("tf: CampaignSaveData is %#x bytes, not %#zx: wiki-made save fix off", sz, sizeof(CampaignSaveData)); return r; }
-    int hr = host->hook_method ? host->hook_method(self, "Refactor", "SaveLoadHelper", "DeserializeCampaignSaveDataSafely", 3, (void *)h_deser, (void **)&o_deser) : -1;
-    cmw_log("tf: wiki-made saves load without the Lock Consecration box: %s (%d)", hr ? "hook refused" : "on", hr);
-    if (!hr) tf_dps_init(host, self);                    /* knows a DPS Check world from this hook */
+    deser_on = 0;
+    if (sz != sizeof(CampaignSaveData)) {
+        cmw_log("tf: CampaignSaveData is %#x bytes, not %#zx: wiki-made save fix off (DPS Check uses TryLoad)", sz, sizeof(CampaignSaveData));
+    } else {
+        int hr = host->hook_method ? host->hook_method(self, "Refactor", "SaveLoadHelper", "DeserializeCampaignSaveDataSafely", 3, (void *)h_deser, (void **)&o_deser) : -1;
+        deser_on = !hr;
+        cmw_log("tf: wiki-made saves load without the Lock Consecration box: %s (%d)", hr ? "hook refused" : "on", hr);
+    }
+    if (deser_on || load_seen) tf_dps_init(host, self);
     return r;
 }

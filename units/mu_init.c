@@ -1,6 +1,8 @@
 // mu_init.c - My Units' entry point in custom-modes.dylib (cm_units_init, PLAN_V13 section 4) and its test hooks.
 #include "mu_ui.h"
 #include "mu_link.h"
+#include "myunits.h"
+#include "pvp_build.h"
 #include "cm_home.h"
 #include "cm_il.h"
 #include "mu_save.h"
@@ -22,6 +24,9 @@ void mu_warm_start(void);
 
 void cm_units_init(const DSLHost *host, DSLPlugin *self) {
     mu_ui_init(host, self);
+    mu_set_game_build(host && host->game_build ? host->game_build : NULL);
+    { char gv[64]; if (!cm_game_version(gv, sizeof gv)) pb_set_game_version(gv); }
+    pb_set_known_check(cm_game_known);
     fe_log_hook = mu_log;                                                /* the detail behind short save / link / My Units messages */
     if (!mu_kit()) { host->log(self, "My Units: no widget kit (loader older than API 3)"); return; }
     cm_home_add("my-units", TR_NOOP("My Units"), NULL, 10, mu_window_open);

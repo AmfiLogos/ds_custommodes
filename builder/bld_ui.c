@@ -51,6 +51,7 @@ static int eng_ensure(Job *b) {
     if (E) return 0;
     eng_why[0] = 0;
     sgc c; sgc_init(&c, b->root);
+    sgc_prefer_build(&c, b->game_build);
     sg_sources src; char e[500] = "", st[200] = "";
     if (sgc_scripts(&c, SCRIPTS_MAX_AGE, &src, st, sizeof st, e, sizeof e)) {
         snprintf(b->err, sizeof b->err, TR("The Unit Builder needs the wiki's builder files once (dungeonsettlers.wiki), and they could not be downloaded: %s"), e);
@@ -61,7 +62,7 @@ static int eng_ensure(Job *b) {
     if (!E) { snprintf(b->err, sizeof b->err, "%s", TR("The wiki's Unit Builder could not start. Try again later.")); snprintf(eng_why, sizeof eng_why, "%s", e); return -1; }
     char *tag = bld_call(E, "tag", NULL, e, sizeof e), t[64] = "";
     if (tag) { sscanf(tag, "\"%63[^\"]", t); free(tag); }
-    if (b->game_build[0] && t[0] && strcmp(t, b->game_build)) {
+    if (b->game_build[0] && t[0] && strcmp(t, b->game_build) && !cm_build_supported(t)) {
         snprintf(b->err, sizeof b->err, TR("The wiki's Unit Builder files are for game build %s, and this game is build %s. The Unit Builder opens again when both match."), t, b->game_build);
         bld_close(E); E = NULL;
         return -1;

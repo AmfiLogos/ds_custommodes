@@ -21,6 +21,7 @@
 #include "mu_link.h"
 #include "mu_card.h"
 #include "pvp_build.h"
+#include "pvp_unit_tables.h"
 #include "mu_card_tables.h"
 #include <time.h>
 #include <stdio.h>
@@ -382,6 +383,69 @@ static void t_names(const char *fx, const char *tmpdir) {
     jfree(t1); jfree(t2); jfree(t3); jfree(lib);
 }
 
+static const char *deny_key;
+static int deny_kind = -1;
+static int test_known(int kind, const char *key) {
+    if (kind == deny_kind && deny_key && key && !strcmp(key, deny_key)) return 0;
+    return 1;
+}
+static void t_dual_build(const char *tmpdir, const char *link) {
+    char p[600], e[400], notes[600];
+    /* 1. empty_lib stamps runtime game_build instead of hardcoded 25846389 */
+    snprintf(p, sizeof p, "%s/lib_dual/library.json", tmpdir);
+    setenv("DSMP_UNITS_LIB", p, 1);
+    mu_set_game_build("99999999");
+    jv *lib = mu_load(e, sizeof e);
+    CHECK(lib && jstreq(jget(lib, "game_build"), "99999999"), "dual: empty_lib stamps runtime game_build");
+    jfree(lib);
+    mu_set_game_build(NULL);
+    lib = mu_load(e, sizeof e);
+    CHECK(lib && jstreq(jget(lib, "game_build"), WU_GAME_BUILD), "dual: default empty_lib uses WU_GAME_BUILD");
+    jfree(lib);
+
+    /* 2. pb_entry stamps runtime game version (so fe_build_hub matches on any supported build) */
+    int code, n = wkl_decode_offline(link, A, WK_MAX_UNITS, &code, e, sizeof e);
+    CHECK(n >= 1, "dual: link decodes"); if (n < 1) return;
+    pb_set_game_version("DS_B.0.5.0");
+    jv *en = pb_entry(&A[0], "0123456789abcdef0123456789abcdef", notes, sizeof notes, e, sizeof e);
+    CHECK(en && jstreq(jget(jget(en, "manifest"), "home_save_version"), "DS_B.0.5.0"), "dual: pb_entry stamps runtime version: %s", e);
+    jfree(en);
+    pb_set_game_version(NULL);
+    en = pb_entry(&A[0], "0123456789abcdef0123456789abcdef", notes, sizeof notes, e, sizeof e);
+    CHECK(en && jstreq(jget(jget(en, "manifest"), "home_save_version"), WU_GAME_VERSION), "dual: pb_entry default version: %s", e);
+    jfree(en);
+
+    /* 3. pb_set_known_check rejects unknown trait/item/skill cleanly and falls back unknown portrait */
+    pb_set_known_check(test_known);
+    deny_kind = 1; deny_key = WK_RACE[A[0].race];
+    en = pb_entry(&A[0], "test", notes, sizeof notes, e, sizeof e);
+    CHECK(!en && strstr(e, "not in this game version"), "dual: unknown race affecter rejected: %s", e);
+    jfree(en);
+    if (A[0].nlearned > 0) {
+        deny_kind = 2; deny_key = WK_SKILL[A[0].learned[0]];
+        en = pb_entry(&A[0], "test", notes, sizeof notes, e, sizeof e);
+        CHECK(!en && strstr(e, "not in this game version"), "dual: unknown skill rejected: %s", e);
+        jfree(en);
+    }
+    int eq_slot = -1;
+    for (int s = 0; s < WK_SLOT_N && eq_slot < 0; s++) if (A[0].eq[s] >= 0) eq_slot = s;
+    if (eq_slot >= 0) {
+        deny_kind = 0; deny_key = WK_ITEM[A[0].eq[eq_slot]];
+        en = pb_entry(&A[0], "test", notes, sizeof notes, e, sizeof e);
+        CHECK(!en && strstr(e, "not in this game version"), "dual: unknown item rejected: %s", e);
+        jfree(en);
+    }
+    int pi = A[0].portrait >= 0 && A[0].portrait < WU_PROF_N[A[0].race] ? A[0].portrait : 0;
+    if (WU_PROF_N[A[0].race] >= 2) {
+        deny_kind = 3; deny_key = WU_PROF[A[0].race][pi].key;
+        en = pb_entry(&A[0], "test", notes, sizeof notes, e, sizeof e);
+        CHECK(en != NULL, "dual: unknown portrait falls back cleanly: %s", e);
+        jfree(en);
+    }
+    deny_kind = -1; deny_key = NULL;
+    pb_set_known_check(NULL);
+}
+
 static void t_timeout(void) {
     /* a dead address (TEST-NET-1, never routed): the GET gives up within the 5 s limit */
     char e[300]; int st = 0; struct timespec a, b; clock_gettime(CLOCK_MONOTONIC, &a);
@@ -409,6 +473,7 @@ int main(int argc, char **argv) {
     t_fold();
     t_card_lib(tmp);
     t_names(fx, tmp);
+    t_dual_build(tmp, team3 && *team3 ? team3 : link);
     if (getenv("NET")) { t_net(); t_timeout(); }
     printf("%d PASS, %d FAIL\n", pass, failc);
     return failc ? 1 : 0;

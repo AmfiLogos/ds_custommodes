@@ -27,6 +27,8 @@ typedef struct mu_info { char id[17], name[64], race[64], portrait[96]; int lvl;
 
 /* game: Application.persistentDataPath of the running copy (Windows uses it; Mac only as a fallback) */
 void mu_set_data_dir(const char *persistent_data_path);
+/* game: Steam build id of the running copy (written into newly created library.json; NULL/"" = WU_GAME_BUILD) */
+void mu_set_game_build(const char *game_build);
 /* the library file path (env DSMP_UNITS_LIB first) */
 void mu_lib_path(char *out, size_t n);
 

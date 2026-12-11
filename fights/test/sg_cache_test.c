@@ -151,6 +151,34 @@ int main(int argc, char **argv) {
     CHECK(sgc_template(&c, "boss_golem_1.json", &text, &len, err, sizeof err) == -1 && strstr(err, "missing a file"), "missing: %s", err);
 
     fight(&c, "offline-wiki");
+
+    /* dual-build prefer_build: keep exact-match cache when wiki moves to another build; refresh immediately on build switch */
+    snprintf(q, sizeof q, "%s/newbuild", scr); mkdir(q, 0755);
+    snprintf(p, sizeof p, "%s/builder", q); mkdir(p, 0755);
+    const char *nb = "29999999";
+    for (int i = 0; i < 3; i++) {
+        size_t n; snprintf(p, sizeof p, "%s/builder/%s", site, names[i]); char *b = slurp(p, &n);
+        if (i == 0 || i == 2) {
+            char *pos = strstr(b, t1);
+            while (pos) { memcpy(pos, nb, strlen(t1)); pos = strstr(pos + strlen(t1), t1); }
+        }
+        snprintf(p, sizeof p, "%s/builder/%s", q, names[i]); spit(p, b, n); free(b);
+    }
+    /* exact-match cache for t1 is preserved even after cache ages and wiki moves to nb */
+    sgc_prefer_build(&c, t1);
+    setenv("DSCM_WIKI_DIR", q, 1);
+    snprintf(p, sizeof p, "%s/builder/data.js", root); age_file(p, 2 * 86400);
+    CHECK(sgc_scripts(&c, 86400, &s, st, sizeof st, err, sizeof err) == 0 && !strcmp(st, "cached"), "prefer_build keeps exact cache: %s %s", st, err);
+    CHECK(sgc_tag_of_data(s.data_js, s.data_n, t2, sizeof t2) == 0 && !strcmp(t2, t1), "exact cached tag stays %s (got %s)", t1, t2);
+    sgc_sources_free(&s);
+    /* switching running game to nb refreshes immediately even while cache is fresh */
+    sgc_prefer_build(&c, nb);
+    age_file(p, 0);
+    CHECK(sgc_scripts(&c, 86400, &s, st, sizeof st, err, sizeof err) == 0 && !strcmp(st, "downloaded"), "prefer_build switches immediately: %s %s", st, err);
+    CHECK(sgc_tag_of_data(s.data_js, s.data_n, t2, sizeof t2) == 0 && !strcmp(t2, nb), "switched tag is %s (got %s)", nb, t2);
+    sgc_sources_free(&s);
+    setenv("DSCM_WIKI_DIR", site, 1);
+
     printf("%d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;
 }

@@ -5,7 +5,9 @@
  * "ul_bring_api_get"); a missing module or symbol = no My Units source, no button. Text crosses the module border, never
  * a jv (each module has its own fe_json copy). Main thread only. */
 #include "myunits.h"
+#include "pvp_build.h"
 #include "../builder/bld.h"
+#include "cm_home.h"
 #include "cm_il.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -46,6 +48,8 @@ static int api_info(int i, char id[17], char name[64], char race[64], char portr
     return 0;
 }
 static char *api_entry_json(const char *id, const char *player_uid, char *err, size_t errn) {
+    { char gv[64]; if (!cm_game_version(gv, sizeof gv)) pb_set_game_version(gv); }
+    pb_set_known_check(cm_game_known);
     if (!lib && api_count() <= 0) { snprintf(err, errn, "%s", "My Units is empty"); return NULL; }
     char ids[1][17]; snprintf(ids[0], 17, "%s", id ? id : "");
     char notes[600];

@@ -371,6 +371,7 @@ static int eng_ensure(char *err, size_t errn, char *st_out, size_t sn) {
     if (cmw_game_data(d, sizeof d)) { snprintf(err, errn, "%s", TR("The game's data folder is not known.")); return -1; }
     snprintf(root, sizeof root, "%s/Mods/custom-modes/wiki", d);
     sgc_init(&C, root);
+    { const DSLHost *h = cmw_host(); sgc_prefer_build(&C, h && h->game_build ? h->game_build : NULL); }
     sg_sources src; char e[400] = "", s2[200] = "";
     if (sgc_scripts(&C, SCRIPTS_MAX_AGE, &src, s2, sizeof s2, e, sizeof e)) {
         snprintf(err, errn, TR("Test Fights needs the wiki's files once (dungeonsettlers.wiki), and they could not be downloaded: %s"), e);
@@ -395,9 +396,11 @@ static void job_open_done(cm_job *j) {
     if (b->out && !panel_parse(b->out)) {
         engine_state = 2; eng_msg[0] = 0; eng_mism = 0;
         const char *gb = cmw_host()->game_build;
-        if (gb && P.tag[0] && strcmp(gb, P.tag)) {
+        if (gb && gb[0] && P.tag[0] && strcmp(gb, P.tag) && !cm_build_supported(P.tag)) {
             snprintf(eng_msg, sizeof eng_msg, TR("The wiki's Test Fights files are for game build %s, and this game is build %s. Test Fights opens again when both match."), P.tag, gb);
             engine_state = 3; eng_mism = 1;
+        } else if (gb && gb[0] && P.tag[0] && strcmp(gb, P.tag)) {
+            cmw_log("tf: wiki data %s on game build %s (supported by mod.json)", P.tag, gb);
         }
         seed_choices(); picks_check();
         cmw_log("tf: engine ready (%s), wiki data %s, %d modes", b->status, P.tag, P.nmodes);

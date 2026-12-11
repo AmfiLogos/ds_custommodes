@@ -1,6 +1,7 @@
 /* myunits - the My Units library file (see myunits.h). Pure C. */
 #include "myunits.h"
 #include "pvp_build.h"
+#include "pvp_unit_tables.h"
 #include "i18n/ds_i18n.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,6 +19,8 @@
 
 static char data_dir[1024];
 void mu_set_data_dir(const char *p) { snprintf(data_dir, sizeof data_dir, "%s", p ? p : ""); }
+static char game_build[32];
+void mu_set_game_build(const char *b) { snprintf(game_build, sizeof game_build, "%s", b ? b : ""); }
 
 void mu_lib_path(char *out, size_t n) {
     const char *e = getenv("DSMP_UNITS_LIB");
@@ -72,7 +75,8 @@ static void new_id(char out[17]) {                                       /* 16 h
 
 static jv *empty_lib(void) {
     jv *l = jobj();
-    jset(l, "format", jstrv(MU_FORMAT)); jset(l, "version", jnum_i(MU_VERSION)); jset(l, "game_build", jstrv("25846389"));
+    jset(l, "format", jstrv(MU_FORMAT)); jset(l, "version", jnum_i(MU_VERSION));
+    jset(l, "game_build", jstrv(game_build[0] ? game_build : WU_GAME_BUILD));
     jset(l, "units", jarr()); jset(l, "teams", jarr());
     return l;
 }
