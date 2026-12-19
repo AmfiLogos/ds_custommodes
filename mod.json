@@ -1,14 +1,15 @@
 {
  "id": "custom-modes",
  "name": "Units Laboratory",
- "version": "0.1.52",
+ "version": "0.1.53",
  "category": "feature",
  "author": "AmfiLogos",
  "kind": "code",
  "api": 3,
  "game_builds": [
   "25846389",
-  "27316807"
+  "27316807",
+  "27498443"
  ],
  "platforms": {
   "mac-arm64": {

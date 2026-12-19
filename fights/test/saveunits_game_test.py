@@ -444,7 +444,7 @@ def main():
         units = json.load(open(os.path.join(REPO, 'units', 'test', 'data', 'launcher_library.json')))['units'][:4]
         for i, u in enumerate(units):
             u['id'] = f'{0xb0 + i:02x}' * 8; u['name'] = f'Team unit {i}'
-        json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': '25846389', 'units': units,
+        json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': os.environ.get('DS_BUILD', '25846389'), 'units': units,
                    'teams': [{'id': 'cc' * 8, 'name': 'Team A', 'unit_ids': [u['id'] for u in units[:3]]}]}, open(LIB, 'w'))
         os.makedirs(GAME_SAVES, exist_ok=True)
         cp = os.path.join(GAME_SAVES, os.path.basename(SAVE)); shutil.copy2(SAVE, cp); c0 = fstate(cp)

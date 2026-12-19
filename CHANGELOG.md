@@ -4,6 +4,10 @@ What changed in each version, newest first. Downloads: the GitHub releases of th
 
 ## Units Laboratory (custom-modes)
 
+### 0.1.53 (2026-12-19)
+
+- Mac: added support for game build `27498443` (`DS_B.0.4.41`) alongside `25846389` (`DS_B.0.4.29`) and `27316807` (`DS_B.0.4.38`) in one build.
+
 ### 0.1.52 (2026-12-11)
 
 - Mac: added dual-build support for both the current game build (`25846389`, `DS_B.0.4.29`) and Update 4 Beta (`27316807`, `DS_B.0.4.38`) in one build.

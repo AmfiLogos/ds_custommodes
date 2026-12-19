@@ -144,7 +144,7 @@ def mods():
                     '@rpath/namekey-probe.dylib', '-o', os.path.join(pd, 'namekey-probe.dylib'), os.path.join(HERE, 'namekey_probe.c')], check=True)
     subprocess.run(['codesign', '-f', '-s', '-', os.path.join(pd, 'namekey-probe.dylib')], capture_output=True)
     json.dump({'id': 'namekey-probe', 'name': 'namekey probe (test)', 'version': '0.0.1', 'kind': 'code', 'api': 2, 'scope': 'client',
-               'game_builds': ['25846389'], 'platforms': {'mac-arm64': {'entry': 'namekey-probe.dylib'}}}, open(os.path.join(pd, 'mod.json'), 'w'), indent=1)
+               'game_builds': ['25846389', '27316807', '27498443'], 'platforms': {'mac-arm64': {'entry': 'namekey-probe.dylib'}}}, open(os.path.join(pd, 'mod.json'), 'w'), indent=1)
     en = ['multiplayer', 'multi-bar', 'namekey-probe']
     prof = os.path.join(OUT, 'profile.json'); json.dump({'enabled': en, 'order': en}, open(prof, 'w'))
     return md, prof

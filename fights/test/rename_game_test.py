@@ -158,7 +158,8 @@ def library(snap, t1):
     t = int(time.time() * 1000)
     units = [{'id': '%016x' % (0xa11ce0 + i), 'name': names_[i], 'created': t, 'updated': t, 'build': b[i]} for i in range(4)]
     os.makedirs(os.path.dirname(LIB), exist_ok=True)
-    json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': '25846389', 'units': units, 'teams': []}, open(LIB, 'w'), indent=1, ensure_ascii=False)
+    ds_build = os.environ.get('DS_BUILD', '25846389')
+    json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': ds_build, 'units': units, 'teams': []}, open(LIB, 'w'), indent=1, ensure_ascii=False)
     return names_
 
 
@@ -221,7 +222,7 @@ def main():
                                       os.path.join(REPO, 'home', 'test', 'font_probe', 'mod.json')),
               'namekey-probe': probe_pkg('namekey-probe', os.path.join(NK, 'namekey_probe.c'),
                                          {'id': 'namekey-probe', 'name': 'namekey probe (test)', 'version': '0.0.1', 'kind': 'code', 'api': 2,
-                                          'scope': 'client', 'game_builds': ['25846389'], 'platforms': {'mac-arm64': {'entry': 'namekey-probe.dylib'}}})}
+                                          'scope': 'client', 'game_builds': ['25846389', '27316807', '27498443'], 'platforms': {'mac-arm64': {'entry': 'namekey-probe.dylib'}}})}
         mods = ['custom-modes', 'multi-bar', 'font-probe', 'namekey-probe']
         HP.kit(X, pk, mods, ['multiplayer'] + mods)
         if LANG:

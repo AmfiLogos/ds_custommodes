@@ -79,7 +79,7 @@ def make_library():
         units[1]['build'].setdefault('eq', {})['Primary'] = 'ITEM_CopperSword'
         for i, u in enumerate(units):
             u['id'] = f'{0xc0 + i:02x}' * 8
-        lib = {'format': 'ds-launcher-units', 'version': 1, 'game_build': '25846389', 'units': units,
+        lib = {'format': 'ds-launcher-units', 'version': 1, 'game_build': os.environ.get('DS_BUILD', '25846389'), 'units': units,
                'teams': [{'id': 'ee' * 8, 'name': 'Heal squad', 'unit_ids': [u['id'] for u in units]}]}
         os.makedirs(os.path.dirname(LIB), exist_ok=True)
         json.dump(lib, open(LIB, 'w'), indent=2)
@@ -100,7 +100,7 @@ def make_library():
             u['build'].setdefault('eq', {})['Secondary'] = os.environ['DPS_SECONDARY']
     if SOLO:                                                      # DPS_SOLO_UNIT: which one (1 = a staff user: a ranged unit alone)
         units = [units[int(os.environ.get('DPS_SOLO_UNIT', '0'))]]
-    lib = {'format': 'ds-launcher-units', 'version': 1, 'game_build': '25846389', 'units': units,
+    lib = {'format': 'ds-launcher-units', 'version': 1, 'game_build': os.environ.get('DS_BUILD', '25846389'), 'units': units,
            'teams': [{'id': 'dd' * 8, 'name': 'Solo' if SOLO else 'DPS squad', 'unit_ids': [u['id'] for u in units]}]}
     os.makedirs(os.path.dirname(LIB), exist_ok=True)
     json.dump(lib, open(LIB, 'w'), indent=2)

@@ -137,7 +137,7 @@ def main():
     try:
         units = lib_units()
         os.makedirs(os.path.dirname(ST.LIB), exist_ok=True)
-        json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': '25846389', 'units': units,       # \u escapes (ESC_NAMES)
+        json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': os.environ.get('DS_BUILD', '25846389'), 'units': units,       # \u escapes (ESC_NAMES)
                    'teams': [{'id': 'cc' * 8, 'name': 'Squad check', 'unit_ids': [u['id'] for u in units]}]}, open(ST.LIB, 'w', encoding='utf-8'), indent=1, ensure_ascii=True)
         os.makedirs(ST.GAME_SAVES, exist_ok=True); shutil.copy2(ST.SAVE, os.path.join(ST.GAME_SAVES, os.path.basename(ST.SAVE)))
         if os.path.exists(ST.DATA):                                   # a fresh data folder each run (never deleted: set aside)

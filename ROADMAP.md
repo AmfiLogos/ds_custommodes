@@ -2,7 +2,7 @@
 
 What we are working on, what comes next, and where you can help.
 
-Updated: 2026-12-07
+Updated: 2026-12-19
 
 Dungeon Settlers Modded is made of three repos. Each item below is listed once, in the repo that does the work:
 
@@ -20,6 +20,8 @@ Dungeon Settlers Modded is made of three repos. Each item below is listed once, 
 
 ## Done
 
+- **0.1.53 (2026-12-19, kit v0.1.37).** Mac: added support for Update 4 main branch build 27498443 (`DS_B.0.4.41`) alongside 25846389 (`DS_B.0.4.29`) and 27316807 (`DS_B.0.4.38`) in one build.
+- **0.1.52 (2026-12-11).** Mac: added dual-build support for 25846389 (`DS_B.0.4.29`) and Update 4 Beta 27316807 (`DS_B.0.4.38`), refreshed built-in wiki/card/unit tables, and updated Test Fights save/record handling across builds.
 - **0.1.51 (2026-12-07, kit v0.1.33).** Synced shared code with Multiplayer (including the ground-loot recovery fix), fixed Windows web requests, and hardened JSON and save handling.
 - **0.1.50 (2026-11-02, kit v0.1.32).** Unit and team names with quotes, accents written as codes (like \u00ef) or emoji now show as written in My Units, on the Test Fights squad cards, in Bring Units, World Units and the Gallery.
 - **0.1.49 (2026-11-02, kit v0.1.31).** Test Fights shows a card for each unit of the squad: portrait, in-game look, name and level. "Bring Buffs and Effects from the Save" is on by default. A new Advanced switch, "Start Next to the Scarecrow", puts each unit on its own tile next to the scarecrow in a DPS Check. The DPS meter keeps every unit and monster apart in big fights.
