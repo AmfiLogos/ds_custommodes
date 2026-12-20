@@ -1,7 +1,7 @@
 {
   "format": "ds-launcher-units",
   "version": 1,
-  "game_build": "27316807",
+  "game_build": "27498443",
   "units": [
     {
       "id": "3e0b151998896644",
@@ -82,9 +82,7 @@
           "Agility": "Exceptional",
           "Perception": "Moderate"
         },
-        "insctrees": [
-          "Stake"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_RecklessAssault",
           "SKILL_FireCloak"
@@ -156,9 +154,7 @@
           "Agility": "Outstanding",
           "Perception": "Moderate"
         },
-        "insctrees": [
-          "Guardian"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_ShieldHandling"
         ],
@@ -219,10 +215,7 @@
           "Agility": "Exceptional",
           "Perception": "Outstanding"
         },
-        "insctrees": [
-          "Guardian",
-          "Stake"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_Bastion",
           "SKILL_RecklessAssault"
@@ -392,10 +385,7 @@
           "Agility": "Outstanding",
           "Perception": "Exceptional"
         },
-        "insctrees": [
-          "Blitz",
-          "Harmony"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_FastHand",
           "SKILL_TwinThrust",
@@ -452,9 +442,7 @@
           "Agility": "Moderate",
           "Perception": "Moderate"
         },
-        "insctrees": [
-          "Fortress"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_ArrowRain",
           "SKILL_IronClad",
@@ -510,9 +498,7 @@
           "Agility": "Outstanding",
           "Perception": "Moderate"
         },
-        "insctrees": [
-          "Fortress"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_AnkleBreak",
           "SKILL_BarrierResurge"
@@ -561,10 +547,7 @@
           "Agility": "Outstanding",
           "Perception": "Outstanding"
         },
-        "insctrees": [
-          "Fortress",
-          "Blitz"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_BattleStomp",
           "SKILL_DestructiveSplit",
@@ -689,9 +672,7 @@
           "Agility": "Exceptional",
           "Perception": "Genius"
         },
-        "insctrees": [
-          "Fortress"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_Fortified"
         ],
@@ -743,9 +724,7 @@
           "Agility": "Genius",
           "Perception": "Exceptional"
         },
-        "insctrees": [
-          "Guardian"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_Bastion"
         ],
@@ -805,9 +784,7 @@
           "Agility": "Outstanding",
           "Perception": "Poor"
         },
-        "insctrees": [
-          "Guardian"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_Bastion"
         ],
@@ -885,9 +862,7 @@
           "Agility": "Genius",
           "Perception": "Exceptional"
         },
-        "insctrees": [
-          "Fortress"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_Fortified",
           "SKILL_ArrowRain",
@@ -986,9 +961,7 @@
           "Agility": "Poor",
           "Perception": "Outstanding"
         },
-        "insctrees": [
-          "Burst"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_Ignition",
           "SKILL_FireProof",
@@ -1176,9 +1149,7 @@
           "Agility": "Exceptional",
           "Perception": "Exceptional"
         },
-        "insctrees": [
-          "Blitz"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_FastHand"
         ],
@@ -1223,9 +1194,7 @@
           "Agility": "Exceptional",
           "Perception": "Moderate"
         },
-        "insctrees": [
-          "Fortress"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_Slay",
           "SKILL_BattleStomp",
@@ -1388,9 +1357,7 @@
           "Agility": "Poor",
           "Perception": "Outstanding"
         },
-        "insctrees": [
-          "Execution"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_CrimsonRecoil"
         ],
@@ -1453,9 +1420,7 @@
           "Agility": "Poor",
           "Perception": "Exceptional"
         },
-        "insctrees": [
-          "Harmony"
-        ],
+        "insctrees": [],
         "learned": [
           "SKILL_HealingTouch",
           "SKILL_BlazingEcho"

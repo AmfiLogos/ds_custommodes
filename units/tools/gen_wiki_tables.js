@@ -32,4 +32,25 @@ const RET = D.retired || {};
 out += `static const signed char WK_RACE_RETIRED[${X.RACE.length}] = { ${X.RACE.map(r => (RET.races || {})[r] ? 1 : 0).join(', ')} };\n`;
 out += `#define WK_RACE_DEFAULT ${X.RACE.indexOf('AFFECTER_Human')}\n`;
 out += `static const signed char WK_IND_RETIRED[${X.IND.length}] = { ${X.IND.map(k => (RET.ind || {})[k] ? 1 : 0).join(', ')} };\n`;
+// Update 4 natural sub-tree pairings: parent main tree per tree (-1 for main trees), plus each background's
+// main trees and default 1-per-main natural sub-tree (used by pvp_wiki.c for canonical bgsubs order).
+const tIdx = t => X.TREE.indexOf(t);
+const treePm = X.TREE.map(t => { const pm = (D.trees[t] || {}).pm; return pm ? tIdx(pm) : -1; });
+out += `static const signed char WK_TREE_PM[${X.TREE.length}] = { ${treePm.join(', ')} };\n`;
+const bgMains4 = X.BG.map(k => {
+  const m = ((D.bg[k] || {}).mains || []).filter(t => D.trees[t]).map(tIdx);
+  while (m.length < 4) m.push(-1);
+  return '{ ' + m.slice(0, 4).join(', ') + ' }';
+});
+const bgSub04 = X.BG.map(k => {
+  const bg = D.bg[k] || {}, mains = (bg.mains || []).filter(t => D.trees[t]);
+  const subs = (bg.subs || []).map(p => Array.isArray(p) ? p[0] : p).filter(t => D.trees[t]);
+  const def = [];
+  mains.forEach(m => { const s = subs.find(t => (D.trees[t] || {}).pm === m); if (s != null) def.push(tIdx(s)); });
+  subs.forEach(t => { if (!(D.trees[t] || {}).pm && def.indexOf(tIdx(t)) < 0) def.push(tIdx(t)); });
+  while (def.length < 4) def.push(-1);
+  return '{ ' + def.slice(0, 4).join(', ') + ' }';
+});
+out += `static const signed char WK_BG_MAINS[${X.BG.length}][4] = { ${bgMains4.join(', ')} };\n`;
+out += `static const signed char WK_BG_SUB0[${X.BG.length}][4] = { ${bgSub04.join(', ')} };\n`;
 process.stdout.write(out, () => process.exit(0));

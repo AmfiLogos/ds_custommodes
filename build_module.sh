@@ -23,8 +23,44 @@ SOLO=(${(u)SOLO})                                       # a file listed by two f
 for f in $SOLO; do [[ -f $f ]] || { echo "custom-modes: listed source $f not found" >&2; exit 1; }; done
 CF=(-arch arm64 -mmacosx-version-min=12.0 -O2 -fwrapv -Wall -Wno-unused-function -D_DARWIN_C_SOURCE -I$SDK -I. $INC -I$MP_SRC)   # its own headers before multiplayer's (same names: fe_json.h ...)
 # -fwrapv: QuickJS (custom/fights) needs wrapping signed overflow; harmless for the rest
+# Cache vendored QuickJS objects into build/libqjs_arm64.a (rebuilt only when QuickJS sources or compiler flags change)
+QJS_SRCS=(); APP_SRCS=()
+for f in $SOLO; do
+  if [[ $f == fights/qjs_*.c ]]; then QJS_SRCS+=($f); else APP_SRCS+=($f); fi
+done
+QJS_LINK=()
+if (( ${#QJS_SRCS} )); then
+  QJS_CF=(-arch arm64 -mmacosx-version-min=12.0 -O2 -fwrapv -Wall -Wno-unused-function -D_DARWIN_C_SOURCE -Ifights)
+  QJS_DIR=$H/build/qjs_obj; QJS_LIB=$H/build/libqjs_arm64.a; QJS_STAMP_F=$H/build/libqjs_arm64.flags
+  QJS_STAMP="${QJS_CF[*]}|$(clang --version | head -1)"
+  mkdir -p $QJS_DIR
+  QJS_REBUILD=0
+  [[ -f $QJS_LIB && -f $QJS_STAMP_F && $(<$QJS_STAMP_F) == $QJS_STAMP ]] || QJS_REBUILD=1
+  if (( ! QJS_REBUILD )); then
+    for qf in $QJS_SRCS fights/quickjs/*.c(N) fights/quickjs/*.h(N); do
+      [[ $qf -nt $QJS_LIB ]] && { QJS_REBUILD=1; break; }
+    done
+  fi
+  if (( QJS_REBUILD )); then
+    QJS_OBJS=(); QJS_PIDS=()
+    for qf in $QJS_SRCS; do
+      qo=$QJS_DIR/${qf:t:r}.o; QJS_OBJS+=($qo)
+      nice -n 19 clang $QJS_CF -c $qf -o $qo &
+      QJS_PIDS+=($!)
+      while (( ${#QJS_PIDS} >= 4 )); do
+        wait $QJS_PIDS[1]
+        QJS_PIDS=($QJS_PIDS[2,-1])
+      done
+    done
+    for pid in $QJS_PIDS; do wait $pid; done
+    libtool -static -o $QJS_LIB.tmp $QJS_OBJS
+    mv -f $QJS_LIB.tmp $QJS_LIB
+    print -r -- $QJS_STAMP > $QJS_STAMP_F
+  fi
+  QJS_LINK=($QJS_LIB)
+fi
 # solo: AppKit / CoreFoundation for the clipboard (units/mu_clip.c), CFNetwork + zlib for wiki short links
-nice -n 19 clang $CF -dynamiclib -install_name @rpath/custom-modes.dylib -o $OUT/custom-modes.dylib.tmp cm_module.c $SOLO \
+nice -n 19 clang $CF -dynamiclib -install_name @rpath/custom-modes.dylib -o $OUT/custom-modes.dylib.tmp cm_module.c $APP_SRCS $QJS_LINK \
   -framework CoreFoundation -framework CFNetwork -lobjc -lz -Wl,-U,_cm_builder_open -Wl,-U,_cm_gallery_pick
 codesign -f -s - $OUT/custom-modes.dylib.tmp 2>/dev/null; mv -f $OUT/custom-modes.dylib.tmp $OUT/custom-modes.dylib
 if [[ -e $OUT/custom-modes-mp.dylib ]]; then T=$HOME/ToDelete_$(date +%F); mkdir -p $T; mv -f $OUT/custom-modes-mp.dylib $T/custom-modes-mp.dylib.$(date +%H%M%S); fi   # gone since the split (a stale copy would be shipped)

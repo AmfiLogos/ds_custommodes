@@ -62,12 +62,32 @@ typedef struct { const char *k[160]; int n; } keys;
 static void kadd(keys *K, const char *k) { if (!k || !*k) return; for (int i = 0; i < K->n; i++) if (!strcmp(K->k[i], k)) return; if (K->n < 160) K->k[K->n++] = k; }
 static int khas(const keys *K, const char *k) { for (int i = 0; i < K->n; i++) if (!strcmp(K->k[i], k)) return 1; return 0; }
 static int has_tree(const wk_build *b, const int *tr, int nt, int t) { (void)b; for (int i = 0; i < nt; i++) if (tr[i] == t) return 1; return 0; }
-/* the unit's trees: background weapon trees, background sub trees, then the inscription trees */
+/* the unit's trees: background weapon trees, background natural sub trees (Update 4: 1 per main family,
+   honoring explicit b->bgsubs picks or a learned sibling not in b->trees), then the inscription trees */
 static int unit_trees(const wk_build *b, int *tr) {
     int n = 0;
     if (b->bg >= 0) {
         for (int i = 0; i < 4; i++) if (WU_BG_MAINS[b->bg][i] >= 0) tr[n++] = WU_BG_MAINS[b->bg][i];
-        for (int i = 0; i < 4; i++) if (WU_BG_SUBS[b->bg][i] >= 0) tr[n++] = WU_BG_SUBS[b->bg][i];
+        for (int i = 0; i < 4; i++) {
+            int def = WU_BG_SUBS[b->bg][i];
+            if (def < 0) continue;
+            int pm = WK_TREE_PM[def], pick = -1;
+            if (pm >= 0) {
+                for (int k = 0; k < b->nbgsubs; k++) {
+                    int s = b->bgsubs[k];
+                    if (s >= 0 && s < WK_TREE_N && WK_TREE_PM[s] == pm) { pick = s; break; }
+                }
+                if (pick < 0) {
+                    for (int k = 0; k < b->nlearned && pick < 0; k++) {
+                        int st = WU_SKILL[b->learned[k]].tree;
+                        if (st >= 0 && st < WK_TREE_N && WK_TREE_PM[st] == pm && !has_tree(b, b->trees, b->ntrees, st))
+                            pick = st;
+                    }
+                }
+            }
+            if (pick < 0) pick = def;
+            if (!has_tree(b, tr, n, pick)) tr[n++] = pick;
+        }
     }
     for (int i = 0; i < b->ntrees && n < 64; i++) if (!has_tree(b, tr, n, b->trees[i])) tr[n++] = b->trees[i];
     return n;
@@ -318,11 +338,16 @@ jv *pb_entry(const wk_build *b, const char *player_uid, char *notes, size_t note
         }
     }
     for (int i = 0; i < b->nlearned; i++) { const char *sk = WK_SKILL[b->learned[i]]; if (WU_SKILL[b->learned[i]].passive) ADDU(pas, np, sk); else ADDU(act, na, sk); }
+    const char *bypass[4]; int nbp = 0;
+    if (khas(&K, "AFFECTER_MasteryInscription")) ADDU(bypass, nbp, "EquipBypass_All");
+    for (int i = 0; i < np; i++) if (!strcmp(pas[i], "SKILL_FireBattleMage")) ADDU(bypass, nbp, "Equipment_FireStaff");
+    for (int i = 0; i < na; i++) if (!strcmp(act[i], "SKILL_FireBattleMage")) ADDU(bypass, nbp, "Equipment_FireStaff");
     sp(&o, "{\"Type\":8,\"Data\":{\"$type\":\"Refactor.SkillComponentSaveData, Assembly-CSharp\",\"BasicSkills\":[");
     for (int i = 0; i < nb; i++) sp(&o, "%s\"%s\"", i ? "," : "", basic[i]);
     sp(&o, "],\"ActiveSkills\":["); for (int i = 0; i < na; i++) sp(&o, "%s\"%s\"", i ? "," : "", act[i]);
     sp(&o, "],\"PassiveSkills\":["); for (int i = 0; i < np; i++) sp(&o, "%s\"%s\"", i ? "," : "", pas[i]);
-    sp(&o, "],\"EquipBypassList\":[],\"Cooldowns\":{},\"SkillDurations\":{},\"AutoUse\":{");
+    sp(&o, "],\"EquipBypassList\":["); for (int i = 0; i < nbp; i++) sp(&o, "%s\"%s\"", i ? "," : "", bypass[i]);
+    sp(&o, "],\"Cooldowns\":{},\"SkillDurations\":{},\"AutoUse\":{");
     for (int i = 0; i < na; i++) sp(&o, "%s\"%s\":true", i ? "," : "", act[i]);
     sp(&o, "}}},");
     sp(&o, "{\"Type\":9,\"Data\":{\"$type\":\"Refactor.CarryComponentSaveData, Assembly-CSharp\",\"CarriedGuid\":\"%s\",\"CarrierGuid\":\"%s\",\"IsDead\":false}},", ZERO, ZERO);

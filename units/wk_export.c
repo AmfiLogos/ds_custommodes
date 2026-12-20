@@ -85,14 +85,14 @@ static int enc_build(wr *w, const wk_build *b, const char *name, const wk_tabs *
     uint32_t tp = 0; for (int i = 0; i < 6; i++) tp = tp * 5 + (uint32_t)(b->tal[i] >= 0 && b->tal[i] < T->n[WT_TIER] ? b->tal[i] : 1);
     wu(w, tp);
     const char *nm; size_t nl = name_of(name ? name : b->name, &nm);
-    int elix = 0, cond = 0;
+    int elix = 0, cond = 0, bgsubs = b->nbgsubs > 0;
     for (int k = 0; k < 6; k++) if (b->has_elix && b->elix[k] > 0) elix = 1;
     for (int k = 0; k < b->ncond && k < 8; k++) if (b->cond[k] > 0) cond = 1;
     int port = b->portrait >= 0 && b->portrait < t_nport(T, b->race);
     uint32_t fl = (uint32_t)(b->offer & 3) | (uint32_t)(b->roll & 3) << 2 | (uint32_t)(b->advanced ? 1 : 0) << 4 | (uint32_t)(b->add_shield ? 1 : 0) << 5
         | (uint32_t)(nl > 0) << 6 | (uint32_t)port << 7 | (uint32_t)(b->nman > 0) << 8 | (uint32_t)(b->has_mb ? 1 : 0) << 9
         | (uint32_t)(b->npstk > 0) << 10 | (uint32_t)(b->nsouls > 0) << 11 | (uint32_t)(b->nsaved_inds > 0) << 12 | (uint32_t)(b->nsaved_insc > 0) << 13
-        | (uint32_t)(b->nacq > 0) << 14 | (uint32_t)(b->hide_head ? 1 : 0) << 15 | (uint32_t)elix << 16 | (uint32_t)cond << 17;
+        | (uint32_t)(b->nacq > 0) << 14 | (uint32_t)(b->hide_head ? 1 : 0) << 15 | (uint32_t)elix << 16 | (uint32_t)cond << 17 | (uint32_t)bgsubs << 18;
     wu(w, fl);
     wlist(w, b->inds, b->ninds, T->n[WT_IND]);
     wlist(w, b->trees, b->ntrees, T->n[WT_TREE]);
@@ -138,6 +138,7 @@ static int enc_build(wr *w, const wk_build *b, const char *name, const wk_tabs *
     if (b->nacq > 0) wlist(w, b->acq, b->nacq, T->n[WT_ACQ]);
     if (elix) { wu(w, 6); for (int k = 0; k < 6; k++) wu(w, (uint32_t)(b->elix[k] > 0 ? b->elix[k] : 0)); }
     if (cond) { wu(w, WK_COND_N); for (int k = 0; k < WK_COND_N; k++) wu(w, (uint32_t)(k < 8 && k < b->ncond && b->cond[k] > 0 ? b->cond[k] : 0)); }
+    if (bgsubs) wlist(w, b->bgsubs, b->nbgsubs, T->n[WT_TREE]);
     return w->bad ? -1 : 0;
 }
 static int b64url(const uint8_t *in, size_t n, char *out, size_t outn) {
@@ -363,6 +364,7 @@ static int to_live(const wkx_live *x, const wk_build *b, wk_build *o, int *dropp
     o->nsaved_inds = map_list(x, WT_IND, b->saved_inds, b->nsaved_inds, o->saved_inds, dropped);
     o->nsaved_insc = map_list(x, WT_INSC, b->saved_insc, b->nsaved_insc, o->saved_insc, dropped);
     o->nacq = map_list(x, WT_ACQ, b->acq, b->nacq, o->acq, dropped);
+    o->nbgsubs = map_list(x, WT_TREE, b->bgsubs, b->nbgsubs > 8 ? 8 : b->nbgsubs, o->bgsubs, dropped);
     for (int s = 0; s < WK_SLOTS; s++) { o->eq[s] = -1; o->ntag[s] = 0; }
     for (int s = 0; s < WK_SLOT_N && s < WK_SLOTS; s++) {
         int it = b->eq[s]; if (it < 0 || it >= WK_ITEM_N) continue;

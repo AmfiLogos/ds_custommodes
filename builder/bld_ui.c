@@ -57,11 +57,15 @@ static int eng_ensure(Job *b) {
         snprintf(b->err, sizeof b->err, TR("The Unit Builder needs the wiki's builder files once (dungeonsettlers.wiki), and they could not be downloaded: %s"), e);
         return -1;
     }
-    E = bld_open(src.data_js, src.data_n, src.builder_js, src.builder_n, NULL, e, sizeof e);
+    char sg_tag[32] = "", pre_js[96] = "";
+    if (!sgc_tag_of_savegen(src.savegen_js, src.savegen_n, sg_tag, sizeof sg_tag) && sg_tag[0])
+        snprintf(pre_js, sizeof pre_js, "var __BLD_SG_TAG = \"%s\";", sg_tag);
+    E = bld_open(src.data_js, src.data_n, src.builder_js, src.builder_n, pre_js[0] ? pre_js : NULL, e, sizeof e);
     sgc_sources_free(&src);
     if (!E) { snprintf(b->err, sizeof b->err, "%s", TR("The wiki's Unit Builder could not start. Try again later.")); snprintf(eng_why, sizeof eng_why, "%s", e); return -1; }
     char *tag = bld_call(E, "tag", NULL, e, sizeof e), t[64] = "";
     if (tag) { sscanf(tag, "\"%63[^\"]", t); free(tag); }
+    if (sg_tag[0] && (!t[0] || !cm_build_supported(t)) && cm_build_supported(sg_tag)) snprintf(t, sizeof t, "%s", sg_tag);
     if (b->game_build[0] && t[0] && strcmp(t, b->game_build) && !cm_build_supported(t)) {
         snprintf(b->err, sizeof b->err, TR("The wiki's Unit Builder files are for game build %s, and this game is build %s. The Unit Builder opens again when both match."), t, b->game_build);
         bld_close(E); E = NULL;
@@ -318,6 +322,18 @@ static void game_name(const char *key, const char *wiki, char *out, size_t n) {
     cm_game_text(key && *key ? tk : NULL, wiki, out, n);
     if (!out[0]) snprintf(out, n, "%s", wiki);
 }
+/* a skill tree's name: short skill-tab name (TEXTKEY_EntitySkillUI_<key>), else tree title (TEXTKEY_SKILLTREE_<key>_NAME), else D.trees[t].n */
+static void tree_name(const char *key, const char *wiki, char *out, size_t n) {
+    char tk[200];
+    if (key && *key) {
+        snprintf(tk, sizeof tk, "TEXTKEY_EntitySkillUI_%s", key);
+        if (!cm_gettext(tk, out, n) && out[0]) { cm_game_text(tk, wiki, out, n); return; }
+        snprintf(tk, sizeof tk, "TEXTKEY_SKILLTREE_%s_NAME", key);
+        cm_game_text(tk, wiki, out, n);
+        if (out[0]) return;
+    }
+    snprintf(out, n, "%s", wiki && *wiki ? wiki : (key ? key : ""));
+}
 static const char *stat_word(const char *k, const char *wiki) { char tk[120]; snprintf(tk, sizeof tk, "TEXTKEY_STATUS_%s_NAME", k); return cm_gw(tk, wiki); }
 static const char *rarity_word(const char *r) { char tk[80]; snprintf(tk, sizeof tk, "TEXTKEY_RarityType_%s", r); return cm_gw(tk, r); }
 static const char *tier_word(const char *t, const char *wiki) { char tk[80]; snprintf(tk, sizeof tk, "TEXTKEY_MajorStat_%s_NAME", t); return cm_gw(tk, wiki); }
@@ -441,6 +457,16 @@ static void on_race(void *ud, DSLObj w) { (void)w; click_list("races", "race", u
 static void on_bg(void *ud, DSLObj w) { (void)w; click_list("bgs", "bg", ud); }
 static void on_ind(void *ud, DSLObj w) { (void)w; click_list("inds", "ind", ud); }
 static void on_tree(void *ud, DSLObj w) { (void)w; click_list("treeCands", "tree", ud); }
+static void on_bgsub(void *ud, DSLObj w) {
+    (void)w; int v = IDX(ud), fi = v >> 8, si = v & 255;
+    const jv *fams = arr("bgSubFams"); if (!fams || fi < 0 || (size_t)fi >= fams->cnt) return;
+    const jv *subs = arr_in(fams->v[fi], "subs"); if (!subs || si < 0 || (size_t)si >= subs->cnt) return;
+    char m[100], s[100], j[260];
+    sraw(jget(fams->v[fi], "m"), m, sizeof m); sraw(jget(subs->v[si], "k"), s, sizeof s);
+    if (!m[0] || !s[0]) return;
+    snprintf(j, sizeof j, "{\"t\":\"bgsub\",\"m\":\"%s\",\"s\":\"%s\"}", m, s);
+    act(j);
+}
 static void on_insc(void *ud, DSLObj w) { (void)w; click_list("inscs", "insc", ud); }
 static void on_acq(void *ud, DSLObj w) { (void)w; click_list("acq", "acq", ud); }
 static void on_soul(void *ud, DSLObj w) { (void)w; click_list("souls", "soul", ud); }
@@ -595,7 +621,11 @@ static float bar_bg(DSLObj p, float y, float w) {
     static char names[3][FV][120]; const char *shown[3][FV];
     for (int f = 0; f < 3; f++) for (int i = 0; i < FL.n[F_BG_W + f]; i++) {
         const char *k = FL.val[F_BG_W + f][i];
-        if (f < 2) { jv *t = tn ? jget(tn, k) : NULL; sraw(t ? jget(t, "n") : NULL, names[f][i], sizeof names[f][i]); if (!names[f][i][0]) snprintf(names[f][i], sizeof names[f][i], "%s", k); }
+        if (f < 2) {
+            jv *t = tn ? jget(tn, k) : NULL; char wn[120] = "";
+            sraw(t ? jget(t, "n") : NULL, wn, sizeof wn);
+            tree_name(k, wn[0] ? wn : k, names[f][i], sizeof names[f][i]);
+        }
         else {                                           /* the game's stat name, its [Shared_...] link marks removed */
             const char *sw = stat_word(k, k); size_t o = 0;
             for (const char *c = sw; *c && o + 1 < sizeof names[f][i]; c++) {
@@ -610,7 +640,7 @@ static float bar_bg(DSLObj p, float y, float w) {
     y = search_box(p, y, w);
     /* chips, several at once: a background must grant every chosen tree (the wiki's tree chips); one bonus stat (the wiki's bonus select) */
     y = chip_row(p, y, w, TR("Weapon Trees"), F_BG_W, shown[0]);
-    y = chip_row(p, y, w, TR("Auxiliary Trees"), F_BG_A, shown[1]);
+    if (FL.n[F_BG_A] > 0) y = chip_row(p, y, w, TR("Auxiliary Trees"), F_BG_A, shown[1]);
     filter_row(p, 6, y, w * 0.6f, TR("Bonus"), F_BG_B, shown[2]);
     return y + 46;
 }
@@ -696,7 +726,8 @@ static float grid(DSLObj p, float y, const Grid *g, int full) {
         jv *o = a->v[i]; char k[200], wn[200], n[200], d[1200], rn[220], sub[300] = "";
         sraw(jget(o, "k"), k, sizeof k); sraw(jget(o, "n"), wn, sizeof wn); sraw(jget(o, "d"), d, sizeof d);
         if (g->sub_key) { char s[200]; sraw(jget(o, g->sub_key), s, sizeof s); if (s[0]) snprintf(sub, sizeof sub, TR("from %s"), s); }
-        game_name(k, wn, n, sizeof n);
+        if (g->kind == CM_ICON_TREE) tree_name(k, wn, n, sizeof n);
+        else game_name(k, wn, n, sizeof n);
         if (!q_match(n, wn, d) || (g->pass && !g->pass(o))) continue;
         int on = truthy(o, "on"), ok = jget(o, "ok") ? truthy(o, "ok") : 1;
         if (g->locked_when_full && !on && !full) ok = 0;
@@ -704,8 +735,21 @@ static float grid(DSLObj p, float y, const Grid *g, int full) {
         shown++;
         DSLObj b = icon_button(p, x, yy, cw, g->h, g->kind, k, n, sub, on ? ST_ON : ok ? ST_OFF : ST_LOCKED, g->cb, UD(i));
         if (b) {
-            char tr[300] = ""; sraw(jget(o, "trees"), tr, sizeof tr);
-            char trl[400] = ""; if (tr[0]) snprintf(trl, sizeof trl, TR("Skill trees: %s"), tr);
+            char tr[400] = "";
+            const jv *tw = arr_in(o, "tw"), *ta = arr_in(o, "ta");
+            if (tw || ta) {
+                jv *tn = W.st ? jget(W.st, "treeNames") : NULL;
+                size_t to = 0; const jv *ls[2] = { tw, ta };
+                for (int li = 0; li < 2; li++) for (size_t j = 0; ls[li] && j < ls[li]->cnt; j++) {
+                    char tk2[64], wn2[120] = "", ln2[120];
+                    sraw(ls[li]->v[j], tk2, sizeof tk2);
+                    jv *te = tn ? jget(tn, tk2) : NULL; sraw(te ? jget(te, "n") : NULL, wn2, sizeof wn2);
+                    tree_name(tk2, wn2[0] ? wn2 : tk2, ln2, sizeof ln2);
+                    to += (size_t)snprintf(tr + to, to < sizeof tr ? sizeof tr - to : 0, "%s%s", to ? ", " : "", ln2);
+                }
+                dsi_utf8_fix_end(tr);
+            } else sraw(jget(o, "trees"), tr, sizeof tr);
+            char trl[500] = ""; if (tr[0]) snprintf(trl, sizeof trl, TR("Skill trees: %s"), tr);
             char body[1600]; snprintf(body, sizeof body, "%s%s%s", d, trl[0] && d[0] ? "\n" : "", trl);
             if (body[0]) U->tooltip(b, n, body);
             snprintf(rn, sizeof rn, "+%s:%s", g->rprefix, k); reg(rn, b);
@@ -776,29 +820,37 @@ static float draw_level(DSLObj p, float y) {
     /* level: XP and mana stones to reach it (renderLevel) */
     snprintf(t, sizeof t, TR("XP to reach level %d: %d"), num(W.st, "lvl"), num(lv, "xp"));
     y = note(p, y, LW, t, 22);
+    int locked = truthy(lv, "offerLocked"), is_rec = truthy(lv, "isRecruit");
     const jv *st = arr_in(lv, "stones"); size_t o = 0; u[0] = 0;
     for (size_t i = 0; st && i < st->cnt; i++) {
         char k[80], wn[120], n[160]; sraw(jget(st->v[i], "k"), k, sizeof k); sraw(jget(st->v[i], "n"), wn, sizeof wn); game_name(k, wn, n, sizeof n);
         o += (size_t)snprintf(u + o, o < sizeof u ? sizeof u - o : 0, "%s%d %s", i ? "  \xC2\xB7  " : "", num(st->v[i], "c"), n);
     }
     dsi_utf8_fix_end(u);
-    snprintf(t, sizeof t, TR("Mana stones spent to reach it: %s"), u[0] ? u : "-");
+    snprintf(t, sizeof t, TR("Mana stones spent to reach it: %s"), is_rec ? TR("0 (pre-leveled recruit)") : u[0] ? u : "-");
     y = note(p, y, LW, t, 40) + 6;
-    /* offering */
-    y = heading(p, y, LW, TR("Offering at Each Level-Up"));
+    /* growth source (Update 4+) or offering (build 25846389) */
+    y = heading(p, y, LW, locked ? TR("Growth source") : TR("Offering at Each Level-Up"));
     const jv *of = arr_in(lv, "offers");
     Flow fo; flow_init(&fo, p, 6, y, LW - 6, 36);
     for (size_t i = 0; of && i < of->cnt; i++) {
         char k[60], wn[80], lab[200], tk[120]; sraw(jget(of->v[i], "k"), k, sizeof k); sraw(jget(of->v[i], "n"), wn, sizeof wn);
-        snprintf(tk, sizeof tk, "TEXTKEY_Shared_LevelUp%sOffering_NAME", k);
         double fs = jnumv(jget(of->v[i], "stats")), fi = jnumv(jget(of->v[i], "stones"));
         char a[24], b[24]; snprintf(a, sizeof a, "%g", fs); snprintf(b, sizeof b, "%g", fi);
-        snprintf(lab, sizeof lab, TR("%s: stats x%s, mana stones x%s"), cm_gw(tk, wn), a, b);
+        if (locked) {
+            if (!strcmp(k, "Plentiful")) snprintf(lab, sizeof lab, TR("Pre-leveled recruit (x%s stats, 0 stones)"), a);
+            else snprintf(lab, sizeof lab, TR("Player prayer (x%s stats, x%s stones)"), a, b);
+        } else {
+            snprintf(tk, sizeof tk, "TEXTKEY_Shared_LevelUp%sOffering_NAME", k);
+            snprintf(lab, sizeof lab, TR("%s: stats x%s, mana stones x%s"), cm_gw(tk, wn), a, b);
+        }
         DSLObj c = flow_chip(&fo, lab, truthy(of->v[i], "on"), on_offer, UD(i));
         char rn[80]; snprintf(rn, sizeof rn, "+offer:%s", k); reg(rn, c);
     }
     y = flow_end(&fo);
-    y = note(p, y, LW, TR("A bigger offering multiplies the stats each level-up gives and the mana stones it costs."), 22) + 6;
+    y = note(p, y, LW, locked
+        ? TR("Player prayers always give x1 stat growth. Only level 2+ board recruits roll pre-existing levels at x1.5.")
+        : TR("A bigger offering multiplies the stats each level-up gives and the mana stones it costs."), 22) + 6;
     /* stat gain per level */
     y = heading(p, y, LW, TR("Stat Gain per Level"));
     char gain[16]; sraw(jget(lv, "gain"), gain, sizeof gain);
@@ -896,6 +948,27 @@ static int sk_pass(const jv *nd) {
 static float draw_skills(DSLObj p, float y) {
     const jv *trees = arr("trees");
     if (!trees || !trees->cnt) return note(p, y, LW, TR("Pick a background first. It decides which skill trees this unit has."), 24);
+    const jv *fams = arr("bgSubFams");
+    if (fams && fams->cnt) {
+        y = heading(p, y, LW, TR("Natural sub-trees"));
+        Flow fl; flow_init(&fl, p, 6, y, LW - 6, 32);
+        for (size_t fi = 0; fi < fams->cnt; fi++) {
+            char mk[100], mwn[160], mn[160], mlab[180];
+            sraw(jget(fams->v[fi], "m"), mk, sizeof mk); sraw(jget(fams->v[fi], "mn"), mwn, sizeof mwn);
+            tree_name(mk, mwn, mn, sizeof mn);
+            snprintf(mlab, sizeof mlab, "%s:", mn);
+            flow_label(&fl, mlab);
+            const jv *subs = arr_in(fams->v[fi], "subs");
+            for (size_t si = 0; subs && si < subs->cnt; si++) {
+                char sk[100], swn[160], sn[160], rn[220];
+                sraw(jget(subs->v[si], "k"), sk, sizeof sk); sraw(jget(subs->v[si], "n"), swn, sizeof swn);
+                tree_name(sk, swn, sn, sizeof sn);
+                DSLObj b = flow_chip(&fl, sn, truthy(subs->v[si], "on"), on_bgsub, UD(((int)fi << 8) | (int)si));
+                snprintf(rn, sizeof rn, "+bgsub:%s:%s", mk, sk); reg(rn, b);
+            }
+        }
+        y = flow_end(&fl) + 6;
+    }
     float cw = (LW - 8 - 16) / 3, ch = 52; int any = 0;
     for (size_t ti = 0; ti < trees->cnt; ti++) {
         jv *tr = trees->v[ti]; char k[100], n[160], head[300];
@@ -904,7 +977,8 @@ static float draw_skills(DSLObj p, float y) {
             for (size_t c = 0; row && row->t == JN_ARR && c < row->cnt; c++) if (row->v[c] && row->v[c]->t == JN_OBJ && sk_pass(row->v[c])) vis++; }
         if (!vis) continue;
         any = 1;
-        sraw(jget(tr, "k"), k, sizeof k); sraw(jget(tr, "n"), n, sizeof n);
+        char wn[160]; sraw(jget(tr, "k"), k, sizeof k); sraw(jget(tr, "n"), wn, sizeof wn);
+        tree_name(k, wn, n, sizeof n);
         int tw = truthy(tr, "w"), ti_ins = truthy(tr, "ins");
         snprintf(head, sizeof head, tw ? (ti_ins ? TR("%s  -  weapon tree, Main SP, from an inscription") : TR("%s  -  weapon tree, Main SP"))
                                        : (ti_ins ? TR("%s  -  auxiliary tree, Sub SP, from an inscription") : TR("%s  -  auxiliary tree, Sub SP")), n);

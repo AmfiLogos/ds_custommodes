@@ -5,7 +5,8 @@
 const fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib');
 module.exports = function load(builderDir, opts) {
   opts = opts || {};
-  const ctx = { console, setTimeout, clearTimeout, atob: global.atob, btoa: global.btoa };
+  const ctx = { console, setTimeout, clearTimeout, atob: global.atob, btoa: global.btoa,
+    fillT: function (t) { var a = arguments, i = 1; return String(t).replace(/\{#\}/g, function () { return i < a.length ? a[i++] : '{#}'; }); } };
   ctx.global = ctx;
   vm.createContext(ctx);
   ctx.Blob = function (parts) { this._b = Buffer.from(parts[0]); };

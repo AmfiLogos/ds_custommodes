@@ -54,6 +54,7 @@ var BLD = (function () {
       VARS.map(function (n) { return n + ': ' + n; }).join(', ') + ' };';
     return (new Function('D', 'MAJ', body))(DSB, MAJ);
   })();
+  if (typeof global !== 'undefined' && typeof global.fillT === 'undefined' && W.fillT) global.fillT = W.fillT;
 
   var BASE = 'https://dungeonsettlers.wiki/builder';
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -106,6 +107,13 @@ var BLD = (function () {
       if (!D().trees[a.k] || bgTreeSet(b)[a.k] || inscFree(b) <= 0) return;
       b.insctrees.push(a.k);
     },
+    bgsub: function (a) {                                                                                  // renderTrees natural sub-tree per family
+      var b = S(); if (typeof bgSubFamilies !== 'function') return;
+      var fam = bgSubFamilies(b).filter(function (f) { return f.m === a.m && f.subs.length > 1; })[0];
+      if (!fam || fam.subs.indexOf(a.s) < 0) return;
+      if (!b.bgsubs || typeof b.bgsubs !== 'object') b.bgsubs = {};
+      b.bgsubs[a.m] = a.s;
+    },
     skill: function (a) {                                                                                  // treeGraph node click
       var b = S(), k = a.k, sk = D().skills[k]; if (!sk) return;
       var tree = W.treeOfSkill(k); if (!tree) return;
@@ -147,7 +155,10 @@ var BLD = (function () {
       W.jewelRetarget(b, was);
     },
     // ---- level-ups (renderLevel chips, renderTalents squares and actions, renderElixirs setN)
-    offer: function (a) { if (D().offer && Object.prototype.hasOwnProperty.call(D().offer, a.v)) S().offer = a.v; },
+    offer: function (a) {
+      if (D().offerLocked) { if (a.v === 'Ordinary' || a.v === 'Plentiful') S().offer = a.v; return; }
+      if (D().offer && Object.prototype.hasOwnProperty.call(D().offer, a.v)) S().offer = a.v;
+    },
     gain: function (a) { if (a.v === 'min' || a.v === 'avg' || a.v === 'max') S().roll = a.v; },
     tal: function (a) { if (MAJ.indexOf(a.m) >= 0 && D().tiers.order.indexOf(a.v) >= 0) S().tal[a.m] = a.v; },
     talAll: function (a) { if (D().tiers.order.indexOf(a.v) >= 0) MAJ.forEach(function (m) { S().tal[m] = a.v; }); },
@@ -239,17 +250,30 @@ var BLD = (function () {
   function levelState(o, b, C) {
     var xp = 0, i;
     for (i = 0; i < b.lvl - 1 && i < D().consts.exp.length; i++) xp += D().consts.exp[i];
+    var locked = !!D().offerLocked;
+    var isRecruit = locked && b.offer === 'Plentiful';
     var fac = (D().offerItem || {})[b.offer]; if (fac == null) fac = 1;
     var need = {}, order = [], ladder = D().consts.lvlItems || [];
-    for (i = 0; i < b.lvl - 1 && i < ladder.length; i++) {
-      var ent = ladder[i];
-      if (!(ent[1] in need)) { need[ent[1]] = 0; order.push(ent[1]); }
-      need[ent[1]] += Math.ceil(ent[0] * fac);
+    if (fac > 0) {
+      for (i = 0; i < b.lvl - 1 && i < ladder.length; i++) {
+        var ent = ladder[i], amt = Math.ceil(ent[0] * fac);
+        if (amt <= 0) continue;
+        if (!(ent[1] in need)) { need[ent[1]] = 0; order.push(ent[1]); }
+        need[ent[1]] += amt;
+      }
     }
-    o.lv = { xp: xp, offer: b.offer, gain: b.roll || 'avg',
+    var offers = locked ? [
+      { k: 'Ordinary', n: (D().offerName || {}).Ordinary || 'Ordinary',
+        stats: (D().offer || {}).Ordinary != null ? D().offer.Ordinary : 1,
+        stones: (D().offerItem || {}).Ordinary != null ? D().offerItem.Ordinary : 1, on: !isRecruit },
+      { k: 'Plentiful', n: (D().offerName || {}).Plentiful || 'Plentiful',
+        stats: (D().offer || {}).Plentiful != null ? D().offer.Plentiful : 1.5,
+        stones: (D().offerItem || {}).Plentiful != null ? D().offerItem.Plentiful : 0, on: isRecruit }
+    ] : Object.keys(D().offer || {}).map(function (k) { var f = (D().offerItem || {})[k];
+      return { k: k, n: (D().offerName || {})[k] || k, stats: D().offer[k], stones: f == null ? null : f, on: b.offer === k }; });
+    o.lv = { xp: xp, offer: b.offer, offerLocked: locked, isRecruit: isRecruit, gain: b.roll || 'avg',
       stones: order.map(function (k) { return { k: k, n: ((D().stoneMeta || {})[k] || {}).n || k, c: need[k] }; }),
-      offers: Object.keys(D().offer || {}).map(function (k) { var f = (D().offerItem || {})[k];
-        return { k: k, n: (D().offerName || {})[k] || k, stats: D().offer[k], stones: f == null ? null : f, on: b.offer === k }; }) };
+      offers: offers };
     var tsum = 0; MAJ.forEach(function (m) { tsum += D().tiers.save[b.tal[m] || 'Moderate']; });
     o.tiers = D().tiers.order.map(function (t) { var r = D().tiers.range[t] || [0, 0];
       return { k: t, n: (D().tiers.labels || {})[t] || t, lo: r[0], hi: r[1], base: D().tiers.save[t] === 0 ? 1 : 0 }; });
@@ -285,7 +309,7 @@ var BLD = (function () {
       .map(function (r) { return { k: r.k, n: r.n, on: r.k === b.race }; });
     // backgrounds this race can have (bgCandidates, pickable ones; the current one always)
     o.bgs = W.bgCandidates(race).filter(function (k) { return W.bgAvail(race, k) || b.bg === k; })
-      .map(function (k) { var x = D().bg[k], all = (x.mains || []).concat((x.subs || []).map(function (p) { return p[0]; }))
+      .map(function (k) { var x = D().bg[k], all = (x.mains || []).concat((x.subs || []).map(function (p) { return Array.isArray(p) ? p[0] : p; }))
           .filter(function (t) { return D().trees[t]; });
         return { k: k, n: nm(x, k), d: x.d || '', on: b.bg === k,
         trees: all.map(function (t) { return D().trees[t].n; }).join(', '),
@@ -300,6 +324,16 @@ var BLD = (function () {
       .map(function (k) { var on = b.inds.indexOf(k) >= 0; return { k: k, n: nm(D().ind[k], k), d: D().ind[k].d || '', on: on,
         ok: on || b.inds.length < indCap() }; });
     o.sp = { main: sp.mLeft, mainMax: sp.mainBud, sub: sp.sLeft, subMax: sp.subBud };
+    var curBgSubs = typeof bgSubTrees === 'function' ? bgSubTrees(b) : [];
+    o.bgSubFams = (typeof bgSubFamilies === 'function' ? bgSubFamilies(b) : [])
+      .filter(function (f) { return f.m && f.subs.length > 1; })
+      .map(function (f) {
+        var cur = curBgSubs.filter(function (t) { return f.subs.indexOf(t) >= 0; })[0] || f.subs[0];
+        return {
+          m: f.m, mn: D().trees[f.m] ? D().trees[f.m].n : f.m,
+          subs: f.subs.map(function (t) { return { k: t, n: D().trees[t] ? D().trees[t].n : t, on: t === cur }; })
+        };
+      });
     o.trees = activeTrees(b).map(function (t) {
       var td = D().trees[t];
       var rows = (td.rows || []).filter(function (row) { return row.some(function (k) { return k && D().skills[k]; }); })
@@ -352,6 +386,10 @@ var BLD = (function () {
     // the wiki's offline unit link (soloCompactUrl: '#b=~' + the ?team= codec of this one build)
     link: function () { return W.soloCompactUrl(W.soloShareBuild(S()), BASE); },
     computed: function () { return computeBuild(S()); },
-    tag: function () { return (DSB.savegen && DSB.savegen.tag) || ''; }
+    tag: function () {
+      if (typeof __BLD_SG_TAG === 'string' && /^\d+$/.test(__BLD_SG_TAG)) return __BLD_SG_TAG;
+      if (typeof SG !== 'undefined' && SG && typeof SG.TAG === 'string' && /^\d+$/.test(SG.TAG)) return SG.TAG;
+      return (DSB.savegen && DSB.savegen.tag) || '';
+    }
   };
 })();

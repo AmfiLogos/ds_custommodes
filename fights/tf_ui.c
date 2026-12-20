@@ -397,8 +397,13 @@ static void job_open_done(cm_job *j) {
         engine_state = 2; eng_msg[0] = 0; eng_mism = 0;
         const char *gb = cmw_host()->game_build;
         if (gb && gb[0] && P.tag[0] && strcmp(gb, P.tag) && !cm_build_supported(P.tag)) {
-            snprintf(eng_msg, sizeof eng_msg, TR("The wiki's Test Fights files are for game build %s, and this game is build %s. Test Fights opens again when both match."), P.tag, gb);
-            engine_state = 3; eng_mism = 1;
+            char gv[64] = "";
+            if (!(P.site[0] && !cm_game_version(gv, sizeof gv) && !strcmp(gv, P.site))) {
+                snprintf(eng_msg, sizeof eng_msg, TR("The wiki's Test Fights files are for game build %s, and this game is build %s. Test Fights opens again when both match."), P.tag, gb);
+                engine_state = 3; eng_mism = 1;
+            } else {
+                cmw_log("tf: wiki data %s (%s) matches running game version %s", P.tag, P.site, gv);
+            }
         } else if (gb && gb[0] && P.tag[0] && strcmp(gb, P.tag)) {
             cmw_log("tf: wiki data %s on game build %s (supported by mod.json)", P.tag, gb);
         }

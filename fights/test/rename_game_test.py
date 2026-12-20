@@ -34,7 +34,7 @@ os.makedirs(OUT, exist_ok=True)
 DRV = os.path.join(OUT, 'drv'); os.makedirs(os.path.join(DRV, 'cap'), exist_ok=True)
 LANG = os.environ.get('LANGTYPE')
 MB_DIR = os.path.expanduser(os.environ.get('MB_DIR', '~/ds_launcher/loader/build/mods_all/mac/multi-bar'))
-BASE = os.path.expanduser('~/dungeonsettlersdb/site/assets/saves/base_25846389.json')
+BASE = os.path.expanduser('~/dungeonsettlersdb/site/assets/saves/base_27498443.json')
 OWNER_LIB = os.path.expanduser('~/Library/Application Support/CanOpener/Dungeon Settlers/Mods/units/library.json')
 LIB = os.path.join(OUT, 'lib', 'library.json')
 NK = os.path.join(REPO, 'units', 'test', 'namekey')
@@ -158,7 +158,7 @@ def library(snap, t1):
     t = int(time.time() * 1000)
     units = [{'id': '%016x' % (0xa11ce0 + i), 'name': names_[i], 'created': t, 'updated': t, 'build': b[i]} for i in range(4)]
     os.makedirs(os.path.dirname(LIB), exist_ok=True)
-    ds_build = os.environ.get('DS_BUILD', '25846389')
+    ds_build = os.environ.get('DS_BUILD', '27498443')
     json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': ds_build, 'units': units, 'teams': []}, open(LIB, 'w'), indent=1, ensure_ascii=False)
     return names_
 

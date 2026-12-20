@@ -93,7 +93,7 @@ static struct {
     double total; unsigned hits;
     double heal, absorbed;                               /* healing done by the squad; damage shields absorbed (not damage) */
     size_t scan; int units_seen;                         /* next hit to look at; units the fight had */
-    Un *u; int nu;
+    Un *u; int nu, cu;
     double *ct; float *cd; size_t *cx; size_t nc, cc;    /* counted hits: measured time, damage, hit index */
     Span *sp; int nsp, csp;
 } M;
@@ -125,8 +125,14 @@ static double m_dps5(double el) {                        /* the counted hits of 
 static Un *m_unit(int i) {
     if (i < 0 || i > 100000) return NULL;
     if (i >= M.nu) {
-        Un *p = realloc(M.u, (size_t)(i + 1) * sizeof *p); if (!p) return NULL;
-        memset(p + M.nu, 0, (size_t)(i + 1 - M.nu) * sizeof *p); M.u = p; M.nu = i + 1;
+        if (i >= M.cu) {
+            int nc = M.cu ? M.cu : 16;
+            while (nc <= i) nc *= 2;
+            Un *p = realloc(M.u, (size_t)nc * sizeof *p); if (!p) return NULL;
+            M.u = p; M.cu = nc;
+        }
+        memset(M.u + M.nu, 0, (size_t)(i + 1 - M.nu) * sizeof *M.u);
+        M.nu = i + 1;
     }
     return &M.u[i];
 }
@@ -356,7 +362,7 @@ static float p_f = 1;                                     /* its "-" / "+" size 
 static DSLObj s_root, s_btn;
 static char c_status[96], c_empty[96], c_val[NVAL][48];
 static int n_shown = -1, st_where = -1;                   /* rows painted; where the status shows (0 title bar, 1 the empty list) */
-static Row *rows; static int nrows; static SRow *srows; static int nsrows;
+static Row *rows; static int nrows, crows; static SRow *srows; static int nsrows, csrows;
 static float rows_h = -1, view_h;                       /* the rows' height; the list's shown height (panel units) */
 static int folded, prefs_read, mode, en_start = -1, en_stop = -1, en_rst = -1, st_kind = -1, s_en = -1;
 static unsigned gen, last_ref;
@@ -421,7 +427,7 @@ static void fold_click(void *ud, DSLObj w) {
 
 static void forget_all(void) {
     cmw_forget("dps:");
-    free(rows); rows = NULL; nrows = 0; free(srows); srows = NULL; nsrows = 0;
+    free(rows); rows = NULL; nrows = crows = 0; free(srows); srows = NULL; nsrows = csrows = 0;
     p_root = p_body = p_fold = p_status = p_empty = b_start = b_stop = b_reset = t_first = b_restart = sc_rows = l_tail = p_size = p_stats = p_head = h_stats = h_sets = NULL; p_f = 1;
     memset(t_sw, 0, sizeof t_sw); memset(l_val, 0, sizeof l_val);
     c_status[0] = c_empty[0] = 0; memset(c_val, 0, sizeof c_val); rows_h = -1; n_shown = st_where = -1;
@@ -519,8 +525,12 @@ static int build_small(void) {
 /* ---------------------------------------------------------------- rows */
 static Row *row_at(int k) {
     while (nrows <= k) {
-        Row *p = realloc(rows, (size_t)(nrows + 1) * sizeof *p); if (!p) return NULL;
-        rows = p; Row *r = &rows[nrows]; memset(r, 0, sizeof *r); r->unit = -1; r->y = -1; r->fw = -1;
+        if (nrows >= crows) {
+            int nc = crows ? crows * 2 : 16;
+            Row *p = realloc(rows, (size_t)nc * sizeof *p); if (!p) return NULL;
+            rows = p; crows = nc;
+        }
+        Row *r = &rows[nrows]; memset(r, 0, sizeof *r); r->unit = -1; r->y = -1; r->fw = -1;
         r->b = U->button(sc_rows, 0, 0, RW, ROW_H - 2, "", row_click, (void *)(intptr_t)nrows);
         if (!r->b) return NULL;
         r->por = U->panel(r->b, 4, 2, 28, 28, 0xFFFFFFFFu); if (r->por) { cm_raycast(r->por, false); act(r->por, 0); }
@@ -539,8 +549,12 @@ static Row *row_at(int k) {
 }
 static SRow *srow_at(int k) {
     while (nsrows <= k) {
-        SRow *p = realloc(srows, (size_t)(nsrows + 1) * sizeof *p); if (!p) return NULL;
-        srows = p; SRow *q = &srows[nsrows]; memset(q, 0, sizeof *q); q->y = -1;
+        if (nsrows >= csrows) {
+            int nc = csrows ? csrows * 2 : 16;
+            SRow *p = realloc(srows, (size_t)nc * sizeof *p); if (!p) return NULL;
+            srows = p; csrows = nc;
+        }
+        SRow *q = &srows[nsrows]; memset(q, 0, sizeof *q); q->y = -1;
         q->p = plate(sc_rows, 0, 0, RW, SK_H, SKROW);
         if (!q->p) return NULL;
         q->name = txt(q->p, C_NAME + 8, 0, W_NAME - 10, SK_H, "", 13, DSL_TXT_LEFT, SUB);

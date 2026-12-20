@@ -78,8 +78,10 @@ var CMF = (function () {
     if (UI.SG_SHOW_BASE) modes.push('base');   // withheld on the wiki while the base template is a day-0 start
     var mgmtFor = {}, labels = {};
     diffOrder().forEach(function (t) { mgmtFor[t] = UI.sgMgmtFor(t); labels[t] = diffLabel(t); });
+    var buildTag = (SG && typeof SG.TAG === 'string' && /^\d+$/.test(SG.TAG)) ? SG.TAG
+      : (typeof S.tag === 'string' && /^\d+$/.test(S.tag)) ? S.tag : (S.tag || '');
     return {
-      tag: S.tag, siteVer: S.siteVer, tpl: S.tpl || {}, tplNames: S.tplNames || [],
+      tag: buildTag, siteVer: S.siteVer, tpl: S.tpl || {}, tplNames: S.tplNames || [],
       maxSquad: UI.SG_MAX_SQUAD, modes: modes, baseWithheld: !UI.SG_SHOW_BASE,
       defaults: { mode: dummy ? 'dps' : 'boss', boss: (bosses[0] || {}).id || null, combat: 'Normal',
         mgmt: UI.sgMgmtFor('Normal'), kits: UI.sgKitDefaults(), kitInsc: true, supplies: {}, msat: MSAT_DEFAULT },

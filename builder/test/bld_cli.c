@@ -28,7 +28,7 @@ static void raw_str(const jv *v, char *out, size_t n) { if (v && v->t == JN_STR)
 static void pick_action(const jv *st, char *out, size_t n) {
     char k[160];
     for (int tries = 0; tries < 20; tries++) {
-        switch (rnd(24)) {
+        switch (rnd(26)) {
         case 0: { jv *a = jget(st, "races"); if (!a || !a->cnt) break; raw_str(jget(a->v[rnd(a->cnt)], "k"), k, sizeof k); snprintf(out, n, "{\"t\":\"race\",\"k\":\"%s\"}", k); return; }
         case 1: { jv *a = jget(st, "bgs"); if (!a || !a->cnt) break; raw_str(jget(a->v[rnd(a->cnt)], "k"), k, sizeof k); snprintf(out, n, "{\"t\":\"bg\",\"k\":\"%s\"}", k); return; }
         case 2: case 3: { jv *a = jget(st, "inds"); if (!a || !a->cnt) break; raw_str(jget(a->v[rnd(a->cnt)], "k"), k, sizeof k); snprintf(out, n, "{\"t\":\"ind\",\"k\":\"%s\"}", k); return; }
@@ -80,6 +80,13 @@ static void pick_action(const jv *st, char *out, size_t n) {
             if (w == 0) { jv *a = jget(s, "weapons"); if (!a || !a->cnt) break; raw_str(jget(a->v[rnd(a->cnt)], "k"), k, sizeof k); snprintf(out, n, "{\"t\":\"weapon\",\"v\":\"%s\"}", k); return; }
             if (w == 1) { snprintf(out, n, "{\"t\":\"shield\",\"v\":%d}", (int)rnd(2)); return; }
             jv *a = jget(s, "list"); if (!a || !a->cnt) break; snprintf(out, n, "{\"t\":\"qset\",\"i\":%d}", (int)rnd(a->cnt)); return;
+        }
+        case 24: case 25: {   /* Update 4 natural sub-tree per paired weapon family */
+            jv *fams = jget(st, "bgSubFams"); if (!fams || !fams->cnt) break;
+            jv *f = fams->v[rnd(fams->cnt)], *subs = jget(f, "subs"); if (!subs || !subs->cnt) break;
+            char m[100], s[100]; raw_str(jget(f, "m"), m, sizeof m); raw_str(jget(subs->v[rnd(subs->cnt)], "k"), s, sizeof s);
+            if (!m[0] || !s[0]) break;
+            snprintf(out, n, "{\"t\":\"bgsub\",\"m\":\"%s\",\"s\":\"%s\"}", m, s); return;
         }
         }
     }

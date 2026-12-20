@@ -85,6 +85,9 @@ var global = globalThis;
     };
   }
   if (typeof G.console === 'undefined') G.console = { log: function () { }, warn: function () { }, error: function () { } };
+  if (typeof G.fillT === 'undefined') {
+    G.fillT = function (t) { var a = arguments, i = 1; return String(t).replace(/\{#\}/g, function () { return i < a.length ? a[i++] : '{#}'; }); };
+  }
   // the scripts' module hook (savegen.js ends with `if (typeof module ...) module.exports = SG`)
   G.module = { exports: {} };
 })(globalThis);

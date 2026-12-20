@@ -75,19 +75,65 @@ static int put_file(const char *path, const char *data, size_t n) {
     return 0;
 }
 
-static int find_tag(const char *s, size_t n, const char *key, char quote, char *out, size_t on) {
-    size_t kl = strlen(key);
-    for (size_t i = 0; i + kl < n; i++) {
-        if (memcmp(s + i, key, kl)) continue;
-        size_t j = i + kl, k = 0;
-        while (j < n && s[j] != quote && isdigit((unsigned char)s[j]) && k + 1 < on) out[k++] = s[j++];
-        out[k] = 0;
-        if (k && j < n && s[j] == quote) return 0;
+static int is_digits(const char *s) {
+    if (!s || !*s) return 0;
+    for (; *s; s++) if (!isdigit((unsigned char)*s)) return 0;
+    return 1;
+}
+static int find_savegen_str(const char *s, size_t n, const char *field, int hex_only, char *out, size_t on) {
+    const char *anchor = "\"savegen\"";
+    size_t al = strlen(anchor), fl = strlen(field);
+    for (size_t i = 0; i + al < n; i++) {
+        if (memcmp(s + i, anchor, al)) continue;
+        size_t j = i + al;
+        while (j < n && isspace((unsigned char)s[j])) j++;
+        if (j >= n || s[j] != ':') continue;
+        j++;
+        while (j < n && isspace((unsigned char)s[j])) j++;
+        if (j >= n || s[j] != '{') continue;
+        j++;
+        size_t lim = j + 256 < n ? j + 256 : n;
+        for (; j + fl < lim && s[j] != '}'; j++) {
+            if (memcmp(s + j, field, fl)) continue;
+            size_t p = j + fl;
+            while (p < n && isspace((unsigned char)s[p])) p++;
+            if (p >= n || s[p] != ':') continue;
+            p++;
+            while (p < n && isspace((unsigned char)s[p])) p++;
+            if (p >= n || (s[p] != '"' && s[p] != '\'')) continue;
+            char q = s[p++];
+            size_t k = 0;
+            while (p < n && s[p] != q && k + 1 < on) {
+                unsigned char ch = (unsigned char)s[p];
+                if (hex_only ? !isxdigit(ch) : (ch < 0x20 || ch == '\\')) break;
+                out[k++] = s[p++];
+            }
+            out[k] = 0;
+            if (k && p < n && s[p] == q) return 0;
+        }
     }
     return -1;
 }
-int sgc_tag_of_data(const char *d, size_t n, char *out, size_t on) { return find_tag(d, n, "\"savegen\":{\"tag\":\"", '"', out, on); }
-int sgc_tag_of_savegen(const char *s, size_t n, char *out, size_t on) { return find_tag(s, n, "TAG: '", '\'', out, on); }
+int sgc_tag_of_data(const char *d, size_t n, char *out, size_t on) { return find_savegen_str(d, n, "\"tag\"", 1, out, on); }
+int sgc_tag_of_savegen(const char *s, size_t n, char *out, size_t on) {
+    for (size_t i = 0; i + 4 < n; i++) {
+        if (s[i] != 'T' || s[i + 1] != 'A' || s[i + 2] != 'G') continue;
+        if (i > 0 && (isalnum((unsigned char)s[i - 1]) || s[i - 1] == '_' || s[i - 1] == '$')) continue;
+        size_t j = i + 3;
+        if (i > 0 && (s[i - 1] == '"' || s[i - 1] == '\'') && j < n && s[j] == s[i - 1]) j++;
+        while (j < n && isspace((unsigned char)s[j])) j++;
+        if (j >= n || s[j] != ':') continue;
+        j++;
+        while (j < n && isspace((unsigned char)s[j])) j++;
+        if (j >= n || (s[j] != '\'' && s[j] != '"')) continue;
+        char q = s[j++];
+        size_t k = 0;
+        while (j < n && s[j] != q && isdigit((unsigned char)s[j]) && k + 1 < on) out[k++] = s[j++];
+        out[k] = 0;
+        if (k && j < n && s[j] == q) return 0;
+    }
+    return -1;
+}
 
 void sgc_sources_free(sg_sources *s) {
     if (!s) return;
@@ -105,16 +151,24 @@ static int load_cached(sgc *c, sg_sources *o) {
     return 0;
 }
 
-static int cached_data_tag(sgc *c, char *out, size_t on) {
-    char p[1100]; snprintf(p, sizeof p, "%s/builder/%s", c->root, SCRIPTS[0]);
-    size_t n = 0; char *d = slurp(p, &n);
+static int cached_build_tag(sgc *c, char *out, size_t on) {
+    char p[1100];
+    snprintf(p, sizeof p, "%s/builder/%s", c->root, SCRIPTS[2]);
+    size_t n = 0; char *s = slurp(p, &n);
+    if (s) {
+        int rc = sgc_tag_of_savegen(s, n, out, on);
+        free(s);
+        if (!rc && is_digits(out)) return 0;
+    }
+    snprintf(p, sizeof p, "%s/builder/%s", c->root, SCRIPTS[0]);
+    char *d = slurp(p, &n);
     if (!d) return -1;
     int rc = sgc_tag_of_data(d, n, out, on);
     free(d);
     return rc;
 }
 
-/* all three or nothing; the tags of data.js and savegen.js must agree (one deploy).
+/* all three or nothing; numeric tags must agree (one deploy), or hex data.js tag + siteVer with numeric savegen.js TAG.
    Returns 0 downloaded, 1 kept exact-match cache (wiki serves another build), -1 error. */
 static int download_set(sgc *c, int keep_exact, char *err, size_t errn) {
     cmh_resp r[3]; memset(r, 0, sizeof r);
@@ -124,12 +178,16 @@ static int download_set(sgc *c, int keep_exact, char *err, size_t errn) {
         if (cmh_get(url, c->timeout_ms, SCRIPT_MAX, &r[i], err, errn)) goto out;
         if (r[i].status != 200 || r[i].n < 1000) { snprintf(err, errn, TR("the wiki did not send its files (error %d)"), r[i].status); goto out; }
     }
-    char t1[32], t2[32];
+    char t1[32], t2[32], sv[64] = "";
     if (sgc_tag_of_data(r[0].body, r[0].n, t1, sizeof t1) || sgc_tag_of_savegen(r[2].body, r[2].n, t2, sizeof t2)) {
         snprintf(err, errn, "%s", TR("the wiki's files do not say which game version they are for")); goto out;
     }
-    if (strcmp(t1, t2)) { snprintf(err, errn, TR("the wiki is between two updates (data %s, generator %s); try again in a minute"), t1, t2); goto out; }
-    if (keep_exact && c->prefer_build[0] && strcmp(t1, c->prefer_build)) { rc = 1; goto out; }
+    if (is_digits(t1) && strlen(t1) <= 9) {
+        if (strcmp(t1, t2)) { snprintf(err, errn, TR("the wiki is between two updates (data %s, generator %s); try again in a minute"), t1, t2); goto out; }
+    } else if (!is_digits(t2) || find_savegen_str(r[0].body, r[0].n, "\"siteVer\"", 0, sv, sizeof sv)) {
+        snprintf(err, errn, TR("the wiki is between two updates (data %s, generator %s); try again in a minute"), t1, t2); goto out;
+    }
+    if (keep_exact && c->prefer_build[0] && strcmp(t2, c->prefer_build)) { rc = 1; goto out; }
     char dir[1100]; snprintf(dir, sizeof dir, "%s/builder", c->root); mkdirs(dir);
     for (int i = 0; i < 3; i++) {
         char p[1100]; snprintf(p, sizeof p, "%s/%s", dir, SCRIPTS[i]);
@@ -146,7 +204,7 @@ int sgc_scripts(sgc *c, long max_age_s, sg_sources *out, char *status, size_t sn
     snprintf(p, sizeof p, "%s/builder/%s", c->root, SCRIPTS[0]);
     struct stat st;
     int have = stat(p, &st) == 0;
-    int have_exact = have && c->prefer_build[0] && !cached_data_tag(c, ctag, sizeof ctag) && !strcmp(ctag, c->prefer_build);
+    int have_exact = have && c->prefer_build[0] && !cached_build_tag(c, ctag, sizeof ctag) && !strcmp(ctag, c->prefer_build);
     long age = have ? (long)(time(NULL) - st.st_mtime) : -1;
     int want = !have || (max_age_s >= 0 && (age > max_age_s || (c->prefer_build[0] && ctag[0] && !have_exact)));
     const char *what = "cached";

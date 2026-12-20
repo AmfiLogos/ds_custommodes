@@ -4,6 +4,13 @@ What changed in each version, newest first. Downloads: the GitHub releases of th
 
 ## Units Laboratory (custom-modes)
 
+### 0.1.54 (2026-12-20)
+
+- Unit Builder and Test Fights live wiki cache: fixed parsing of minified `savegen.js` tags and content-hashed `data.js` tags so live updates from `dungeonsettlers.wiki` load cleanly again, and added headless `fillT` support for Update 4 `builder.js`.
+- Unit Builder Update 4 options: added the two-option Growth Source selector (Player prayer 1.0x vs Pre-leveled recruit 1.5x with 0 stones) across all 10 languages, added Update 4 natural sub-tree per weapon family switching (`bgsubs`, share-link bit 18), localized new sub-tree names via game text keys, populated `EquipBypassList` (`EquipBypass_All` for Inscription of Mastery and `Equipment_FireStaff` for Fire Battle Mage), and added the 7 Update 4 sub-trees to the Build Gallery filter.
+- Refreshed built-in wiki, card, and unit tables for `DS_B.0.4.41` (build `27498443`) with Update 4 natural sub-tree pairings, Spear aptitude, and `WU_OFFER = {1.0, 1.0, 1.5}` (synced across all 21 shared files with Multiplayer).
+- Backend cleanup: cached QuickJS objects in `build/libqjs_arm64.a` for faster rebuilds and switched the Test Fights DPS meter buffer to geometric growth.
+
 ### 0.1.53 (2026-12-19)
 
 - Mac: added support for game build `27498443` (`DS_B.0.4.41`) alongside `25846389` (`DS_B.0.4.29`) and `27316807` (`DS_B.0.4.38`) in one build.

@@ -6,7 +6,7 @@ Units Laboratory (mod id `custom-modes`; this repo's old name is Custom Modes) i
 It adds to the title screen:
 
 - **My Units**
-- **Unit Builder**: race and portrait, background, traits (also those gained in play and a soul stone), level-ups (offering, stat gain, talents, elixirs), skills, gear (with quick sets), inscriptions, with search and filters, then Save to My Units.
+- **Unit Builder**: race and portrait, background, traits (also those gained in play and a soul stone), level-ups (growth source, stat gain, talents, elixirs), skills, gear (with quick sets), inscriptions, with search and filters, then Save to My Units.
 - **Gallery**
 - **Test Fights**
 
@@ -14,7 +14,7 @@ It is a launcher mod: you never need it to host or join a multiplayer game. Fore
 the [multiplayer mod](https://github.com/AmfiLogos/ds_multiplayer) since 2026-10-20; there every player brings units
 from his own saves.
 
-It is made for Steam build 25846389 of Dungeon Settlers.
+It supports Steam builds 25846389, 27316807, and 27498443 of Dungeon Settlers.
 
 ## The three repositories
 
