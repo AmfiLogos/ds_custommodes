@@ -20,12 +20,12 @@ Dungeon Settlers Modded is made of three repos. Each item below is listed once, 
 
 ## Done
 
-- **0.1.56 (2026-12-21, kit v0.1.42).** Windows: fixed a startup crash on Update 4 (`27498443` / `DS_B.0.4.41`) by resolving the game version lazily after Unity finishes startup instead of during plugin init.
+- **0.1.56 (2026-12-21, kit v0.1.42).** Windows: fixed a crash when starting the game on Update 4.
 - **0.1.55 (2026-12-21, kit v0.1.41).** Unit Builder Inscriptions tab now filters Extra Skill Trees by Rarity, Kind, and Search (hiding the section when Legendary, Rare, Attack, or Survival is active) and shows a Selected Inscriptions section at the top with one-click removal.
-- **0.1.54 (2026-12-20, kit v0.1.40).** Fixed minified live wiki cache loading, added Update 4 Unit Builder Growth Source and natural sub-tree per family selectors, wired `EquipBypassList` and Gallery sub-tree filters, refreshed all Update 4 tables (synced with Multiplayer), and added QuickJS static archive caching.
-- **0.1.53 (2026-12-19, kit v0.1.37).** Mac: added support for Update 4 main branch build 27498443 (`DS_B.0.4.41`) alongside 25846389 (`DS_B.0.4.29`) and 27316807 (`DS_B.0.4.38`) in one build.
-- **0.1.52 (2026-12-11).** Mac: added dual-build support for 25846389 (`DS_B.0.4.29`) and Update 4 Beta 27316807 (`DS_B.0.4.38`), refreshed built-in wiki/card/unit tables, and updated Test Fights save/record handling across builds.
-- **0.1.51 (2026-12-07, kit v0.1.33).** Synced shared code with Multiplayer (including the ground-loot recovery fix), fixed Windows web requests, and hardened JSON and save handling.
+- **0.1.54 (2026-12-20, kit v0.1.40).** Restored live wiki updates for the Unit Builder and Test Fights, added Update 4 growth choices and natural sub-tree pickers, added the 7 new sub-trees to the Build Gallery filter, and refreshed built-in Update 4 data.
+- **0.1.53 (2026-12-19, kit v0.1.37).** Mac: added support for Update 4 on the main Steam branch alongside the previous game version and the beta.
+- **0.1.52 (2026-12-11).** Mac: added support for Update 4 Beta alongside the previous game version, with updated built-in data and Test Fights record protection.
+- **0.1.51 (2026-12-07, kit v0.1.33).** Brought over the Foreign Expedition ground-loot fix, fixed Windows accented host names, and improved save loading safety.
 - **0.1.50 (2026-11-02, kit v0.1.32).** Unit and team names with quotes, accents written as codes (like \u00ef) or emoji now show as written in My Units, on the Test Fights squad cards, in Bring Units, World Units and the Gallery.
 - **0.1.49 (2026-11-02, kit v0.1.31).** Test Fights shows a card for each unit of the squad: portrait, in-game look, name and level. "Bring Buffs and Effects from the Save" is on by default. A new Advanced switch, "Start Next to the Scarecrow", puts each unit on its own tile next to the scarecrow in a DPS Check. The DPS meter keeps every unit and monster apart in big fights.
 - **0.1.48 (2026-11-02, kit v0.1.30).** Test Fights keep all your choices, also after a restart, and every section folds. A new Advanced section: Time of Day (day by default), Weather (clear by default) and a DPS Meter switch for Custom and Boss fights. Test units start with Auto Skill off. "Open in Wiki Builder" sends your world's units to the wiki's Character Builder. The DPS meter shows every unit, keeps its size when you fold it, and in a DPS Check every unit first gets a move order toward the scarecrow.

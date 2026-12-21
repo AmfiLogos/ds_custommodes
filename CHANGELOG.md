@@ -6,35 +6,34 @@ What changed in each version, newest first. Downloads: the GitHub releases of th
 
 ### 0.1.56 (2026-12-21)
 
-- Windows: fixed a startup crash on Update 4 (`27498443` / `DS_B.0.4.41`) caused by reading `Application.version` during `dsl_plugin_init` before Unity finished initializing `PlayerSettings`. Units Laboratory now resolves the game version lazily once the title or world scene is active (and on opening My Units, Unit Builder, or Bring Units).
+- Windows: fixed a crash when starting the game on Update 4.
 
 ### 0.1.55 (2026-12-21)
 
-- Unit Builder Inscriptions tab: Extra Skill Trees now follow the Rarity, Kind, and Search filters (disappearing cleanly when Legendary, Rare, Attack, or Survival is selected, because all weapon tree inscriptions are Common/Special and all auxiliary tree inscriptions are Uncommon/Special).
-- Unit Builder Inscriptions tab: added a Selected Inscriptions section at the top of the tab whenever any extra skill tree or inscription is active, always visible regardless of active filters with one-click removal.
+- Unit Builder (Inscriptions tab): Extra Skill Trees now follow the Rarity, Kind, and Search filters (disappearing when Legendary, Rare, Attack, or Survival is selected, since extra skill tree inscriptions are Common or Uncommon Special).
+- Unit Builder (Inscriptions tab): added a Selected Inscriptions section at the top whenever any extra skill tree or inscription is chosen, staying visible across all filters with one-click removal.
 
 ### 0.1.54 (2026-12-20)
 
-- Unit Builder and Test Fights live wiki cache: fixed parsing of minified `savegen.js` tags and content-hashed `data.js` tags so live updates from `dungeonsettlers.wiki` load cleanly again, and added headless `fillT` support for Update 4 `builder.js`.
-- Unit Builder Update 4 options: added the two-option Growth Source selector (Player prayer 1.0x vs Pre-leveled recruit 1.5x with 0 stones) across all 10 languages, added Update 4 natural sub-tree per weapon family switching (`bgsubs`, share-link bit 18), localized new sub-tree names via game text keys, populated `EquipBypassList` (`EquipBypass_All` for Inscription of Mastery and `Equipment_FireStaff` for Fire Battle Mage), and added the 7 Update 4 sub-trees to the Build Gallery filter.
-- Refreshed built-in wiki, card, and unit tables for `DS_B.0.4.41` (build `27498443`) with Update 4 natural sub-tree pairings, Spear aptitude, and `WU_OFFER = {1.0, 1.0, 1.5}` (synced across all 21 shared files with Multiplayer).
-- Backend cleanup: cached QuickJS objects in `build/libqjs_arm64.a` for faster rebuilds and switched the Test Fights DPS meter buffer to geometric growth.
+- Unit Builder and Test Fights now pull live updates from dungeonsettlers.wiki cleanly again.
+- Unit Builder: added Update 4 growth choices (player prayer vs pre-leveled recruit) in all 10 languages, natural sub-tree switching per weapon family, Inscription of Mastery and Fire Battle Mage weapon freedom, and all 7 new sub-trees in the Build Gallery filter.
+- Updated built-in unit, skill, and item data for Update 4 (including Spear aptitude and new sub-tree pairings).
 
 ### 0.1.53 (2026-12-19)
 
-- Mac: added support for game build `27498443` (`DS_B.0.4.41`) alongside `25846389` (`DS_B.0.4.29`) and `27316807` (`DS_B.0.4.38`) in one build.
+- Mac: now works on Update 4 on the main Steam branch alongside the previous game version and the beta.
 
 ### 0.1.52 (2026-12-11)
 
-- Mac: added dual-build support for both the current game build (`25846389`, `DS_B.0.4.29`) and Update 4 Beta (`27316807`, `DS_B.0.4.38`) in one build.
-- Refreshed built-in wiki, card, and unit tables for Update 4 Beta (`DS_B.0.4.38`), including the 7 new sub skill trees and new items/inscriptions, while guarding older game builds cleanly against newer keys and skill trees.
-- Test Fights: updated save-header, save-data, `OutGame.json` record protection (including killed-enemy and trait-obtained records), hover-card context, and save-loader support for `DS_B.0.4.38` alongside `DS_B.0.4.29`, and improved wiki cache switching across builds.
+- Mac: now works on Update 4 Beta alongside the previous game version.
+- Updated built-in unit, item, and skill data for Update 4 Beta, including the 7 new sub-skill trees and new inscriptions.
+- Test Fights: updated save handling and record protection for Update 4 Beta so test runs never alter your real game records.
 
 ### 0.1.51 (2026-12-07)
 
-- Synced shared code with the Multiplayer mod, including the Foreign Expedition ground-loot fix so items dropped on the ground come home properly.
-- Windows: fixed web requests for the Wiki Build Gallery and Test Fights when host names contain non-ASCII characters.
-- Hardened save and JSON handling against out-of-memory and malformed data edge cases.
+- Brought over the Foreign Expedition ground-loot fix so items dropped on the ground come home properly.
+- Windows: fixed online wiki loading for the Build Gallery and Test Fights when addresses have accented letters.
+- Improved save loading safety on unusual or damaged files.
 
 ### 0.1.50 (2026-11-02)
 
