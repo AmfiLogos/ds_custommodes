@@ -11,6 +11,7 @@
 #include "mu_ui.h"
 #include "mu_link.h"
 #include "myunits.h"
+#include "pvp_build.h"
 #include "mu_save.h"
 #include "mu_worlds.h"
 #include "wk_export.h"
@@ -762,6 +763,7 @@ void mu_window_open(void) {
     char p[1200] = "";
     { cm_m m = cm_il_method("UnityEngine", "Application", "get_persistentDataPath", 0, NULL);
       if (m.fn) { cm_il_utf8(CM_CALL(m, Obj, const void *)(m.mi), p, sizeof p); if (p[0]) mu_set_data_dir(p); } }
+    { char gv[64]; if (!cm_game_version(gv, sizeof gv)) pb_set_game_version(gv); }
     load_lib();
     load_worlds();
     if (build_ui()) return;

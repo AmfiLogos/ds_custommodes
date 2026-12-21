@@ -13,6 +13,7 @@
 #include "bld_work.h"
 #include "mu_ui.h"
 #include "myunits.h"
+#include "pvp_build.h"
 #include "mu_look.h"
 #include "bld_filter.h"
 #include "cm_home.h"
@@ -1449,6 +1450,7 @@ void cm_builder_open(const char *unit_id_or_null, void (*saved)(const char *unit
     fl_reset();
     { char p[1200] = ""; cm_m m = cm_il_method("UnityEngine", "Application", "get_persistentDataPath", 0, NULL);
       if (m.fn) { cm_il_utf8(CM_CALL(m, Obj, const void *)(m.mi), p, sizeof p); if (p[0]) mu_set_data_dir(p); } }
+    { char gv[64]; if (!cm_game_version(gv, sizeof gv)) pb_set_game_version(gv); }
     char *bj = NULL;
     if (unit_id_or_null && *unit_id_or_null) {
         char e[400]; jv *lib = mu_load(e, sizeof e);

@@ -4,6 +4,10 @@ What changed in each version, newest first. Downloads: the GitHub releases of th
 
 ## Units Laboratory (custom-modes)
 
+### 0.1.56 (2026-12-21)
+
+- Windows: fixed a startup crash on Update 4 (`27498443` / `DS_B.0.4.41`) caused by reading `Application.version` during `dsl_plugin_init` before Unity finished initializing `PlayerSettings`. Units Laboratory now resolves the game version lazily once the title or world scene is active (and on opening My Units, Unit Builder, or Bring Units).
+
 ### 0.1.55 (2026-12-21)
 
 - Unit Builder Inscriptions tab: Extra Skill Trees now follow the Rarity, Kind, and Search filters (disappearing cleanly when Legendary, Rare, Attack, or Survival is selected, because all weapon tree inscriptions are Common/Special and all auxiliary tree inscriptions are Uncommon/Special).

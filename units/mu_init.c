@@ -22,15 +22,40 @@ void mu_window_relang(void);
 static void units_relang(void) { mu_window_relang(); }
 void mu_warm_start(void);
 
+/* Resolve Application.version lazily after UnityPlayer/PlayerSettings is up: calling Application.get_version()
+   during dsl_plugin_init (right after il2cpp_init) crashes on Windows with NULL + 0x3d8 in UnityPlayer.dll. */
+static int ver_synced;
+static void sync_game_version(void) {
+    if (ver_synced) return;
+    char gv[64];
+    if (!cm_game_version(gv, sizeof gv)) {
+        pb_set_game_version(gv);
+        ver_synced = 1;
+    }
+}
+static void on_home_open(void) {
+    sync_game_version();
+    mu_warm_start();
+}
+#if defined(DSL_API_VERSION) && DSL_API_VERSION >= 7
+static void on_scene_ev(void *ud, const DSLEvent *ev) {
+    (void)ud;
+    if (!ver_synced && ev && (ev->scene == DSL_SCENE_TITLE || ev->scene == DSL_SCENE_WORLD))
+        sync_game_version();
+}
+#endif
+
 void cm_units_init(const DSLHost *host, DSLPlugin *self) {
     mu_ui_init(host, self);
     mu_set_game_build(host && host->game_build ? host->game_build : NULL);
-    { char gv[64]; if (!cm_game_version(gv, sizeof gv)) pb_set_game_version(gv); }
     pb_set_known_check(cm_game_known);
     fe_log_hook = mu_log;                                                /* the detail behind short save / link / My Units messages */
+#if defined(DSL_API_VERSION) && DSL_API_VERSION >= 7
+    dsl_on_event(host, self, DSL_EV_SCENE, 0, NULL, on_scene_ev, NULL);
+#endif
     if (!mu_kit()) { host->log(self, "My Units: no widget kit (loader older than API 3)"); return; }
     cm_home_add("my-units", TR_NOOP("My Units"), NULL, 10, mu_window_open);
-    cm_home_on_open = mu_warm_start;                                     /* the icons load ahead while the page shows */
+    cm_home_on_open = on_home_open;                                      /* sync game version + load icons ahead while the page shows */
     cm_i18n_on_change(units_relang);
     cm_test_register("mu", mu_window_test_find, mu_window_test_state);
 }
