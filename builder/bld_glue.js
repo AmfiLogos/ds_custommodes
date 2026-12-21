@@ -348,7 +348,15 @@ var BLD = (function () {
     o.treeCands = Object.keys(D().trees).filter(function (t) { return !bgset[t]; })
       .sort(function (x, y) { var kx = treeIsWeapon(x) ? 0 : 1, ky = treeIsWeapon(y) ? 0 : 1;
         return kx !== ky ? kx - ky : (D().trees[x].n < D().trees[y].n ? -1 : 1); })
-      .map(function (t) { return { k: t, n: D().trees[t].n, w: treeIsWeapon(t) ? 1 : 0, on: (b.insctrees || []).indexOf(t) >= 0 }; });
+      .map(function (t) {
+        var ik = typeof treeInscKey === 'function' ? treeInscKey(t) : null;
+        var ir = ik ? W.inscByKey(ik) : null;
+        return { k: t, n: D().trees[t].n, w: treeIsWeapon(t) ? 1 : 0,
+          r: (ir && ir.r) || (treeIsWeapon(t) ? 'Common' : 'Uncommon'),
+          cat: (ir && ir.cat) || 'special',
+          d: (ir && ir.d) || '',
+          on: (b.insctrees || []).indexOf(t) >= 0 };
+      });
     o.inscs = D().insc.filter(function (r) { return !inscTree(r.k); })
       .map(function (r) { return { k: r.k, n: r.n, r: r.r, cat: r.cat || '', d: r.d || '', on: b.insc.indexOf(r.k) >= 0 }; });
     var need = W.ammoOfPrimary(b.eq);

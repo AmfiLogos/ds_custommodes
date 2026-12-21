@@ -1,450 +1,451 @@
-" %d unit stays: it is also in another team.|| %d units stay: they are also in another team."	units/mu_window.c:473
-" (%.0f over)"	fights/tf_dps.c:641
-"%d SP"	builder/bld_ui.c:1001
-"%d bag item the game does not know is left out.||%d bag items the game does not know are left out."	fights/tf_ui.c:806
-"%d effect the game does not know is left out.||%d effects the game does not know are left out."	fights/tf_ui.c:807
-"%d main SP"	builder/bld_ui.c:1002
-"%d problem found - the test world was NOT made.||%d problems found - the test world was NOT made."	fights/tf_ui.c:437
-"%d selected||%d selected"	units/mu_window.c:659
-"%d slot and %s weight per character.||%d slots and %s weight per character."	fights/tf_ui.c:1265
-"%d sub SP"	builder/bld_ui.c:1002
-"%d unit||%d units"	gallery/gal_ui.c:472
-"%s  (%d slot, %s weight)||%s  (%d slots, %s weight)"	fights/tf_ui.c:1236
-"%s  (+%d %s per use)"	builder/bld_ui.c:924
-"%s  -  auxiliary tree, Sub SP"	builder/bld_ui.c:984
-"%s  -  auxiliary tree, Sub SP, from an inscription"	builder/bld_ui.c:984
-"%s  -  weapon tree, Main SP"	builder/bld_ui.c:983
-"%s  -  weapon tree, Main SP, from an inscription"	builder/bld_ui.c:983
-"%s  Lv %d"	gallery/gal_ui.c:267 gallery/gal_ui.c:584 fights/tf_squad.c:38 fights/tf_ui.c:948 fights/tf_ui.c:960
-"%s %.*s is not in this game version"	units/pvp_build.c:209 units/pvp_build.c:214 units/pvp_build.c:233 units/pvp_wiki.c:278
-"%s (basic)"	fights/tf_dps.c:349
-"%s (summon)"	fights/tf_dps.c:594
-"%s cannot go in the %s slot"	units/pvp_build.c:219
-"%s could not be read from the save: %s"	fights/tf_ui.c:482
-"%s is not in one of this unit's skill trees"	units/pvp_build.c:232
-"%s skills cost %.0f points, the unit has %.0f"	units/pvp_build.c:240
-"%s x%d"	fights/tf_ui.c:1202
-"%s/s"	fights/tf_ui.c:1067
-"%s: %s %.2f is outside %.2f..%.2f"	units/pvp_build.c:224
-"%s: bonus %d is not in its pool"	units/pvp_build.c:222
-"%s: stats x%s, mana stones x%s"	builder/bld_ui.c:845
-"(empty)"	builder/bld_ui.c:1037 builder/bld_ui.c:1058
-"(none)"	builder/bld_ui.c:1046
-"+%d to +%d per level"	builder/bld_ui.c:904
-"0 (pre-leveled recruit)"	builder/bld_ui.c:830
-"A bigger offering multiplies the stats each level-up gives and the mana stones it costs."	builder/bld_ui.c:853
-"A fully built base with all research done. Your squad walks in ready to play."	fights/tf_ui.c:1162
-"A picked unit is no longer in My Units."	fights/tf_ui.c:503
-"A picked unit's world is no longer in your saves."	fights/tf_ui.c:483
-"A practice %s with %s durability that taunts your units. Hit it to see how much damage your squad does."	fights/tf_ui.c:1159
-"A team holds %d unit at most.||A team holds %d units at most."	units/mu_window.c:359
-"A unit holds one soul stone: picking another replaces it."	builder/bld_ui.c:814
-"A wiki team holds %d unit at most. Tick the units to open.||A wiki team holds %d units at most. Tick the units to open."	units/mu_window.c:305
-"Absorbed"	fights/tf_meter.c:473
-"Acquired Traits"	builder/bld_ui.c:809
-"Active"	builder/bld_ui.c:665
-"Add"	units/mu_window.c:700
-"Add a Shield (One-Handed Weapons)"	builder/bld_ui.c:1108
-"Add at least one monster to the room."	fights/tf_ui.c:523
-"Add from Wiki Link"	units/mu_window.c:688 units/mu_window.c:690
-"Added %d unit to My Units as the team %s||Added %d units to My Units as the team %s"	units/mu_link.c:109
-"Added 1 unit to My Units: %s"	units/mu_link.c:108
-"Added by default so every unit has enough carry weight for the battle kits."	fights/tf_ui.c:1277
-"Added to the room: %s x%d."	fights/tf_ui.c:1002
-"Advanced"	fights/tf_ui.c:1287
-"Aid Kit"	fights/tf_ui.c:171
-"All"	builder/bld_ui.c:591
-"All %s"	builder/bld_ui.c:873 builder/bld_ui.c:873 builder/bld_ui.c:873
-"All Units (%zu)"	units/mu_window.c:513
-"An expedition holds %d unit: untick one first.||An expedition holds %d units: untick one first."	fights/tf_ui.c:597
-"Any"	gallery/gal_ui.c:771 gallery/gal_ui.c:771 builder/bld_ui.c:563
-"Arrow"	units/mu_ui.c:318
-"Attack"	builder/bld_ui.c:688
-"Auxiliary Trees"	builder/bld_ui.c:643 builder/bld_ui.c:1086
-"Average"	builder/bld_ui.c:857
-"Axe"	units/mu_ui.c:319
-"Back"	home/cm_home.c:99 gallery/gal_ui.c:721 gallery/gal_ui.c:721
-"Background"	builder/bld_ui.c:33
-"Basic Camping Kit"	fights/tf_ui.c:171
-"Basic Supply Kit"	fights/tf_ui.c:171
-"Battle Kits"	fights/tf_ui.c:1231
-"Best"	builder/bld_ui.c:857
-"Blunt"	units/mu_ui.c:312
-"Body Armor"	units/mu_ui.c:317
-"Bonus"	builder/bld_ui.c:644
-"Boss"	fights/tf_ui.c:1171
-"Boss Fight"	fights/tf_ui.c:1156
-"Bow"	units/mu_ui.c:313
-"Bring Buffs and Effects from the Save"	fights/tf_ui.c:796
-"Building your save file..."	fights/tf_ui.c:537
-"Builds by %s"	gallery/gal_ui.c:185
-"Can Learn"	builder/bld_ui.c:665
-"Cancel"	units/mu_window.c:423 units/mu_window.c:478 units/mu_window.c:701 units/mu_window.c:749
-"Checking the wiki..."	units/mu_window.c:330
-"Choose Management Difficulty Separately"	fights/tf_ui.c:1224 fights/tf_ui.c:1224
-"Choose a build, open its Details, then press \"Use This Unit\"."	gallery/gal_ui.c:93 gallery/gal_ui.c:861 gallery/gal_ui.c:863
-"Clear"	gallery/gal_ui.c:854 gallery/gal_ui.c:854
-"Click to show or hide the damage per skill."	fights/tf_meter.c:544
-"Combat"	fights/tf_ui.c:1218
-"Compact Plus"	gallery/gal_ui.c:761
-"Complete Only"	gallery/gal_ui.c:778 gallery/gal_ui.c:778
-"Copies"	gallery/gal_ui.c:466
-"Copies the ticked units into My Units as they are in this save. Your save is not changed."	units/mu_window.c:728
-"Copy a team or unit link on the wiki builder, or paste it here."	units/mu_link.c:60
-"Copy a unit or team link in the wiki's Unit Builder, then press here: it is read from the clipboard."	units/mu_window.c:690
-"Could not add to My Units: %s"	units/mu_link.c:103
-"Could not load the gallery. Try again later."	gallery/gal_ui.c:107
-"Could not load this team. Try again later."	gallery/gal_ui.c:231 gallery/gal_ui.c:256
-"Could not make the wiki link for these units."	units/mu_window.c:350
-"Could not open your web browser."	units/mu_window.c:351
-"Could not reach the wiki: %s"	units/mu_window.c:349
-"Could not read My Units: %s"	builder/bld_ui.c:179
-"Could not read a unit of this save: %s"	units/mu_window.c:318
-"Could not save My Units: %s"	units/mu_window.c:86 builder/bld_ui.c:194
-"Could not save the snapshot: %s"	units/mu_window.c:267
-"Custom Fight"	fights/tf_ui.c:1156
-"Custom and Boss fights: the DPS meter counts your units' damage to the enemies. A DPS Check always shows it."	fights/tf_ui.c:1318
-"DPS"	fights/tf_meter.c:473 fights/tf_meter.c:490
-"DPS (Last 5 s)"	fights/tf_meter.c:473
-"DPS Check"	fights/tf_dps.c:880 fights/tf_meter.c:459 fights/tf_ui.c:1156
-"DPS Check: each unit first walks to a free tile next to the scarecrow. Off: the units start where the test puts them."	fights/tf_ui.c:1324
-"DPS Log in Chat"	fights/tf_dps.c:205
-"DPS Meter"	fights/tf_ui.c:1316 fights/tf_ui.c:1316
-"Dagger"	units/mu_ui.c:314
-"Damage"	fights/tf_meter.c:488
-"Damage Dealt"	fights/tf_meter.c:472
-"Day %d"	fights/tf_ui.c:1176
-"Day Time"	fights/tf_ui.c:1309
-"Delete"	units/mu_window.c:423 units/mu_window.c:716
-"Delete %d unit from My Units?\nIt also leaves its teams. Your saves are not changed.||Delete %d units from My Units?\nThey also leave their teams. Your saves are not changed."	units/mu_window.c:421
-"Delete Team"	units/mu_window.c:468 units/mu_window.c:718
-"Delete the team \"%s\"?"	units/mu_window.c:471
-"Deleted %d unit.||Deleted %d units."	units/mu_window.c:416
-"Details"	gallery/gal_ui.c:619
-"Difficulty"	fights/tf_ui.c:1213
-"Discard"	builder/bld_ui.c:152
-"Discard your changes?"	builder/bld_ui.c:152
-"Each elixir a unit drinks raises one stat for good. Count the ones this unit has taken."	builder/bld_ui.c:917
-"Each level-up adds a random amount to every stat, inside the range of its talent tier (%s: %s to %s per level). Worst takes the lowest amount at every level, average the middle, best the highest."	builder/bld_ui.c:867
-"Each ticked kit is packed into the personal backpack of every character going in, so the squad walks in carrying it."	fights/tf_ui.c:1233
-"Edit"	units/mu_window.c:715
-"Effects in Log"	fights/tf_dps.c:206
-"Every character gains %s so the load is carryable."	fights/tf_ui.c:1278
-"Extra Skill Trees"	builder/bld_ui.c:1085
-"Female"	builder/bld_ui.c:774
-"Finished Base"	fights/tf_ui.c:1156
-"Fire Staff"	units/mu_ui.c:314
-"Focus: %s"	gallery/gal_ui.c:474
-"From Lv %d"	gallery/gal_ui.c:473
-"Gear"	builder/bld_ui.c:33
-"Gear Quick Sets"	builder/bld_ui.c:1096
-"Getting the wiki's Test Fights files..."	fights/tf_ui.c:1143
-"Grant %s on Custom Saves"	fights/tf_ui.c:1268
-"Greatsword"	units/mu_ui.c:311
-"Growth source"	builder/bld_ui.c:833
-"Healing"	fights/tf_meter.c:489
-"Heavy Rain"	fights/tf_ui.c:1302
-"Helmet"	units/mu_ui.c:319
-"Hood"	units/mu_ui.c:319
-"How Many"	fights/tf_ui.c:1186
-"In the squad: %s"	fights/tf_ui.c:792 fights/tf_ui.c:902
-"Incomplete"	gallery/gal_ui.c:476
-"Inscription off. Units may be overweight if you keep the kits packed."	fights/tf_ui.c:1279
-"Inscriptions"	gallery/gal_ui.c:700 builder/bld_ui.c:33 builder/bld_ui.c:1090
-"Inscriptions Free"	builder/bld_ui.c:1211
-"Keep Editing"	builder/bld_ui.c:152
-"Kind"	builder/bld_ui.c:693
-"Learned"	builder/bld_ui.c:665 builder/bld_ui.c:1010
-"Left off, the economy matches the combat difficulty (%s)."	fights/tf_ui.c:1226
-"Left out of the kits: %s (%s)."	fights/tf_ui.c:127
-"Level"	builder/bld_ui.c:1296 builder/bld_ui.c:1332
-"Level-Ups"	builder/bld_ui.c:34
-"Likes"	gallery/gal_ui.c:466
-"List"	gallery/gal_ui.c:761
-"Loaded from the Wiki Build Gallery. Change anything, then Save."	builder/bld_ui.c:535
-"Loading builds..."	gallery/gal_ui.c:120
-"Loading the wiki's Unit Builder..."	builder/bld_ui.c:1254
-"Loading..."	fights/tf_ui.c:452
-"Locked: %s"	builder/bld_ui.c:1009
-"Lv %d"	gallery/gal_ui.c:514 units/mu_ui.c:410 units/mu_ui.c:491 fights/tf_squad.c:129 builder/bld_ui.c:998
-"Magic Saturation"	fights/tf_ui.c:1177
-"Main Accessory"	units/mu_ui.c:316
-"Main SP Left"	builder/bld_ui.c:1209
-"Main SP left %d of %d    Sub SP left %d of %d"	builder/bld_ui.c:667
-"Male"	builder/bld_ui.c:774
-"Mana stones spent to reach it: %s"	builder/bld_ui.c:830
-"Management"	fights/tf_ui.c:1221
-"Most Popular"	gallery/gal_ui.c:761
-"My Units"	units/mu_init.c:32 units/mu_window.c:681 fights/tf_ui.c:871
-"My Units could not be read."	fights/tf_ui.c:889
-"My Units could not be written."	gallery/gal_ui.c:295
-"My Units is empty. Add units there (wiki link, Unit Builder) or pick a build in the Wiki Build Gallery."	fights/tf_ui.c:892
-"Name"	units/mu_window.c:746 builder/bld_ui.c:1330
-"Natural sub-trees"	builder/bld_ui.c:953
-"Nature Staff"	units/mu_ui.c:315
-"New Unit"	units/mu_window.c:692
-"Newest"	gallery/gal_ui.c:761
-"Night Time"	fights/tf_ui.c:1310
-"No kit ticked: the squad walks in with only its gear."	fights/tf_ui.c:1264
-"No link. Copy a team or unit link on the wiki builder first."	units/wk_link.c:150
-"No monster matches."	fights/tf_ui.c:1199
-"No portraits for this race in the wiki's data yet."	builder/bld_ui.c:768
-"No public builds match these filters yet."	gallery/gal_ui.c:105
-"No public builds match this search."	gallery/gal_ui.c:106 gallery/gal_ui.c:127
-"No saves found."	units/mu_window.c:539 fights/tf_ui.c:811
-"No units of your clan are stored in this save."	units/mu_save.c:387 units/mu_window.c:562 fights/tf_ui.c:771 fights/tf_ui.c:837
-"No units yet. On the wiki, open the Unit Builder, copy the link of a unit or a team, then press \"Add from Wiki Link\"."	units/mu_window.c:590
-"No wiki link on the clipboard. Paste one below."	units/mu_window.c:205
-"None"	builder/bld_ui.c:779
-"Nothing matches the search and filters."	builder/bld_ui.c:758 builder/bld_ui.c:1020 builder/bld_ui.c:1075
-"Off"	fights/tf_ui.c:1176
-"Offering at Each Level-Up"	builder/bld_ui.c:833
-"One inscription per level: %d by level %d. %d spent on extra skill trees, %d on inscriptions, so %d free."	builder/bld_ui.c:676
-"One-handed."	builder/bld_ui.c:1104
-"Open a world and tick the units to send in. They fight as they are in that save."	fights/tf_ui.c:793
-"Open in Wiki Builder"	units/mu_window.c:731 units/mu_window.c:732
-"Open the Wiki Build Gallery"	fights/tf_ui.c:974 fights/tf_ui.c:974
-"Opened %d unit in the wiki builder. It goes to the Build Gallery.||Opened %d units in the wiki builder. They go to the Build Gallery."	units/mu_window.c:342
-"Opened %d unit in the wiki builder. Private: not in the Build Gallery.||Opened %d units in the wiki builder. Private: not in the Build Gallery."	units/mu_window.c:343
-"Opening the build..."	gallery/gal_ui.c:304 gallery/gal_ui.c:315
-"Opens"	gallery/gal_ui.c:466
-"Opens the Wiki Build Gallery. The unit you choose there fills this window."	builder/bld_ui.c:1130
-"Opens the ticked units (or all units of the save, up to 8) in the wiki's Character Builder in your browser, as a new team you can edit. Your save is not changed."	units/mu_window.c:732
-"Or save a gallery build to My Units, then press Edit there."	builder/bld_ui.c:1131
-"Page %d / %d"	gallery/gal_ui.c:803
-"Page %d / %d+"	gallery/gal_ui.c:803
-"Passive"	builder/bld_ui.c:665
-"Paste a wiki builder link"	units/mu_window.c:699
-"Pick 1-4"	fights/tf_ui.c:825
-"Pick a background first. It decides which skill trees this unit has."	builder/bld_ui.c:950
-"Pick a build in the Wiki Build Gallery first."	fights/tf_ui.c:496
-"Pick a team or a unit in the Wiki Build Gallery, then press Test Fight there."	fights/tf_ui.c:973
-"Pick a weapon type, then a material set: the set brings that weapon and the armour of its tier. Change any slot in Gear after."	builder/bld_ui.c:1097
-"Pick at least one unit."	fights/tf_ui.c:474 fights/tf_ui.c:499
-"Player prayer (x%s stats, x%s stones)"	builder/bld_ui.c:842
-"Player prayers always give x1 stat growth. Only level 2+ board recruits roll pre-existing levels at x1.5."	builder/bld_ui.c:852
-"Points Left"	builder/bld_ui.c:1208
-"Portrait"	builder/bld_ui.c:767
-"Potion Buff Kit"	fights/tf_ui.c:171
-"Pre-leveled recruit (x%s stats, 0 stones)"	builder/bld_ui.c:841
-"Presets"	builder/bld_ui.c:34
-"Public in the Build Gallery"	units/mu_window.c:733
-"Race"	builder/bld_ui.c:33
-"Races"	gallery/gal_ui.c:775
-"Rain"	fights/tf_ui.c:1302
-"Randomize"	builder/bld_ui.c:872
-"Read only: these units are in your save. Tick units, then press \"Save Snapshot\" to copy them to My Units."	units/mu_window.c:234
-"Reading the link..."	units/mu_window.c:203
-"Remove"	fights/tf_ui.c:1205 fights/tf_ui.c:1205
-"Rename"	units/mu_window.c:714
-"Rename Team"	units/mu_window.c:717
-"Renamed."	units/mu_window.c:408
-"Repaired by the Scarecrow"	fights/tf_meter.c:473
-"Reset"	fights/tf_meter.c:469 fights/tf_meter.c:469
-"Restart Test Floor"	fights/tf_meter.c:503 fights/tf_meter.c:520 fights/tf_meter.c:814 fights/tf_meter.c:815
-"Roll %zu"	builder/bld_ui.c:1049
-"Running"	fights/tf_meter.c:664
-"Save"	units/mu_window.c:748 builder/bld_ui.c:1333 builder/bld_ui.c:1337
-"Save Snapshot"	units/mu_window.c:726 units/mu_window.c:728
-"Save as Team"	units/mu_window.c:713
-"Save to My Units"	gallery/gal_ui.c:619 gallery/gal_ui.c:725 gallery/gal_ui.c:725
-"Saved %d unit as %s.||Saved %d units as %s."	units/mu_window.c:364
-"Saved %s"	units/mu_window.c:543 fights/tf_ui.c:817
-"Saved a snapshot of %d unit to My Units.||Saved a snapshot of %d units to My Units."	units/mu_window.c:269
-"Saved to My Units."	units/mu_window.c:221
-"Saved to My Units: %s"	gallery/gal_ui.c:294
-"Saves this unit in My Units. Use it in Bring Units (Foreign Expedition, PvP) and Test Fights."	builder/bld_ui.c:1337
-"Saving..."	gallery/gal_ui.c:304 builder/bld_ui.c:210
-"Scarecrow Heal Numbers"	fights/tf_dps.c:204
-"Scarecrow Speech"	fights/tf_dps.c:204
-"Search"	gallery/gal_ui.c:853 gallery/gal_ui.c:853
-"Search monsters by name..."	fights/tf_ui.c:1183
-"Search: name, author, race, background or weapon"	gallery/gal_ui.c:851
-"Searching..."	gallery/gal_ui.c:216
-"Settings"	fights/tf_meter.c:475
-"Share"	fights/tf_meter.c:491
-"Shared %.10s"	gallery/gal_ui.c:475
-"Shield"	units/mu_ui.c:313
-"Skill Trees"	gallery/gal_ui.c:698
-"Skill trees: %s"	builder/bld_ui.c:752
-"Skills"	builder/bld_ui.c:33
-"Snapshot"	units/mu_ui.c:383
-"Some items, traits or skills are no longer on the wiki and were left out."	units/mu_window.c:346
-"Spear"	units/mu_ui.c:312
-"Special"	builder/bld_ui.c:688
-"Squad"	fights/tf_ui.c:868
-"Squad: %d / %d"	fights/tf_ui.c:1344
-"Start"	fights/tf_meter.c:466 fights/tf_ui.c:1365 fights/tf_ui.c:1404 fights/tf_ui.c:1404
-"Start Next to the Scarecrow"	fights/tf_ui.c:1321
-"Start from a Gallery Build"	builder/bld_ui.c:1128 builder/bld_ui.c:1130
-"Start on First Hit"	fights/tf_dps.c:205
-"Stat Elixirs"	builder/bld_ui.c:916
-"Stat Gain per Level"	builder/bld_ui.c:855
-"Stats"	fights/tf_meter.c:474
-"Stop"	fights/tf_meter.c:468 fights/tf_meter.c:468
-"Stopped"	fights/tf_meter.c:664
-"Sub Accessory"	units/mu_ui.c:316
-"Sub SP Left"	builder/bld_ui.c:1210
-"Survival"	builder/bld_ui.c:688
-"Sword"	units/mu_ui.c:311
-"Talent sum: %d. A recruit rolls a sum from %d to %d."	builder/bld_ui.c:911
-"Team %zu"	units/mu_window.c:361
-"Team Only"	units/mu_window.c:479
-"Team and Units"	units/mu_window.c:480
-"Team and units: %d unit goes.||Team and units: %d units go."	units/mu_window.c:472
-"Team deleted with %d unit.||Team deleted with %d units."	units/mu_window.c:436
-"Team deleted. Its units stay in My Units."	units/mu_window.c:437
-"Team name"	units/mu_window.c:383 units/mu_window.c:747
-"Team only: the units stay in My Units."	units/mu_window.c:474
-"Team renamed."	units/mu_window.c:407
-"Team: %s||Teams: %s"	units/mu_ui.c:360 units/mu_ui.c:367
-"Teams"	gallery/gal_ui.c:761
-"Test"	fights/tf_ui.c:1157
-"Test Fight"	gallery/gal_ui.c:619 gallery/gal_ui.c:724 gallery/gal_ui.c:724
-"Test Fights"	fights/tf_meter.c:519 fights/tf_ui.c:1391 fights/tf_ui.c:1540
-"Test Fights could not start the wiki's fight maker. Try again later."	fights/tf_ui.c:382 fights/tf_ui.c:391
-"Test Fights needs the wiki's files once (dungeonsettlers.wiki), and they could not be downloaded: %s"	fights/tf_ui.c:377
-"That is not a wiki builder link. Copy a team or unit link on the wiki builder, or paste it here."	units/mu_link.c:59
-"That is not a wiki builder link. Copy the link from the wiki's Unit Builder."	units/mu_window.c:213
-"That unit is not in My Units any more: a new unit starts here."	builder/bld_ui.c:1400
-"The My Units file comes from a newer version of this mod. Update the mod."	units/myunits.c:90
-"The My Units file is damaged and could not be read: %s"	units/myunits.c:88
-"The My Units file is not in the right format: %s"	units/myunits.c:89
-"The Unit Builder needs the wiki's builder files once (dungeonsettlers.wiki), and they could not be downloaded: %s"	builder/bld_ui.c:57
-"The background decides the unit's skill trees."	builder/bld_ui.c:797
-"The boss is removed from that room and your monsters take its place."	fights/tf_ui.c:1182
-"The game did not take the load. Try again from the title screen."	fights/tf_ui.c:450
-"The game's data folder is not known."	fights/tf_ui.c:371
-"The game's data for this boss is not loaded yet."	fights/tf_ui.c:1102
-"The game's save folder is not known."	fights/tf_worlds.c:71
-"The room is full. Remove a monster first."	fights/tf_ui.c:1003
-"The same boss room with the boss taken out and the monsters you choose put in instead."	fights/tf_ui.c:1161
-"The save could not be read. It may be damaged."	units/mu_save.c:90
-"The save file cannot be found."	units/mu_save.c:82
-"The save generator gave no answer."	fights/tf_ui.c:448 fights/tf_ui.c:490
-"The save generator is not running."	fights/tf_ui.c:430
-"The save that was made has no usable name."	fights/tf_worlds.c:75
-"The save turns Magic Saturation on and writes the day you pick. Only Abyss monsters get it."	fights/tf_ui.c:1179
-"The test world could not be written into the Saves folder."	fights/tf_worlds.c:78 fights/tf_worlds.c:86 fights/tf_worlds.c:89 fights/tf_worlds.c:91
-"The test world keeps this weather for the whole test."	fights/tf_ui.c:1314
-"The wiki changed how it reads builds. Update Units Laboratory, then try again."	units/mu_window.c:348
-"The wiki did not open this short link (error %d). Try again later, or copy the long link on the wiki."	units/wk_link.c:175
-"The wiki's Test Fights files are for game build %s, and this game is build %s. Test Fights opens again when both match."	fights/tf_ui.c:402
-"The wiki's Unit Builder could not start. Try again later."	builder/bld_ui.c:65
-"The wiki's Unit Builder files are for game build %s, and this game is build %s. The Unit Builder opens again when both match."	builder/bld_ui.c:70
-"The wiki's Unit Builder gave no answer."	builder/bld_ui.c:223
-"The wiki's save generator gave no answer."	fights/tf_ui.c:414
-"This build could not be read."	builder/bld_ui.c:180
-"This build was removed on the wiki."	units/wk_link.c:171
-"This file is not a Dungeon Settlers save."	units/mu_save.c:92
-"This is not a wiki builder link. Copy a team or unit link on the wiki builder first."	units/wk_link.c:136
-"This link is damaged or cut short. Copy it again."	units/wk_link.c:141
-"This link was made with other wiki data (another game version): make it again on the wiki."	units/wk_link.c:139 units/wk_link.c:142
-"This short link does not exist (removed?)."	units/wk_link.c:168
-"This short link needs the internet (%s). Or open it on the wiki and copy the long link."	units/wk_link.c:165
-"This short link needs the internet. Or open it on the wiki and copy the long link."	units/wk_link.c:153
-"This short link was removed on the wiki."	units/wk_link.c:169
-"This team has no units."	units/mu_window.c:591
-"This unit cannot be saved: %s"	builder/bld_ui.c:184 builder/bld_ui.c:192
-"This unit cannot be shown."	units/mu_window.c:579 fights/tf_ui.c:852
-"This unit could not be read: %s"	units/mu_save.c:352
-"This unit is not in the save."	units/mu_save.c:195
-"This unit is not one of your clan's units in this save."	units/mu_save.c:398 units/mu_save.c:415
-"Tick the units to send in. A team's tick adds or removes all its units."	fights/tf_ui.c:903
-"Time"	fights/tf_meter.c:472
-"Time of Day"	fights/tf_ui.c:1312
-"Torch"	units/mu_ui.c:317
-"Traits"	builder/bld_ui.c:33
-"Traits (%d of %d)"	builder/bld_ui.c:804
-"Traits a unit gains in play by using an item. Add the ones this unit has taken: the stats include them."	builder/bld_ui.c:810
-"Try Again"	fights/tf_ui.c:1406 fights/tf_ui.c:1406
-"Two-handed: no shield."	builder/bld_ui.c:1104
-"Type"	builder/bld_ui.c:658
-"Type a name first."	units/mu_window.c:405
-"Unit"	units/mu_ui.c:423 units/mu_ui.c:489 units/mu_window.c:126 fights/tf_meter.c:487 fights/tf_squad.c:132 fights/tf_squad.c:139
-"Unit Builder"	builder/bld_init.c:12 builder/bld_ui.c:1318
-"Unit Builder - Edit"	builder/bld_ui.c:1318
-"Unit name"	units/mu_window.c:383 units/mu_window.c:747 builder/bld_ui.c:1331
-"Units"	gallery/gal_ui.c:761
-"Units Laboratory"	home/cm_home.c:204 home/cm_home.c:291
-"Units Not in a Team"	fights/tf_ui.c:958
-"Use This Unit"	gallery/gal_ui.c:661 gallery/gal_ui.c:661
-"Waiting for the first hit"	fights/tf_meter.c:664
-"Water Staff"	units/mu_ui.c:315
-"Weapon Trees"	gallery/gal_ui.c:776 builder/bld_ui.c:642 builder/bld_ui.c:1086
-"Weather"	fights/tf_ui.c:1292
-"What to Test"	fights/tf_ui.c:1152
-"Which Fight"	fights/tf_ui.c:1168
-"Which Room"	fights/tf_ui.c:1168
-"Whole Units"	builder/bld_ui.c:1127
-"Wiki Build Gallery"	gallery/gal_ui.c:843 gallery/gal_ui.c:915 fights/tf_ui.c:871
-"Working..."	fights/tf_ui.c:1365
-"World Units"	units/mu_window.c:538 fights/tf_ui.c:871
-"Worst"	builder/bld_ui.c:857
-"XP to reach level %d: %d"	builder/bld_ui.c:821
-"Your squad standing at a boss door, boss alive and never beaten."	fights/tf_ui.c:1160
-"a file from the wiki arrived incomplete"	fights/sg_cache.c:267
-"a team holds 1 to %d units"	units/myunits.c:160 units/myunits.c:222
-"absorbed"	fights/tf_dps.c:625
-"acquired trait"	units/pvp_wiki.c:345
-"background %.*s is not in this game version"	units/pvp_wiki.c:292
-"bad gallery id"	gallery/gallery.c:188
-"bad url"	units/wk_http.c:27 units/wk_http.c:29 units/wk_http.c:138 fights/cm_http.c:58 fights/cm_http.c:60
-"by %s"	gallery/gal_ui.c:606 gallery/gal_ui.c:729 units/mu_window.c:532 fights/tf_ui.c:936
-"choose below"	builder/bld_ui.c:1038
-"click to change"	builder/bld_ui.c:1038
-"connection error"	fights/cm_http.c:136
-"connection error %lu"	units/wk_http.c:42 fights/cm_http.c:80
-"connection failed (error %ld)"	units/wk_http.c:162
-"could not connect"	units/wk_http.c:42 fights/cm_http.c:79
-"could not connect (error %lu)"	units/wk_http.c:33 units/wk_http.c:36 units/wk_http.c:38 fights/cm_http.c:65 fights/cm_http.c:68 fights/cm_http.c:70
-"could not keep the backup %s: %s"	units/myunits.c:109
-"could not open the connection"	units/wk_http.c:151
-"could not save the wiki's files on this computer (%s)"	fights/sg_cache.c:194
-"could not write %s"	units/myunits.c:103
-"could not write %s: %s"	units/myunits.c:101 units/myunits.c:111
-"from %s"	builder/bld_ui.c:728
-"https only"	units/wk_http.c:22
-"inscription"	units/pvp_wiki.c:303
-"item %.*s is not in this game version"	units/pvp_build.c:220 units/pvp_wiki.c:308
-"level %d is outside 1..%d"	units/pvp_build.c:203
-"no answer"	units/wk_link.c:165 builder/bld_ui.c:87
-"no internet (error %ld)"	units/wk_http.c:162
-"no internet (name not resolved)"	units/wk_http.c:42 fights/cm_http.c:78 fights/cm_http.c:134
-"no units picked"	units/myunits.c:370
-"not a My Units library"	units/myunits.c:162 units/myunits.c:188 units/myunits.c:221
-"not a unit build"	units/pvp_wiki.c:288
-"not obtainable"	builder/bld_ui.c:1067
-"only %s is allowed"	fights/cm_http.c:149
-"out of memory"	gallery/gallery.c:147
-"passive"	builder/bld_ui.c:1003
-"race %.*s is not in this game version"	units/pvp_wiki.c:290
-"race %s has no look (portraits) in this game build"	units/pvp_build.c:202 units/pvp_build.c:252
-"save %s"	units/mu_worlds.c:233
-"skill"	units/pvp_build.c:233 units/pvp_wiki.c:302
-"skill tree"	units/pvp_build.c:214 units/pvp_wiki.c:301
-"snapshot %s"	units/mu_worlds.c:222 units/mu_worlds.c:234
-"soul stone"	units/pvp_wiki.c:342
-"talent tier out of range"	units/pvp_build.c:204
-"the Gallery did not answer (error %d)"	gallery/gallery.c:174
-"the cached wiki files are unreadable: %s"	fights/sg_cache.c:220
-"the download broke off (error %lu)"	fights/cm_http.c:87
-"the download could not start"	units/wk_http.c:109 units/wk_http.c:143 fights/cm_http.c:123
-"the gallery answer has no items"	gallery/gallery.c:145
-"the gallery words have no W"	gallery/gallery.c:204
-"the server did not answer"	units/wk_http.c:167
-"the system's download library is missing"	units/wk_http.c:101 units/wk_http.c:108 fights/cm_http.c:115 fights/cm_http.c:122
-"the wiki did not send its files (error %d)"	fights/sg_cache.c:179
-"the wiki is between two updates (data %s, generator %s); try again in a minute"	fights/sg_cache.c:186 fights/sg_cache.c:188
-"the wiki is missing a file for this fight"	fights/sg_cache.c:267
-"the wiki sent more data than expected"	fights/cm_http.c:89 fights/cm_http.c:133
-"the wiki's files do not say which game version they are for"	fights/sg_cache.c:183
-"this build is no longer in the gallery"	gallery/gallery.c:158 gallery/gallery.c:174
-"this one-unit link is damaged or cut short"	units/wk_link.c:131
-"this unit is not in My Units any more"	units/myunits.c:223 units/myunits.c:341
-"timed out"	units/wk_http.c:42 units/wk_http.c:157 fights/cm_http.c:77 fights/cm_http.c:135
-"too many filters"	gallery/gallery.c:130 gallery/gallery.c:181
-"trait"	units/pvp_build.c:209 units/pvp_wiki.c:300
-"tree %s has no pool"	units/pvp_build.c:234
-"two-handed"	builder/bld_ui.c:1066
-"weather\u0004Clear"	fights/tf_ui.c:1302
+" %d unit stays: it is also in another team.|| %d units stay: they are also in another team."	mu_window.c:473
+" (%.0f over)"	tf_dps.c:641
+"%d SP"	bld_ui.c:1001
+"%d bag item the game does not know is left out.||%d bag items the game does not know are left out."	tf_ui.c:806
+"%d effect the game does not know is left out.||%d effects the game does not know are left out."	tf_ui.c:807
+"%d main SP"	bld_ui.c:1002
+"%d problem found - the test world was NOT made.||%d problems found - the test world was NOT made."	tf_ui.c:437
+"%d selected||%d selected"	mu_window.c:659
+"%d slot and %s weight per character.||%d slots and %s weight per character."	tf_ui.c:1265
+"%d sub SP"	bld_ui.c:1002
+"%d unit||%d units"	gal_ui.c:472
+"%s  (%d slot, %s weight)||%s  (%d slots, %s weight)"	tf_ui.c:1236
+"%s  (+%d %s per use)"	bld_ui.c:924
+"%s  -  auxiliary tree, Sub SP"	bld_ui.c:984
+"%s  -  auxiliary tree, Sub SP, from an inscription"	bld_ui.c:984
+"%s  -  weapon tree, Main SP"	bld_ui.c:983
+"%s  -  weapon tree, Main SP, from an inscription"	bld_ui.c:983
+"%s  Lv %d"	tf_squad.c:38 tf_ui.c:948 tf_ui.c:960 gal_ui.c:267 gal_ui.c:584
+"%s %.*s is not in this game version"	pvp_build.c:229 pvp_build.c:234 pvp_build.c:253 pvp_wiki.c:291 pvp_wiki.c:378
+"%s (basic)"	tf_dps.c:349
+"%s (summon)"	tf_dps.c:594
+"%s cannot go in the %s slot"	pvp_build.c:239
+"%s could not be read from the save: %s"	tf_ui.c:482
+"%s is not in one of this unit's skill trees"	pvp_build.c:252
+"%s skills cost %.0f points, the unit has %.0f"	pvp_build.c:260
+"%s x%d"	tf_ui.c:1202
+"%s/s"	tf_ui.c:1067
+"%s: %s %.2f is outside %.2f..%.2f"	pvp_build.c:244
+"%s: bonus %d is not in its pool"	pvp_build.c:242
+"%s: stats x%s, mana stones x%s"	bld_ui.c:845
+"(empty)"	bld_ui.c:1037 bld_ui.c:1058
+"(none)"	bld_ui.c:1046
+"+%d to +%d per level"	bld_ui.c:904
+"0 (pre-leveled recruit)"	bld_ui.c:830
+"A bigger offering multiplies the stats each level-up gives and the mana stones it costs."	bld_ui.c:853
+"A fully built base with all research done. Your squad walks in ready to play."	tf_ui.c:1162
+"A picked unit is no longer in My Units."	tf_ui.c:503
+"A picked unit's world is no longer in your saves."	tf_ui.c:483
+"A practice %s with %s durability that taunts your units. Hit it to see how much damage your squad does."	tf_ui.c:1159
+"A team holds %d unit at most.||A team holds %d units at most."	mu_window.c:359
+"A unit holds one soul stone: picking another replaces it."	bld_ui.c:814
+"A wiki team holds %d unit at most. Tick the units to open.||A wiki team holds %d units at most. Tick the units to open."	mu_window.c:305
+"Absorbed"	tf_meter.c:473
+"Acquired Traits"	bld_ui.c:809
+"Active"	bld_ui.c:665
+"Add"	mu_window.c:700
+"Add a Shield (One-Handed Weapons)"	bld_ui.c:1169
+"Add at least one monster to the room."	tf_ui.c:523
+"Add from Wiki Link"	mu_window.c:688 mu_window.c:690
+"Added %d unit to My Units as the team %s||Added %d units to My Units as the team %s"	mu_link.c:109
+"Added 1 unit to My Units: %s"	mu_link.c:108
+"Added by default so every unit has enough carry weight for the battle kits."	tf_ui.c:1277
+"Added to the room: %s x%d."	tf_ui.c:1002
+"Advanced"	tf_ui.c:1287
+"Aid Kit"	tf_ui.c:171
+"All"	bld_ui.c:591
+"All %s"	bld_ui.c:873 bld_ui.c:873 bld_ui.c:873
+"All Units (%zu)"	mu_window.c:513
+"An expedition holds %d unit: untick one first.||An expedition holds %d units: untick one first."	tf_ui.c:597
+"Any"	bld_ui.c:563 gal_ui.c:771 gal_ui.c:771
+"Arrow"	mu_ui.c:318
+"Attack"	bld_ui.c:688
+"Auxiliary Trees"	bld_ui.c:643 bld_ui.c:1135
+"Average"	bld_ui.c:857
+"Axe"	mu_ui.c:319
+"Back"	gal_ui.c:721 gal_ui.c:721 cm_home.c:99
+"Background"	bld_ui.c:33
+"Basic Camping Kit"	tf_ui.c:171
+"Basic Supply Kit"	tf_ui.c:171
+"Battle Kits"	tf_ui.c:1231
+"Best"	bld_ui.c:857
+"Blunt"	mu_ui.c:312
+"Body Armor"	mu_ui.c:317
+"Bonus"	bld_ui.c:644
+"Boss"	tf_ui.c:1171
+"Boss Fight"	tf_ui.c:1156
+"Bow"	mu_ui.c:313
+"Bring Buffs and Effects from the Save"	tf_ui.c:796
+"Building your save file..."	tf_ui.c:537
+"Builds by %s"	gal_ui.c:185
+"Can Learn"	bld_ui.c:665
+"Cancel"	mu_window.c:423 mu_window.c:478 mu_window.c:701 mu_window.c:749
+"Checking the wiki..."	mu_window.c:330
+"Choose Management Difficulty Separately"	tf_ui.c:1224 tf_ui.c:1224
+"Choose a build, open its Details, then press \"Use This Unit\"."	gal_ui.c:93 gal_ui.c:861 gal_ui.c:863
+"Clear"	gal_ui.c:854 gal_ui.c:854
+"Click to show or hide the damage per skill."	tf_meter.c:544
+"Combat"	tf_ui.c:1218
+"Compact Plus"	gal_ui.c:761
+"Complete Only"	gal_ui.c:778 gal_ui.c:778
+"Copies"	gal_ui.c:466
+"Copies the ticked units into My Units as they are in this save. Your save is not changed."	mu_window.c:728
+"Copy a team or unit link on the wiki builder, or paste it here."	mu_link.c:60
+"Copy a unit or team link in the wiki's Unit Builder, then press here: it is read from the clipboard."	mu_window.c:690
+"Could not add to My Units: %s"	mu_link.c:103
+"Could not load the gallery. Try again later."	gal_ui.c:107
+"Could not load this team. Try again later."	gal_ui.c:231 gal_ui.c:256
+"Could not make the wiki link for these units."	mu_window.c:350
+"Could not open your web browser."	mu_window.c:351
+"Could not reach the wiki: %s"	mu_window.c:349
+"Could not read My Units: %s"	bld_ui.c:179
+"Could not read a unit of this save: %s"	mu_window.c:318
+"Could not save My Units: %s"	bld_ui.c:194 mu_window.c:86
+"Could not save the snapshot: %s"	mu_window.c:267
+"Custom Fight"	tf_ui.c:1156
+"Custom and Boss fights: the DPS meter counts your units' damage to the enemies. A DPS Check always shows it."	tf_ui.c:1318
+"DPS"	tf_meter.c:473 tf_meter.c:490
+"DPS (Last 5 s)"	tf_meter.c:473
+"DPS Check"	tf_dps.c:880 tf_meter.c:459 tf_ui.c:1156
+"DPS Check: each unit first walks to a free tile next to the scarecrow. Off: the units start where the test puts them."	tf_ui.c:1324
+"DPS Log in Chat"	tf_dps.c:205
+"DPS Meter"	tf_ui.c:1316 tf_ui.c:1316
+"Dagger"	mu_ui.c:314
+"Damage"	tf_meter.c:488
+"Damage Dealt"	tf_meter.c:472
+"Day %d"	tf_ui.c:1176
+"Day Time"	tf_ui.c:1309
+"Delete"	mu_window.c:423 mu_window.c:716
+"Delete %d unit from My Units?\nIt also leaves its teams. Your saves are not changed.||Delete %d units from My Units?\nThey also leave their teams. Your saves are not changed."	mu_window.c:421
+"Delete Team"	mu_window.c:468 mu_window.c:718
+"Delete the team \"%s\"?"	mu_window.c:471
+"Deleted %d unit.||Deleted %d units."	mu_window.c:416
+"Details"	gal_ui.c:619
+"Difficulty"	tf_ui.c:1213
+"Discard"	bld_ui.c:152
+"Discard your changes?"	bld_ui.c:152
+"Each elixir a unit drinks raises one stat for good. Count the ones this unit has taken."	bld_ui.c:917
+"Each level-up adds a random amount to every stat, inside the range of its talent tier (%s: %s to %s per level). Worst takes the lowest amount at every level, average the middle, best the highest."	bld_ui.c:867
+"Each ticked kit is packed into the personal backpack of every character going in, so the squad walks in carrying it."	tf_ui.c:1233
+"Edit"	mu_window.c:715
+"Effects in Log"	tf_dps.c:206
+"Every character gains %s so the load is carryable."	tf_ui.c:1278
+"Extra Skill Trees"	bld_ui.c:1133
+"Female"	bld_ui.c:774
+"Finished Base"	tf_ui.c:1156
+"Fire Staff"	mu_ui.c:314
+"Focus: %s"	gal_ui.c:474
+"From Lv %d"	gal_ui.c:473
+"Gear"	bld_ui.c:33
+"Gear Quick Sets"	bld_ui.c:1157
+"Getting the wiki's Test Fights files..."	tf_ui.c:1143
+"Grant %s on Custom Saves"	tf_ui.c:1268
+"Greatsword"	mu_ui.c:311
+"Growth source"	bld_ui.c:833
+"Healing"	tf_meter.c:489
+"Heavy Rain"	tf_ui.c:1302
+"Helmet"	mu_ui.c:319
+"Hood"	mu_ui.c:319
+"How Many"	tf_ui.c:1186
+"In the squad: %s"	tf_ui.c:792 tf_ui.c:902
+"Incomplete"	gal_ui.c:476
+"Inscription off. Units may be overweight if you keep the kits packed."	tf_ui.c:1279
+"Inscriptions"	bld_ui.c:33 bld_ui.c:1149 gal_ui.c:700
+"Inscriptions Free"	bld_ui.c:1272
+"Keep Editing"	bld_ui.c:152
+"Kind"	bld_ui.c:693
+"Learned"	bld_ui.c:665 bld_ui.c:1010
+"Left off, the economy matches the combat difficulty (%s)."	tf_ui.c:1226
+"Left out of the kits: %s (%s)."	tf_ui.c:127
+"Level"	bld_ui.c:1357 bld_ui.c:1393
+"Level-Ups"	bld_ui.c:34
+"Likes"	gal_ui.c:466
+"List"	gal_ui.c:761
+"Loaded from the Wiki Build Gallery. Change anything, then Save."	bld_ui.c:535
+"Loading builds..."	gal_ui.c:120
+"Loading the wiki's Unit Builder..."	bld_ui.c:1315
+"Loading..."	tf_ui.c:452
+"Locked: %s"	bld_ui.c:1009
+"Lv %d"	bld_ui.c:998 tf_squad.c:129 gal_ui.c:514 mu_ui.c:410 mu_ui.c:491
+"Magic Saturation"	tf_ui.c:1177
+"Main Accessory"	mu_ui.c:316
+"Main SP Left"	bld_ui.c:1270
+"Main SP left %d of %d    Sub SP left %d of %d"	bld_ui.c:667
+"Male"	bld_ui.c:774
+"Mana stones spent to reach it: %s"	bld_ui.c:830
+"Management"	tf_ui.c:1221
+"Most Popular"	gal_ui.c:761
+"My Units"	tf_ui.c:871 mu_init.c:32 mu_window.c:681
+"My Units could not be read."	tf_ui.c:889
+"My Units could not be written."	gal_ui.c:295
+"My Units is empty. Add units there (wiki link, Unit Builder) or pick a build in the Wiki Build Gallery."	tf_ui.c:892
+"Name"	bld_ui.c:1391 mu_window.c:746
+"Natural sub-trees"	bld_ui.c:953
+"Nature Staff"	mu_ui.c:315
+"New Unit"	mu_window.c:692
+"Newest"	gal_ui.c:761
+"Night Time"	tf_ui.c:1310
+"No kit ticked: the squad walks in with only its gear."	tf_ui.c:1264
+"No link. Copy a team or unit link on the wiki builder first."	wk_link.c:150
+"No monster matches."	tf_ui.c:1199
+"No portraits for this race in the wiki's data yet."	bld_ui.c:768
+"No public builds match these filters yet."	gal_ui.c:105
+"No public builds match this search."	gal_ui.c:106 gal_ui.c:127
+"No saves found."	tf_ui.c:811 mu_window.c:539
+"No units of your clan are stored in this save."	tf_ui.c:771 tf_ui.c:837 mu_save.c:416 mu_window.c:562
+"No units yet. On the wiki, open the Unit Builder, copy the link of a unit or a team, then press \"Add from Wiki Link\"."	mu_window.c:590
+"No wiki link on the clipboard. Paste one below."	mu_window.c:205
+"None"	bld_ui.c:779
+"Nothing matches the search and filters."	bld_ui.c:758 bld_ui.c:1020 bld_ui.c:1075
+"Off"	tf_ui.c:1176
+"Offering at Each Level-Up"	bld_ui.c:833
+"One inscription per level: %d by level %d. %d spent on extra skill trees, %d on inscriptions, so %d free."	bld_ui.c:676
+"One-handed."	bld_ui.c:1165
+"Open a world and tick the units to send in. They fight as they are in that save."	tf_ui.c:793
+"Open in Wiki Builder"	mu_window.c:731 mu_window.c:732
+"Open the Wiki Build Gallery"	tf_ui.c:974 tf_ui.c:974
+"Opened %d unit in the wiki builder. It goes to the Build Gallery.||Opened %d units in the wiki builder. They go to the Build Gallery."	mu_window.c:342
+"Opened %d unit in the wiki builder. Private: not in the Build Gallery.||Opened %d units in the wiki builder. Private: not in the Build Gallery."	mu_window.c:343
+"Opening the build..."	gal_ui.c:304 gal_ui.c:315
+"Opens"	gal_ui.c:466
+"Opens the Wiki Build Gallery. The unit you choose there fills this window."	bld_ui.c:1191
+"Opens the ticked units (or all units of the save, up to 8) in the wiki's Character Builder in your browser, as a new team you can edit. Your save is not changed."	mu_window.c:732
+"Or save a gallery build to My Units, then press Edit there."	bld_ui.c:1192
+"Page %d / %d"	gal_ui.c:803
+"Page %d / %d+"	gal_ui.c:803
+"Passive"	bld_ui.c:665
+"Paste a wiki builder link"	mu_window.c:699
+"Pick 1-4"	tf_ui.c:825
+"Pick a background first. It decides which skill trees this unit has."	bld_ui.c:950
+"Pick a build in the Wiki Build Gallery first."	tf_ui.c:496
+"Pick a team or a unit in the Wiki Build Gallery, then press Test Fight there."	tf_ui.c:973
+"Pick a weapon type, then a material set: the set brings that weapon and the armour of its tier. Change any slot in Gear after."	bld_ui.c:1158
+"Pick at least one unit."	tf_ui.c:474 tf_ui.c:499
+"Player prayer (x%s stats, x%s stones)"	bld_ui.c:842
+"Player prayers always give x1 stat growth. Only level 2+ board recruits roll pre-existing levels at x1.5."	bld_ui.c:852
+"Points Left"	bld_ui.c:1269
+"Portrait"	bld_ui.c:767
+"Potion Buff Kit"	tf_ui.c:171
+"Pre-leveled recruit (x%s stats, 0 stones)"	bld_ui.c:841
+"Presets"	bld_ui.c:34
+"Public in the Build Gallery"	mu_window.c:733
+"Race"	bld_ui.c:33
+"Races"	gal_ui.c:775
+"Rain"	tf_ui.c:1302
+"Randomize"	bld_ui.c:872
+"Read only: these units are in your save. Tick units, then press \"Save Snapshot\" to copy them to My Units."	mu_window.c:234
+"Reading the link..."	mu_window.c:203
+"Remove"	tf_ui.c:1205 tf_ui.c:1205
+"Rename"	mu_window.c:714
+"Rename Team"	mu_window.c:717
+"Renamed."	mu_window.c:408
+"Repaired by the Scarecrow"	tf_meter.c:473
+"Reset"	tf_meter.c:469 tf_meter.c:469
+"Restart Test Floor"	tf_meter.c:503 tf_meter.c:520 tf_meter.c:814 tf_meter.c:815
+"Roll %zu"	bld_ui.c:1049
+"Running"	tf_meter.c:664
+"Save"	bld_ui.c:1394 bld_ui.c:1398 mu_window.c:748
+"Save Snapshot"	mu_window.c:726 mu_window.c:728
+"Save as Team"	mu_window.c:713
+"Save to My Units"	gal_ui.c:619 gal_ui.c:725 gal_ui.c:725
+"Saved %d unit as %s.||Saved %d units as %s."	mu_window.c:364
+"Saved %s"	tf_ui.c:817 mu_window.c:543
+"Saved a snapshot of %d unit to My Units.||Saved a snapshot of %d units to My Units."	mu_window.c:269
+"Saved to My Units."	mu_window.c:221
+"Saved to My Units: %s"	gal_ui.c:294
+"Saves this unit in My Units. Use it in Bring Units (Foreign Expedition, PvP) and Test Fights."	bld_ui.c:1398
+"Saving..."	bld_ui.c:210 gal_ui.c:304
+"Scarecrow Heal Numbers"	tf_dps.c:204
+"Scarecrow Speech"	tf_dps.c:204
+"Search"	gal_ui.c:853 gal_ui.c:853
+"Search monsters by name..."	tf_ui.c:1183
+"Search: name, author, race, background or weapon"	gal_ui.c:851
+"Searching..."	gal_ui.c:216
+"Selected Inscriptions"	bld_ui.c:1096
+"Settings"	tf_meter.c:475
+"Share"	tf_meter.c:491
+"Shared %.10s"	gal_ui.c:475
+"Shield"	mu_ui.c:313
+"Skill Trees"	gal_ui.c:698
+"Skill trees: %s"	bld_ui.c:752
+"Skills"	bld_ui.c:33
+"Snapshot"	mu_ui.c:383
+"Some items, traits or skills are no longer on the wiki and were left out."	mu_window.c:346
+"Spear"	mu_ui.c:312
+"Special"	bld_ui.c:688
+"Squad"	tf_ui.c:868
+"Squad: %d / %d"	tf_ui.c:1344
+"Start"	tf_meter.c:466 tf_ui.c:1365 tf_ui.c:1404 tf_ui.c:1404
+"Start Next to the Scarecrow"	tf_ui.c:1321
+"Start from a Gallery Build"	bld_ui.c:1189 bld_ui.c:1191
+"Start on First Hit"	tf_dps.c:205
+"Stat Elixirs"	bld_ui.c:916
+"Stat Gain per Level"	bld_ui.c:855
+"Stats"	tf_meter.c:474
+"Stop"	tf_meter.c:468 tf_meter.c:468
+"Stopped"	tf_meter.c:664
+"Sub Accessory"	mu_ui.c:316
+"Sub SP Left"	bld_ui.c:1271
+"Survival"	bld_ui.c:688
+"Sword"	mu_ui.c:311
+"Talent sum: %d. A recruit rolls a sum from %d to %d."	bld_ui.c:911
+"Team %zu"	mu_window.c:361
+"Team Only"	mu_window.c:479
+"Team and Units"	mu_window.c:480
+"Team and units: %d unit goes.||Team and units: %d units go."	mu_window.c:472
+"Team deleted with %d unit.||Team deleted with %d units."	mu_window.c:436
+"Team deleted. Its units stay in My Units."	mu_window.c:437
+"Team name"	mu_window.c:383 mu_window.c:747
+"Team only: the units stay in My Units."	mu_window.c:474
+"Team renamed."	mu_window.c:407
+"Team: %s||Teams: %s"	mu_ui.c:360 mu_ui.c:367
+"Teams"	gal_ui.c:761
+"Test"	tf_ui.c:1157
+"Test Fight"	gal_ui.c:619 gal_ui.c:724 gal_ui.c:724
+"Test Fights"	tf_meter.c:519 tf_ui.c:1391 tf_ui.c:1540
+"Test Fights could not start the wiki's fight maker. Try again later."	tf_ui.c:382 tf_ui.c:391
+"Test Fights needs the wiki's files once (dungeonsettlers.wiki), and they could not be downloaded: %s"	tf_ui.c:377
+"That is not a wiki builder link. Copy a team or unit link on the wiki builder, or paste it here."	mu_link.c:59
+"That is not a wiki builder link. Copy the link from the wiki's Unit Builder."	mu_window.c:213
+"That unit is not in My Units any more: a new unit starts here."	bld_ui.c:1461
+"The My Units file comes from a newer version of this mod. Update the mod."	myunits.c:90
+"The My Units file is damaged and could not be read: %s"	myunits.c:88
+"The My Units file is not in the right format: %s"	myunits.c:89
+"The Unit Builder needs the wiki's builder files once (dungeonsettlers.wiki), and they could not be downloaded: %s"	bld_ui.c:57
+"The background decides the unit's skill trees."	bld_ui.c:797
+"The boss is removed from that room and your monsters take its place."	tf_ui.c:1182
+"The game did not take the load. Try again from the title screen."	tf_ui.c:450
+"The game's data folder is not known."	tf_ui.c:371
+"The game's data for this boss is not loaded yet."	tf_ui.c:1102
+"The game's save folder is not known."	tf_worlds.c:71
+"The room is full. Remove a monster first."	tf_ui.c:1003
+"The same boss room with the boss taken out and the monsters you choose put in instead."	tf_ui.c:1161
+"The save could not be read. It may be damaged."	mu_save.c:90
+"The save file cannot be found."	mu_save.c:82
+"The save generator gave no answer."	tf_ui.c:448 tf_ui.c:490
+"The save generator is not running."	tf_ui.c:430
+"The save that was made has no usable name."	tf_worlds.c:75
+"The save turns Magic Saturation on and writes the day you pick. Only Abyss monsters get it."	tf_ui.c:1179
+"The test world could not be written into the Saves folder."	tf_worlds.c:78 tf_worlds.c:86 tf_worlds.c:89 tf_worlds.c:91
+"The test world keeps this weather for the whole test."	tf_ui.c:1314
+"The wiki changed how it reads builds. Update Units Laboratory, then try again."	mu_window.c:348
+"The wiki did not open this short link (error %d). Try again later, or copy the long link on the wiki."	wk_link.c:175
+"The wiki's Test Fights files are for game build %s, and this game is build %s. Test Fights opens again when both match."	tf_ui.c:402
+"The wiki's Unit Builder could not start. Try again later."	bld_ui.c:65
+"The wiki's Unit Builder files are for game build %s, and this game is build %s. The Unit Builder opens again when both match."	bld_ui.c:70
+"The wiki's Unit Builder gave no answer."	bld_ui.c:223
+"The wiki's save generator gave no answer."	tf_ui.c:414
+"This build could not be read."	bld_ui.c:180
+"This build was removed on the wiki."	wk_link.c:171
+"This file is not a Dungeon Settlers save."	mu_save.c:92
+"This is not a wiki builder link. Copy a team or unit link on the wiki builder first."	wk_link.c:136
+"This link is damaged or cut short. Copy it again."	wk_link.c:141
+"This link was made with other wiki data (another game version): make it again on the wiki."	wk_link.c:139 wk_link.c:142
+"This short link does not exist (removed?)."	wk_link.c:168
+"This short link needs the internet (%s). Or open it on the wiki and copy the long link."	wk_link.c:165
+"This short link needs the internet. Or open it on the wiki and copy the long link."	wk_link.c:153
+"This short link was removed on the wiki."	wk_link.c:169
+"This team has no units."	mu_window.c:591
+"This unit cannot be saved: %s"	bld_ui.c:184 bld_ui.c:192
+"This unit cannot be shown."	tf_ui.c:852 mu_window.c:579
+"This unit could not be read: %s"	mu_save.c:381
+"This unit is not in the save."	mu_save.c:195
+"This unit is not one of your clan's units in this save."	mu_save.c:427 mu_save.c:444
+"Tick the units to send in. A team's tick adds or removes all its units."	tf_ui.c:903
+"Time"	tf_meter.c:472
+"Time of Day"	tf_ui.c:1312
+"Torch"	mu_ui.c:317
+"Traits"	bld_ui.c:33
+"Traits (%d of %d)"	bld_ui.c:804
+"Traits a unit gains in play by using an item. Add the ones this unit has taken: the stats include them."	bld_ui.c:810
+"Try Again"	tf_ui.c:1406 tf_ui.c:1406
+"Two-handed: no shield."	bld_ui.c:1165
+"Type"	bld_ui.c:658
+"Type a name first."	mu_window.c:405
+"Unit"	tf_meter.c:487 tf_squad.c:132 tf_squad.c:139 mu_ui.c:423 mu_ui.c:489 mu_window.c:126
+"Unit Builder"	bld_init.c:12 bld_ui.c:1379
+"Unit Builder - Edit"	bld_ui.c:1379
+"Unit name"	bld_ui.c:1392 mu_window.c:383 mu_window.c:747
+"Units"	gal_ui.c:761
+"Units Laboratory"	cm_home.c:204 cm_home.c:291
+"Units Not in a Team"	tf_ui.c:958
+"Use This Unit"	gal_ui.c:661 gal_ui.c:661
+"Waiting for the first hit"	tf_meter.c:664
+"Water Staff"	mu_ui.c:315
+"Weapon Trees"	bld_ui.c:642 bld_ui.c:1135 gal_ui.c:776
+"Weather"	tf_ui.c:1292
+"What to Test"	tf_ui.c:1152
+"Which Fight"	tf_ui.c:1168
+"Which Room"	tf_ui.c:1168
+"Whole Units"	bld_ui.c:1188
+"Wiki Build Gallery"	tf_ui.c:871 gal_ui.c:843 gal_ui.c:915
+"Working..."	tf_ui.c:1365
+"World Units"	tf_ui.c:871 mu_window.c:538
+"Worst"	bld_ui.c:857
+"XP to reach level %d: %d"	bld_ui.c:821
+"Your squad standing at a boss door, boss alive and never beaten."	tf_ui.c:1160
+"a file from the wiki arrived incomplete"	sg_cache.c:267
+"a team holds 1 to %d units"	myunits.c:160 myunits.c:222
+"absorbed"	tf_dps.c:625
+"acquired trait"	pvp_wiki.c:358
+"background %.*s is not in this game version"	pvp_wiki.c:305
+"bad gallery id"	gallery.c:188
+"bad url"	cm_http.c:58 cm_http.c:60 wk_http.c:27 wk_http.c:29 wk_http.c:138
+"by %s"	tf_ui.c:936 gal_ui.c:606 gal_ui.c:729 mu_window.c:532
+"choose below"	bld_ui.c:1038
+"click to change"	bld_ui.c:1038
+"connection error"	cm_http.c:136
+"connection error %lu"	cm_http.c:80 wk_http.c:42
+"connection failed (error %ld)"	wk_http.c:162
+"could not connect"	cm_http.c:79 wk_http.c:42
+"could not connect (error %lu)"	cm_http.c:65 cm_http.c:68 cm_http.c:70 wk_http.c:33 wk_http.c:36 wk_http.c:38
+"could not keep the backup %s: %s"	myunits.c:109
+"could not open the connection"	wk_http.c:151
+"could not save the wiki's files on this computer (%s)"	sg_cache.c:194
+"could not write %s"	myunits.c:103
+"could not write %s: %s"	myunits.c:101 myunits.c:111
+"from %s"	bld_ui.c:728
+"https only"	wk_http.c:22
+"inscription"	pvp_wiki.c:316
+"item %.*s is not in this game version"	pvp_build.c:240 pvp_wiki.c:321
+"level %d is outside 1..%d"	pvp_build.c:223
+"no answer"	bld_ui.c:87 wk_link.c:165
+"no internet (error %ld)"	wk_http.c:162
+"no internet (name not resolved)"	cm_http.c:78 cm_http.c:134 wk_http.c:42
+"no units picked"	myunits.c:370
+"not a My Units library"	myunits.c:162 myunits.c:188 myunits.c:221
+"not a unit build"	pvp_wiki.c:301
+"not obtainable"	bld_ui.c:1067
+"only %s is allowed"	cm_http.c:149
+"out of memory"	gallery.c:147
+"passive"	bld_ui.c:1003
+"race %.*s is not in this game version"	pvp_wiki.c:303
+"race %s has no look (portraits) in this game build"	pvp_build.c:222 pvp_build.c:272
+"save %s"	mu_worlds.c:233
+"skill"	pvp_build.c:253 pvp_wiki.c:315
+"skill tree"	pvp_build.c:234 pvp_wiki.c:314 pvp_wiki.c:378
+"snapshot %s"	mu_worlds.c:222 mu_worlds.c:234
+"soul stone"	pvp_wiki.c:355
+"talent tier out of range"	pvp_build.c:224
+"the Gallery did not answer (error %d)"	gallery.c:174
+"the cached wiki files are unreadable: %s"	sg_cache.c:220
+"the download broke off (error %lu)"	cm_http.c:87
+"the download could not start"	cm_http.c:123 wk_http.c:109 wk_http.c:143
+"the gallery answer has no items"	gallery.c:145
+"the gallery words have no W"	gallery.c:204
+"the server did not answer"	wk_http.c:167
+"the system's download library is missing"	cm_http.c:115 cm_http.c:122 wk_http.c:101 wk_http.c:108
+"the wiki did not send its files (error %d)"	sg_cache.c:179
+"the wiki is between two updates (data %s, generator %s); try again in a minute"	sg_cache.c:186 sg_cache.c:188
+"the wiki is missing a file for this fight"	sg_cache.c:267
+"the wiki sent more data than expected"	cm_http.c:89 cm_http.c:133
+"the wiki's files do not say which game version they are for"	sg_cache.c:183
+"this build is no longer in the gallery"	gallery.c:158 gallery.c:174
+"this one-unit link is damaged or cut short"	wk_link.c:131
+"this unit is not in My Units any more"	myunits.c:223 myunits.c:341
+"timed out"	cm_http.c:77 cm_http.c:135 wk_http.c:42 wk_http.c:157
+"too many filters"	gallery.c:130 gallery.c:181
+"trait"	pvp_build.c:229 pvp_wiki.c:313
+"tree %s has no pool"	pvp_build.c:254
+"two-handed"	bld_ui.c:1066
+"weather\u0004Clear"	tf_ui.c:1302

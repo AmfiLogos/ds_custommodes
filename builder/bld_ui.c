@@ -1078,18 +1078,79 @@ static float draw_gear(DSLObj p, float y) {
     return y;
 }
 static int insc_pass(const jv *o) { char s[64]; sraw(jget(o, "r"), s, sizeof s); if (!fl_pass(F_IN_RAR, s)) return 0; sraw(jget(o, "cat"), s, sizeof s); return fl_pass(F_IN_CAT, s); }
-static int tree_pass(const jv *o) { return fl_pass(F_IN_TREE, truthy(o, "w") ? "w" : "a"); }
+static int tree_pass_bar(const jv *o) {
+    char s[64];
+    sraw(jget(o, "r"), s, sizeof s); if (s[0] && !fl_pass(F_IN_RAR, s)) return 0;
+    sraw(jget(o, "cat"), s, sizeof s); if (s[0] && !fl_pass(F_IN_CAT, s)) return 0;
+    return 1;
+}
+static int tree_pass(const jv *o) { return tree_pass_bar(o) && fl_pass(F_IN_TREE, truthy(o, "w") ? "w" : "a"); }
 static float draw_insc(DSLObj p, float y) {
     jv *in = jget(W.st, "insc"); int freen = num(in, "free");
-    FL.n[F_IN_TREE] = 0; fl_add(F_IN_TREE, "w"); fl_add(F_IN_TREE, "a");
-    y = heading(p, y, LW, TR("Extra Skill Trees"));
-    const char *trs[] = { TR("Weapon Trees"), TR("Auxiliary Trees") };
-    y = chip_row(p, y, LW, NULL, F_IN_TREE, trs);
-    Grid gt = { "treeCands", CM_ICON_TREE, 3, 44, on_tree, "tree", 1, tree_pass, NULL };
-    y = grid(p, y, &gt, freen > 0) + 8;
-    y = heading(p, y, LW, TR("Inscriptions"));
-    Grid gi = { "inscs", CM_ICON_AFFECTER, 2, 48, on_insc, "insc", 1, insc_pass, NULL };
-    return grid(p, y, &gi, freen > 0);
+    const jv *tc = arr("treeCands"), *ins = arr("inscs");
+    /* Selected summary (extra skill trees + inscriptions), always visible regardless of filters */
+    int nsel = 0;
+    for (size_t i = 0; tc && i < tc->cnt; i++) if (truthy(tc->v[i], "on")) nsel++;
+    for (size_t i = 0; ins && i < ins->cnt; i++) if (truthy(ins->v[i], "on")) nsel++;
+    if (nsel > 0) {
+        y = heading(p, y, LW, TR("Selected Inscriptions"));
+        float cw = (LW - 8 - 8) / 2; int shown = 0;
+        for (size_t i = 0; tc && i < tc->cnt; i++) {
+            jv *o = tc->v[i]; if (!truthy(o, "on")) continue;
+            char k[200], wn[200], n[200], d[1200], rr[40], rn[220];
+            sraw(jget(o, "k"), k, sizeof k); sraw(jget(o, "n"), wn, sizeof wn);
+            sraw(jget(o, "d"), d, sizeof d); sraw(jget(o, "r"), rr, sizeof rr);
+            tree_name(k, wn, n, sizeof n);
+            float x = 4 + (shown % 2) * (cw + 8), yy = y + (shown / 2) * 54;
+            shown++;
+            DSLObj b = icon_button(p, x, yy, cw, 48, CM_ICON_TREE, k, n, rr[0] ? rarity_word(rr) : NULL, ST_ON, on_tree, UD(i));
+            if (b) { if (d[0]) U->tooltip(b, n, d); snprintf(rn, sizeof rn, "+sel_tree:%s", k); reg(rn, b); }
+        }
+        for (size_t i = 0; ins && i < ins->cnt; i++) {
+            jv *o = ins->v[i]; if (!truthy(o, "on")) continue;
+            char k[200], wn[200], n[200], d[1200], rr[40], rn[220];
+            sraw(jget(o, "k"), k, sizeof k); sraw(jget(o, "n"), wn, sizeof wn);
+            sraw(jget(o, "d"), d, sizeof d); sraw(jget(o, "r"), rr, sizeof rr);
+            game_name(k, wn, n, sizeof n);
+            float x = 4 + (shown % 2) * (cw + 8), yy = y + (shown / 2) * 54;
+            shown++;
+            DSLObj b = icon_button(p, x, yy, cw, 48, CM_ICON_AFFECTER, k, n, rr[0] ? rarity_word(rr) : NULL, ST_ON, on_insc, UD(i));
+            if (b) { if (d[0]) U->tooltip(b, n, d); snprintf(rn, sizeof rn, "+sel_insc:%s", k); reg(rn, b); }
+        }
+        y += ((shown + 1) / 2) * 54 + 8;
+    }
+    /* Extra Skill Trees: follow the top bar's Rarity, Kind, and Search filters; hide section completely when 0 match */
+    int vis_w = 0, vis_a = 0;
+    for (size_t i = 0; tc && i < tc->cnt; i++) {
+        jv *o = tc->v[i]; char k[200], wn[200], n[200], d[1200];
+        sraw(jget(o, "k"), k, sizeof k); sraw(jget(o, "n"), wn, sizeof wn); sraw(jget(o, "d"), d, sizeof d);
+        tree_name(k, wn, n, sizeof n);
+        if (!q_match(n, wn, d) || !tree_pass_bar(o)) continue;
+        if (truthy(o, "w")) vis_w++; else vis_a++;
+    }
+    if (vis_w + vis_a > 0) {
+        FL.n[F_IN_TREE] = 0; fl_add(F_IN_TREE, "w"); fl_add(F_IN_TREE, "a");
+        y = heading(p, y, LW, TR("Extra Skill Trees"));
+        if (vis_w > 0 && vis_a > 0) {
+            const char *trs[] = { TR("Weapon Trees"), TR("Auxiliary Trees") };
+            y = chip_row(p, y, LW, NULL, F_IN_TREE, trs);
+        }
+        Grid gt = { "treeCands", CM_ICON_TREE, 3, 44, on_tree, "tree", 1, (vis_w > 0 && vis_a > 0) ? tree_pass : tree_pass_bar, NULL };
+        y = grid(p, y, &gt, freen > 0) + 8;
+    }
+    int vis_in = 0;
+    for (size_t i = 0; ins && i < ins->cnt; i++) {
+        jv *o = ins->v[i]; char k[200], wn[200], n[200], d[1200];
+        sraw(jget(o, "k"), k, sizeof k); sraw(jget(o, "n"), wn, sizeof wn); sraw(jget(o, "d"), d, sizeof d);
+        game_name(k, wn, n, sizeof n);
+        if (q_match(n, wn, d) && insc_pass(o)) { vis_in = 1; break; }
+    }
+    if (vis_in || (vis_w + vis_a == 0)) {
+        y = heading(p, y, LW, TR("Inscriptions"));
+        Grid gi = { "inscs", CM_ICON_AFFECTER, 2, 48, on_insc, "insc", 1, insc_pass, NULL };
+        y = grid(p, y, &gi, freen > 0);
+    }
+    return y;
 }
 static float draw_presets(DSLObj p, float y) {
     jv *sets = jget(W.st, "sets");

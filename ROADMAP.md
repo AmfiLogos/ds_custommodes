@@ -2,7 +2,7 @@
 
 What we are working on, what comes next, and where you can help.
 
-Updated: 2026-12-20
+Updated: 2026-12-21
 
 Dungeon Settlers Modded is made of three repos. Each item below is listed once, in the repo that does the work:
 
@@ -20,6 +20,7 @@ Dungeon Settlers Modded is made of three repos. Each item below is listed once, 
 
 ## Done
 
+- **0.1.55 (2026-12-21, kit v0.1.41).** Unit Builder Inscriptions tab now filters Extra Skill Trees by Rarity, Kind, and Search (hiding the section when Legendary, Rare, Attack, or Survival is active) and shows a Selected Inscriptions section at the top with one-click removal.
 - **0.1.54 (2026-12-20, kit v0.1.40).** Fixed minified live wiki cache loading, added Update 4 Unit Builder Growth Source and natural sub-tree per family selectors, wired `EquipBypassList` and Gallery sub-tree filters, refreshed all Update 4 tables (synced with Multiplayer), and added QuickJS static archive caching.
 - **0.1.53 (2026-12-19, kit v0.1.37).** Mac: added support for Update 4 main branch build 27498443 (`DS_B.0.4.41`) alongside 25846389 (`DS_B.0.4.29`) and 27316807 (`DS_B.0.4.38`) in one build.
 - **0.1.52 (2026-12-11).** Mac: added dual-build support for 25846389 (`DS_B.0.4.29`) and Update 4 Beta 27316807 (`DS_B.0.4.38`), refreshed built-in wiki/card/unit tables, and updated Test Fights save/record handling across builds.

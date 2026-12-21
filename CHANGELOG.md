@@ -4,6 +4,11 @@ What changed in each version, newest first. Downloads: the GitHub releases of th
 
 ## Units Laboratory (custom-modes)
 
+### 0.1.55 (2026-12-21)
+
+- Unit Builder Inscriptions tab: Extra Skill Trees now follow the Rarity, Kind, and Search filters (disappearing cleanly when Legendary, Rare, Attack, or Survival is selected, because all weapon tree inscriptions are Common/Special and all auxiliary tree inscriptions are Uncommon/Special).
+- Unit Builder Inscriptions tab: added a Selected Inscriptions section at the top of the tab whenever any extra skill tree or inscription is active, always visible regardless of active filters with one-click removal.
+
 ### 0.1.54 (2026-12-20)
 
 - Unit Builder and Test Fights live wiki cache: fixed parsing of minified `savegen.js` tags and content-hashed `data.js` tags so live updates from `dungeonsettlers.wiki` load cleanly again, and added headless `fillT` support for Update 4 `builder.js`.
