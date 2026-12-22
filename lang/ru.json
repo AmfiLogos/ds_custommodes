@@ -164,6 +164,7 @@
  "Damage Dealt": "Нанесённый урон",
  "Day %d": "День %d",
  "Day Time": "День",
+ "Debug Spawner": "Debug Spawner",
  "Delete": "Удалить",
  "Delete %d unit from My Units?\nIt also leaves its teams. Your saves are not changed.||Delete %d units from My Units?\nThey also leave their teams. Your saves are not changed.": [
   "Удалить %d юнит из «Моих юнитов»?\nОн также выходит из своих команд. Ваши сохранения не меняются.",
@@ -339,6 +340,7 @@
  "Share": "Доля",
  "Shared %.10s": "Опубликовано %.10s",
  "Shield": "Щит",
+ "Show the Debug Spawner icon button in the top-right menu bar inside test floors (also toggleable in the floor's Settings).": "Показывать кнопку-иконку Debug Spawner в правом верхнем углу на тестовых этажах (также переключается в настройках этажа).",
  "Skill Trees": "Деревья навыков",
  "Skill trees: %s": "Деревья навыков: %s",
  "Skills": "Навыки",

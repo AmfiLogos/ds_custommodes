@@ -6,6 +6,7 @@
 #include "cm_work.h"
 #include "tf_worlds.h"
 #include "tf_dps.h"
+#include "tf_debug.h"
 #include "sg_js.h"
 #include "sg_cache.h"
 #include "myunits.h"
@@ -991,6 +992,7 @@ static void meter_change(void *ud, DSLObj w) { (void)ud; st.meter = U->toggle_ge
 int tf_ui_meter_on(void) { return st.meter; }
 int tf_ui_start_near(void) { return st.startnear; }
 static void startnear_change(void *ud, DSLObj w) { (void)ud; st.startnear = U->toggle_get(w) != 0; prefs_save(); }
+static void debug_change(void *ud, DSLObj w) { (void)ud; tf_debug_set_enabled(U->toggle_get(w) != 0); }
 static void weather_change(void *ud, DSLObj w) { (void)ud; int v = U->value_get(w); st.weather = v >= 0 && v < 3 ? v : 0; prefs_save(); }
 static const char *mon_name(const char *k);
 static void mon_add(void *ud, DSLObj w) {
@@ -1322,6 +1324,11 @@ static void paint_right(void) {
         cmw_named(U->toggle(right, 0, y, w, ln, st.startnear, startnear_change, NULL), CMW_TOGGLE, "fights:r.startnear", startnear_change, NULL, ln);
         y += 40;
         y += txt(right, NULL, 12, y, w - 12, TR("DPS Check: each unit first walks to a free tile next to the scarecrow. Off: the units start where the test puts them."), 14, SUB) + 6;
+        /* Units Laboratory Debug Spawner: docked yellow icon button + hotkey inside test floors only */
+        const char *ld = TR("Debug Spawner");
+        cmw_named(U->toggle(right, 0, y, w, ld, tf_debug_enabled(), debug_change, NULL), CMW_TOGGLE, "fights:r.debug", debug_change, NULL, ld);
+        y += 40;
+        y += txt(right, NULL, 12, y, w - 12, TR("Show the Debug Spawner icon button in the top-right menu bar inside test floors (also toggleable in the floor's Settings)."), 14, SUB) + 6;
     }
     U->scroll_height(vp, y + 16);
     keep_set(1, vp, ky, y + 16 - PANEL_H);
@@ -1534,6 +1541,7 @@ __attribute__((visibility("default"))) void cm_fights_init(const DSLHost *host, 
     if (cmw_init(host, self)) return;
     if (cm_work_start()) { cmw_log("tf: worker thread did not start: Test Fights is off"); return; }
     tfw_init(host, self);
+    tf_debug_init(host, self);
     cmw_test_opener("fights", tf_open);
     cmw_test_state(test_state);
     cmw_tick_add(thumb_tick, NULL);

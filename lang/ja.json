@@ -140,6 +140,7 @@
  "Damage Dealt": "与ダメージ",
  "Day %d": "%d日目",
  "Day Time": "昼",
+ "Debug Spawner": "デバッグスポーナー",
  "Delete": "削除",
  "Delete %d unit from My Units?\nIt also leaves its teams. Your saves are not changed.||Delete %d units from My Units?\nThey also leave their teams. Your saves are not changed.": [
   "マイユニットから%d体のユニットを削除しますか？\nチームからも外れます。セーブは変更されません。"
@@ -303,6 +304,7 @@
  "Share": "割合",
  "Shared %.10s": "%.10s 公開",
  "Shield": "盾",
+ "Show the Debug Spawner icon button in the top-right menu bar inside test floors (also toggleable in the floor's Settings).": "テストフロアの右上メニューバーにデバッグスポーナーのアイコンボタンを表示します（フロア内の設定でも切替可）。",
  "Skill Trees": "スキルツリー",
  "Skill trees: %s": "スキルツリー：%s",
  "Skills": "スキル",

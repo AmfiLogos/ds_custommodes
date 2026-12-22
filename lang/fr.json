@@ -152,6 +152,7 @@
  "Damage Dealt": "Dégâts infligés",
  "Day %d": "Jour %d",
  "Day Time": "Jour",
+ "Debug Spawner": "Debug Spawner",
  "Delete": "Supprimer",
  "Delete %d unit from My Units?\nIt also leaves its teams. Your saves are not changed.||Delete %d units from My Units?\nThey also leave their teams. Your saves are not changed.": [
   "Supprimer %d unité de Mes unités ?\nElle quitte aussi ses équipes. Vos sauvegardes ne sont pas modifiées.",
@@ -321,6 +322,7 @@
  "Share": "Part",
  "Shared %.10s": "Partagée le %.10s",
  "Shield": "Bouclier",
+ "Show the Debug Spawner icon button in the top-right menu bar inside test floors (also toggleable in the floor's Settings).": "Affiche l'icône du Debug Spawner dans la barre en haut à droite pendant les combats d'essai (aussi modifiable dans les paramètres du combat).",
  "Skill Trees": "Arbres de compétences",
  "Skill trees: %s": "Arbres de compétences : %s",
  "Skills": "Compétences",

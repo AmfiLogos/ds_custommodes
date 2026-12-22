@@ -8,7 +8,7 @@ It adds to the title screen:
 - **My Units**
 - **Unit Builder**: race and portrait, background, traits (also those gained in play and a soul stone), level-ups (growth source, stat gain, talents, elixirs), skills, gear (with quick sets), inscriptions, with search and filters, then Save to My Units.
 - **Gallery**
-- **Test Fights**
+- **Test Fights** (with built-in optional **Debug Spawner** for spawning items, monsters, skills, and status effects on test floors)
 
 It is a launcher mod: you never need it to host or join a multiplayer game. Foreign Expedition and PvP are part of
 the [multiplayer mod](https://github.com/AmfiLogos/ds_multiplayer) since 2026-10-20; there every player brings units

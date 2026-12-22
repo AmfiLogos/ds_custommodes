@@ -4,6 +4,10 @@ What changed in each version, newest first. Downloads: the GitHub releases of th
 
 ## Units Laboratory (custom-modes)
 
+### 0.1.58 (2026-12-22)
+
+- Test Fights: built in the Debug Spawner (items, skills, cooldown resets, unit vitals/status effects, monster spawning, and safe teleport) strictly for Units Laboratory test floors — with a yellow icon button docked into the top-right menu bar and a configurable hotkey (F8 by default). Toggle it anytime from Units Laboratory Settings, Test Fights > Advanced, or the in-floor Settings panel; it never appears in regular campaigns.
+
 ### 0.1.57 (2026-12-22)
 
 - Mac: added support for Dungeon Settlers v0.4.42 (build 27594528) alongside earlier supported game versions, and refreshed the built-in unit, skill, and item data.

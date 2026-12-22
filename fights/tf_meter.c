@@ -3,6 +3,7 @@
  * resource list), Refactor.UI.EntitySummaryUIView and its panels (the unit panel). Nothing here changes the game. */
 #include "tf_meter.h"
 #include "tf_dps.h"
+#include "tf_debug.h"
 #include "cm_win.h"
 #include "cm_il.h"
 #include "cm_prefs.h"
@@ -57,8 +58,8 @@ static float H_FULL;                                      /* H_FIXED with Stats 
 static void lay_y(void) {
     float yh = Y_SEC1 + sec_h + (sec_stats ? STATS_H : 4);        /* the rows' column names */
     Y_ROWS = yh + 20;
-    H_FIXED = Y_ROWS + 6 + sec_h + (sec_sets ? 4 * TOG_H : 0) + 2 + 32 + PAD;   /* under the rows: the switches, Restart test */
-    H_FULL = Y_SEC1 + sec_h + STATS_H + 20 + 6 + sec_h + 4 * TOG_H + 2 + 32 + PAD;
+    H_FIXED = Y_ROWS + 6 + sec_h + (sec_sets ? 5 * TOG_H : 0) + 2 + 32 + PAD;   /* under the rows: 4 DPS switches + Debug Spawner, Restart test */
+    H_FULL = Y_SEC1 + sec_h + STATS_H + 20 + 6 + sec_h + 5 * TOG_H + 2 + 32 + PAD;
 }
 #define MIN_ROWS 2
 /* columns inside a row (RW wide) */
@@ -74,7 +75,7 @@ static void lay_y(void) {
 #define W_SH 42.f
 /* the small panel of a test world that is not a DPS Check */
 #define SW 250.f
-#define SH (BAR + 8 + 32 + 8)
+#define SH (BAR + 8 + TOG_H + 32 + 8)
 /* the multiplayer chat's idle lines (and tf_dps' own log panel): x >= 130, the lowest 400 units of the layer */
 #define CHAT_X 130.f
 #define CHAT_H 400.f
@@ -357,9 +358,9 @@ typedef struct { DSLObj b, por, name, dmg, heal, dps, sh, fill; int unit, on, po
 typedef struct { DSLObj p, name, dmg, heal, dps, hits; int on; float y; char tn[96], td[40], tl[40], tp[40], th[24]; } SRow;
 #define NSW 4
 #define NVAL 6
-static DSLObj p_root, p_body, p_fold, p_status, p_empty, b_start, b_stop, b_reset, t_first, t_sw[NSW], b_restart, l_val[NVAL], sc_rows, l_tail, p_size, p_stats, p_head, h_stats, h_sets;
+static DSLObj p_root, p_body, p_fold, p_status, p_empty, b_start, b_stop, b_reset, t_first, t_sw[NSW], t_debug, b_restart, l_val[NVAL], sc_rows, l_tail, p_size, p_stats, p_head, h_stats, h_sets;
 static float p_f = 1;                                     /* its "-" / "+" size when it was last placed (kit panel_size) */
-static DSLObj s_root, s_btn;
+static DSLObj s_root, s_debug, s_btn;
 static char c_status[96], c_empty[96], c_val[NVAL][48];
 static int n_shown = -1, st_where = -1;                   /* rows painted; where the status shows (0 title bar, 1 the empty list) */
 static Row *rows; static int nrows, crows; static SRow *srows; static int nsrows, csrows;
@@ -403,6 +404,12 @@ static void first_change(void *ud, DSLObj w) {
     refresh_now();
 }
 static void sw_change(void *ud, DSLObj w) { tf_dps_switch_set((int)(intptr_t)ud, U->toggle_get(w)); }
+static void debug_change(void *ud, DSLObj w) { (void)ud; tf_debug_set_enabled(U->toggle_get(w) != 0); }
+static void debug_sync_ui(int on) {
+    if (!U) return;
+    if (t_debug && cm_alive(t_debug) && U->toggle_get(t_debug) != on) U->toggle_set(t_debug, on);
+    if (s_debug && cm_alive(s_debug) && U->toggle_get(s_debug) != on) U->toggle_set(s_debug, on);
+}
 static void restart_click(void *ud, DSLObj w) {
     (void)ud; (void)w;
     if (!tf_restart_ready()) { cmw_log("tf: DPS meter: Restart test: no test world to restart"); return; }
@@ -428,11 +435,11 @@ static void fold_click(void *ud, DSLObj w) {
 static void forget_all(void) {
     cmw_forget("dps:");
     free(rows); rows = NULL; nrows = crows = 0; free(srows); srows = NULL; nsrows = csrows = 0;
-    p_root = p_body = p_fold = p_status = p_empty = b_start = b_stop = b_reset = t_first = b_restart = sc_rows = l_tail = p_size = p_stats = p_head = h_stats = h_sets = NULL; p_f = 1;
+    p_root = p_body = p_fold = p_status = p_empty = b_start = b_stop = b_reset = t_first = t_debug = b_restart = sc_rows = l_tail = p_size = p_stats = p_head = h_stats = h_sets = NULL; p_f = 1;
     memset(t_sw, 0, sizeof t_sw); memset(l_val, 0, sizeof l_val);
     c_status[0] = c_empty[0] = 0; memset(c_val, 0, sizeof c_val); rows_h = -1; n_shown = st_where = -1;
     en_start = en_stop = en_rst = st_kind = s_en = -1;
-    s_root = s_btn = NULL;
+    s_root = s_debug = s_btn = NULL;
 }
 static void destroy_all(void) {                          /* a language change: made again at the next show */
     if (p_root && cm_alive(p_root)) U->destroy(p_root);
@@ -500,6 +507,8 @@ static int build_full(void) {
         t_sw[k] = cmw_named(U->toggle(p_body, PAD, Y_ROWS, RW, l, tf_dps_switch(sw_of[k]), sw_change, (void *)(intptr_t)sw_of[k]),
                             CMW_TOGGLE, sw_name[k], sw_change, (void *)(intptr_t)sw_of[k], l);
     }
+    const char *ld = TR("Debug Spawner");
+    t_debug = U->toggle(p_body, PAD, Y_ROWS, RW, ld, tf_debug_enabled(), debug_change, NULL);
     b_restart = U->button(p_body, PAD, Y_ROWS, RW, 32, TR("Restart Test Floor"), restart_click, NULL);
     cm_raycast(p_root, true);                             /* the panel takes the clicks over it */
     p_size = dsl_panel_size(U, p_root, "custom-modes.dps_meter", PAD, (BAR - 22) / 2, DSL_SIZE_OWN);   /* place_now applies it */
@@ -517,7 +526,8 @@ static int build_small(void) {
     plate(s_root, 0, 0, SW, BAR, BAND);
     plate(s_root, 0, BAR, SW, 1, COPPER);
     txt(s_root, PAD + 4, 0, SW - 2 * PAD - 4, BAR, TR("Test Fights"), 17, DSL_TXT_LEFT | DSL_TXT_TITLE, GOLD);
-    s_btn = U->button(s_root, PAD, BAR + 8, SW - 2 * PAD, 32, TR("Restart Test Floor"), restart_click, NULL);
+    s_debug = U->toggle(s_root, PAD, BAR + 6, SW - 2 * PAD, TR("Debug Spawner"), tf_debug_enabled(), debug_change, NULL);
+    s_btn = U->button(s_root, PAD, BAR + 6 + TOG_H + 2, SW - 2 * PAD, 32, TR("Restart Test Floor"), restart_click, NULL);
     cm_raycast(s_root, true);
     return 0;
 }
@@ -787,11 +797,13 @@ static void place_now(void) {
             put(p_head, 0, Y_ROWS - 20, MW, 20);
             if (h_sets) put(h_sets, PAD, ty, RW, sec_h);
             for (int k = 0; k < NSW; k++) act(t_sw[k], sec_sets);
+            act(t_debug, sec_sets);
             put(sc_rows, PAD, Y_ROWS, RW, vh);
             put(p_empty, PAD + 4, Y_ROWS, RW - 8, vh);
             put(l_tail, PAD, ty - 3, RW, 1);
             for (int k = 0; k < NSW; k++) put(t_sw[k], PAD, tw + (float)k * TOG_H, RW, 36);
-            put(b_restart, PAD, tw + (sec_sets ? NSW * TOG_H : 0) + 2, RW, 32);
+            put(t_debug, PAD, tw + (float)NSW * TOG_H, RW, 36);
+            put(b_restart, PAD, tw + (sec_sets ? (NSW + 1) * TOG_H : 0) + 2, RW, 32);
             PL.x = x; PL.y = y; PL.s = s; PL.ph = ph; PL.avail = avail; m_layout = 0;
         }
         make_movable(p_root, "custom-modes.dps_meter", &mov_m);
@@ -811,6 +823,8 @@ static void show_mode(int m) {
     act(p_root, m == 1);
     act(s_root, m == 2);
     mode = m; PL.x = PL.y = -1; m_layout = 1;
+    if (m == 1 && t_debug) cmw_named(t_debug, CMW_TOGGLE, "dps:debug", debug_change, NULL, TR("Debug Spawner"));
+    if (m == 2 && s_debug) cmw_named(s_debug, CMW_TOGGLE, "dps:debug", debug_change, NULL, TR("Debug Spawner"));
     if (m == 1 && b_restart) cmw_named(b_restart, CMW_BUTTON, "dps:restart", restart_click, NULL, TR("Restart Test Floor"));
     if (m == 2 && s_btn) cmw_named(s_btn, CMW_BUTTON, "dps:restart", restart_click, NULL, TR("Restart Test Floor"));
 }
@@ -835,7 +849,11 @@ static void tick(void *ud) {
             if (en_rst != rr) U->set_enabled(b_restart, en_rst = rr);
             if (U->toggle_get(t_first) != tf_dps_switch(TFD_SW_FIRSTHIT)) U->toggle_set(t_first, tf_dps_switch(TFD_SW_FIRSTHIT));
             for (int k = 0; k < NSW; k++) if (U->toggle_get(t_sw[k]) != tf_dps_switch(sw_of[k])) U->toggle_set(t_sw[k], tf_dps_switch(sw_of[k]));
-        } else if (s_en != rr) U->set_enabled(s_btn, s_en = rr);
+            if (t_debug && U->toggle_get(t_debug) != tf_debug_enabled()) U->toggle_set(t_debug, tf_debug_enabled());
+        } else {
+            if (s_en != rr) U->set_enabled(s_btn, s_en = rr);
+            if (s_debug && U->toggle_get(s_debug) != tf_debug_enabled()) U->toggle_set(s_debug, tf_debug_enabled());
+        }
         if (mode == 1) refresh();
         place_now();
         last_ref = fr;
@@ -853,6 +871,7 @@ int tf_meter_init(void) {
     gen = dsi_generation();
     int r = cmw_tick_add(tick, NULL);
     if (r) { cmw_log("tf: DPS meter: no frame tick left (cm_win NTICK), off"); return -1; }
+    tf_debug_on_change(debug_sync_ui);
     done = 1;
     return 0;
 }

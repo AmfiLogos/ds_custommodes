@@ -140,6 +140,7 @@
  "Damage Dealt": "造成伤害",
  "Day %d": "第 %d 天",
  "Day Time": "白天",
+ "Debug Spawner": "调试生成器",
  "Delete": "删除",
  "Delete %d unit from My Units?\nIt also leaves its teams. Your saves are not changed.||Delete %d units from My Units?\nThey also leave their teams. Your saves are not changed.": [
   "要从我的单位中删除 %d 个单位吗？它们也会退出其队伍。你的存档不会改变。"
@@ -303,6 +304,7 @@
  "Share": "占比",
  "Shared %.10s": "%.10s 分享",
  "Shield": "盾",
+ "Show the Debug Spawner icon button in the top-right menu bar inside test floors (also toggleable in the floor's Settings).": "在测试层右上角菜单栏显示调试生成器图标按钮（也可在测试层设置中随时开关）。",
  "Skill Trees": "技能树",
  "Skill trees: %s": "技能树：%s",
  "Skills": "技能",

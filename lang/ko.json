@@ -140,6 +140,7 @@
  "Damage Dealt": "주는 피해량",
  "Day %d": "%d일차",
  "Day Time": "낮",
+ "Debug Spawner": "디버그 스포너",
  "Delete": "삭제",
  "Delete %d unit from My Units?\nIt also leaves its teams. Your saves are not changed.||Delete %d units from My Units?\nThey also leave their teams. Your saves are not changed.": [
   "내 유닛에서 유닛 %d개를 삭제하시겠습니까?\n속한 팀에서도 빠집니다. 세이브는 변경되지 않습니다."
@@ -303,6 +304,7 @@
  "Share": "비율",
  "Shared %.10s": "%.10s 공유",
  "Shield": "방패",
+ "Show the Debug Spawner icon button in the top-right menu bar inside test floors (also toggleable in the floor's Settings).": "테스트 층에서 우측 상단 메뉴 바에 디버그 스포너 아이콘 버튼을 표시합니다(테스트 층 설정에서도 전환 가능).",
  "Skill Trees": "스킬 트리",
  "Skill trees: %s": "스킬 트리: %s",
  "Skills": "스킬",

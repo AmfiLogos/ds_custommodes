@@ -1,7 +1,7 @@
 {
  "id": "custom-modes",
  "name": "Units Laboratory",
- "version": "0.1.57",
+ "version": "0.1.58",
  "category": "feature",
  "author": "AmfiLogos",
  "kind": "code",
@@ -24,44 +24,152 @@
   "loader>=2.0.0"
  ],
  "conflicts": [],
- "description": "Adds My Units, Unit Builder, Wiki Build Gallery and Test Fights to the title screen.",
+ "description": "Adds My Units, Unit Builder, Wiki Build Gallery, Test Fights, and an in-lab Debug Spawner to the title screen.",
  "scope": "client",
+ "settings": [
+  {
+   "id": "debug_spawner",
+   "type": "toggle",
+   "default": true,
+   "scope": "local",
+   "label": "Debug Spawner",
+   "help": "Show the yellow Debug Spawner icon button in the top-right menu bar inside Units Laboratory test worlds (and enable its hotkey). Never appears in regular campaigns.",
+   "i18n": {
+    "ko": {
+     "label": "디버그 스포너",
+     "help": "유닛 연구소 테스트 월드에서 우측 상단 메뉴 바에 노란색 디버그 스포너 아이콘 버튼을 표시하고 단축키를 활성화합니다. 일반 캠페인에는 나타나지 않습니다."
+    },
+    "fr": {
+     "label": "Debug Spawner",
+     "help": "Affiche l'icône jaune du Debug Spawner dans la barre en haut à droite pendant les combats d'essai du Laboratoire d'unités (et active son raccourci). N'apparaît jamais dans les campagnes normales."
+    },
+    "de": {
+     "label": "Debug Spawner",
+     "help": "Zeigt das gelbe Debug-Spawner-Symbol oben rechts in der Menüleiste innerhalb von Testwelten des Einheitenlabors (und aktiviert sein Tastenkürzel). Erscheint nie in normalen Kampagnen."
+    },
+    "ru": {
+     "label": "Debug Spawner",
+     "help": "Показывает жёлтую кнопку-иконку Debug Spawner в правом верхнем углу в тестовых мирах Лаборатории юнитов (и включает горячую клавишу). Никогда не появляется в обычных кампаниях."
+    },
+    "zh-Hans": {
+     "label": "调试生成器",
+     "help": "在单位实验室的测试世界中于右上角菜单栏显示黄色调试生成器图标按钮（并启用快捷键）。绝不会在常规战役中出现。"
+    },
+    "zh-Hant": {
+     "label": "除錯生成器",
+     "help": "在單位實驗室的測試世界中於右上角選單列顯示黃色除錯生成器圖示按鈕（並啟用快捷鍵）。絕不會在一般戰役中出現。"
+    },
+    "ja": {
+     "label": "デバッグスポーナー",
+     "help": "ユニット研究所のテストワールドで右上のメニューバーに黄色のデバッグスポーナーアイコンを表示し、ホットキーを有効にします。通常のキャンペーンには表示されません。"
+    },
+    "es": {
+     "label": "Debug Spawner",
+     "help": "Muestra el botón amarillo de Debug Spawner en la barra superior derecha dentro de los mundos de prueba del Laboratorio de unidades (y activa su tecla rápida). Nunca aparece en campañas normales."
+    },
+    "pt-BR": {
+     "label": "Debug Spawner",
+     "help": "Mostra o botão amarelo do Debug Spawner na barra superior direita dentro dos mundos de teste do Laboratório de unidades (e ativa seu atalho). Nunca aparece em campanhas normais."
+    }
+   }
+  },
+  {
+   "id": "debug_hotkey",
+   "type": "choice",
+   "default": "f8",
+   "scope": "local",
+   "label": "Debug Spawner hotkey",
+   "help": "Key that opens and closes the Debug Spawner panel inside Units Laboratory test worlds.",
+   "choices": [
+    {
+     "id": "f8",
+     "label": "F8"
+    },
+    {
+     "id": "f9",
+     "label": "F9"
+    },
+    {
+     "id": "backquote",
+     "label": "` (Backquote)"
+    }
+   ],
+   "i18n": {
+    "ko": {
+     "label": "디버그 스포너 단축키",
+     "help": "유닛 연구소 테스트 월드에서 디버그 스포너 패널을 열고 닫는 키입니다."
+    },
+    "fr": {
+     "label": "Raccourci du Debug Spawner",
+     "help": "Touche ouvrant et fermant le panneau Debug Spawner dans les mondes d'essai du Laboratoire d'unités."
+    },
+    "de": {
+     "label": "Debug-Spawner-Tastenkürzel",
+     "help": "Taste zum Öffnen und Schließen des Debug-Spawner-Panels in Testwelten des Einheitenlabors."
+    },
+    "ru": {
+     "label": "Клавиша Debug Spawner",
+     "help": "Клавиша открытия и закрытия панели Debug Spawner в тестовых мирах Лаборатории юнитов."
+    },
+    "zh-Hans": {
+     "label": "调试生成器快捷键",
+     "help": "在单位实验室测试世界中打开或关闭调试生成器面板的快捷键。"
+    },
+    "zh-Hant": {
+     "label": "除錯生成器快捷鍵",
+     "help": "在單位實驗室測試世界中開啟或關閉除錯生成器面板的快捷鍵。"
+    },
+    "ja": {
+     "label": "デバッグスポーナーのホットキー",
+     "help": "ユニット研究所のテストワールド内でデバッグスポーナーパネルを開閉するキーです。"
+    },
+    "es": {
+     "label": "Tecla del Debug Spawner",
+     "help": "Tecla que abre y cierra el panel Debug Spawner en los mundos de prueba del Laboratorio de unidades."
+    },
+    "pt-BR": {
+     "label": "Atalho do Debug Spawner",
+     "help": "Tecla que abre e fecha o painel Debug Spawner nos mundos de teste do Laboratório de unidades."
+    }
+   }
+  }
+ ],
  "i18n": {
   "ko": {
    "name": "유닛 연구소",
-   "description": "타이틀 화면에 내 유닛, 유닛 빌더, 위키 빌드 갤러리, 테스트 전투를 추가합니다."
+   "description": "타이틀 화면에 내 유닛, 유닛 빌더, 위키 빌드 갤러리, 테스트 전투 및 연구소 전용 디버그 스포너를 추가합니다."
   },
   "fr": {
    "name": "Laboratoire d'unités",
-   "description": "Ajoute Mes unités, Créateur d'unités, Galerie de builds du wiki et Combats d'essai à l'écran titre."
+   "description": "Ajoute Mes unités, Créateur d'unités, Galerie de builds du wiki, Combats d'essai et un Debug Spawner dédié aux tests à l'écran titre."
   },
   "de": {
    "name": "Einheitenlabor",
-   "description": "Fügt dem Titelbildschirm Meine Einheiten, Einheiten-Builder, Wiki-Build-Galerie und Testkämpfe hinzu."
+   "description": "Fügt dem Titelbildschirm Meine Einheiten, Einheiten-Builder, Wiki-Build-Galerie, Testkämpfe und einen Labor-Debug-Spawner hinzu."
   },
   "ru": {
    "name": "Лаборатория юнитов",
-   "description": "Добавляет на титульный экран «Мои юниты», «Конструктор юнитов», «Галерею сборок вики» и «Тестовые бои»."
+   "description": "Добавляет на титульный экран «Мои юниты», «Конструктор юнитов», «Галерею сборок вики», «Тестовые бои» и встроенный Debug Spawner для тестов."
   },
   "zh-Hans": {
    "name": "单位实验室",
-   "description": "在标题画面中新增“我的单位”、“单位构筑器”、“维基作品库”和“测试战斗”。"
+   "description": "在标题画面中新增“我的单位”、“单位构筑器”、“维基作品库”、“测试战斗”以及测试专用调试生成器。"
   },
   "zh-Hant": {
    "name": "單位實驗室",
-   "description": "在標題畫面新增「我的單位」、「單位構築器」、「維基作品庫」和「測試戰鬥」。"
+   "description": "在標題畫面新增「我的單位」、「單位構築器」、「維基作品庫」、「測試戰鬥」以及測試專用除錯生成器。"
   },
   "ja": {
    "name": "ユニット研究所",
-   "description": "タイトル画面に、マイユニット、ユニットビルダー、Wikiビルドギャラリー、テスト戦闘を追加します。"
+   "description": "タイトル画面に、マイユニット、ユニットビルダー、Wikiビルドギャラリー、テスト戦闘、研究所専用のデバッグスポーナーを追加します。"
   },
   "es": {
    "name": "Laboratorio de unidades",
-   "description": "Añade Mis unidades, Creador de unidades, Galería de builds de la wiki y Combates de prueba a la pantalla de título."
+   "description": "Añade Mis unidades, Creador de unidades, Galería de builds de la wiki, Combates de prueba y un Debug Spawner para pruebas a la pantalla de título."
   },
   "pt-BR": {
    "name": "Laboratório de unidades",
-   "description": "Adiciona Minhas unidades, Criador de unidades, Galeria de builds da wiki e Combates de teste à tela inicial."
+   "description": "Adiciona Minhas unidades, Criador de unidades, Galeria de builds da wiki, Combates de teste e um Debug Spawner exclusivo para testes à tela inicial."
   }
  }
 }

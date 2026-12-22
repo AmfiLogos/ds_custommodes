@@ -140,6 +140,7 @@
  "Damage Dealt": "造成的傷害量",
  "Day %d": "第 %d 日",
  "Day Time": "白天",
+ "Debug Spawner": "除錯生成器",
  "Delete": "刪除",
  "Delete %d unit from My Units?\nIt also leaves its teams. Your saves are not changed.||Delete %d units from My Units?\nThey also leave their teams. Your saves are not changed.": [
   "要從「我的單位」刪除 %d 個單位嗎？\n它們也會離開所屬隊伍。你的存檔不會被更改。"
@@ -303,6 +304,7 @@
  "Share": "佔比",
  "Shared %.10s": "%.10s 分享",
  "Shield": "盾牌",
+ "Show the Debug Spawner icon button in the top-right menu bar inside test floors (also toggleable in the floor's Settings).": "在測試層右上角選單列顯示除錯生成器圖示按鈕（也可在測試層設定中隨時開關）。",
  "Skill Trees": "技能樹",
  "Skill trees: %s": "技能樹：%s",
  "Skills": "技能",

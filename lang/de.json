@@ -152,6 +152,7 @@
  "Damage Dealt": "Verursachter Schaden",
  "Day %d": "Tag %d",
  "Day Time": "Tag",
+ "Debug Spawner": "Debug Spawner",
  "Delete": "Löschen",
  "Delete %d unit from My Units?\nIt also leaves its teams. Your saves are not changed.||Delete %d units from My Units?\nThey also leave their teams. Your saves are not changed.": [
   "%d Einheit aus Meine Einheiten löschen?\nSie verlässt auch ihre Teams. Deine Spielstände bleiben unverändert.",
@@ -321,6 +322,7 @@
  "Share": "Anteil",
  "Shared %.10s": "Geteilt am %.10s",
  "Shield": "Schild",
+ "Show the Debug Spawner icon button in the top-right menu bar inside test floors (also toggleable in the floor's Settings).": "Zeigt das Debug-Spawner-Symbol oben rechts in der Menüleiste in Testkämpfen (auch in den Einstellungen des Testkampfs umschaltbar).",
  "Skill Trees": "Fertigkeitsbäume",
  "Skill trees: %s": "Skillbäume: %s",
  "Skills": "Skills",
