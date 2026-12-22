@@ -14,7 +14,7 @@ It is a launcher mod: you never need it to host or join a multiplayer game. Fore
 the [multiplayer mod](https://github.com/AmfiLogos/ds_multiplayer) since 2026-10-20; there every player brings units
 from his own saves.
 
-It supports Steam builds 25846389, 27316807, and 27498443 of Dungeon Settlers.
+It supports Steam builds 25846389, 27316807, 27498443, and 27594528 of Dungeon Settlers.
 
 ## The three repositories
 

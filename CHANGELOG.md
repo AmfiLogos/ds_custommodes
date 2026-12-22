@@ -4,6 +4,10 @@ What changed in each version, newest first. Downloads: the GitHub releases of th
 
 ## Units Laboratory (custom-modes)
 
+### 0.1.57 (2026-12-22)
+
+- Mac: added support for Dungeon Settlers v0.4.42 (build 27594528) alongside earlier supported game versions, and refreshed the built-in unit, skill, and item data.
+
 ### 0.1.56 (2026-12-21)
 
 - Windows: fixed a crash when starting the game on Update 4.

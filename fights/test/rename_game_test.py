@@ -34,7 +34,7 @@ os.makedirs(OUT, exist_ok=True)
 DRV = os.path.join(OUT, 'drv'); os.makedirs(os.path.join(DRV, 'cap'), exist_ok=True)
 LANG = os.environ.get('LANGTYPE')
 MB_DIR = os.path.expanduser(os.environ.get('MB_DIR', '~/ds_launcher/loader/build/mods_all/mac/multi-bar'))
-BASE = os.path.expanduser('~/dungeonsettlersdb/site/assets/saves/base_27498443.json')
+BASE = os.path.expanduser(f"~/dungeonsettlersdb/site/assets/saves/base_{os.environ.get('DS_BUILD', '27594528')}.json")
 OWNER_LIB = os.path.expanduser('~/Library/Application Support/CanOpener/Dungeon Settlers/Mods/units/library.json')
 LIB = os.path.join(OUT, 'lib', 'library.json')
 NK = os.path.join(REPO, 'units', 'test', 'namekey')
@@ -158,7 +158,7 @@ def library(snap, t1):
     t = int(time.time() * 1000)
     units = [{'id': '%016x' % (0xa11ce0 + i), 'name': names_[i], 'created': t, 'updated': t, 'build': b[i]} for i in range(4)]
     os.makedirs(os.path.dirname(LIB), exist_ok=True)
-    ds_build = os.environ.get('DS_BUILD', '27498443')
+    ds_build = os.environ.get('DS_BUILD', '27594528')
     json.dump({'format': 'ds-launcher-units', 'version': 1, 'game_build': ds_build, 'units': units, 'teams': []}, open(LIB, 'w'), indent=1, ensure_ascii=False)
     return names_
 
@@ -222,7 +222,7 @@ def main():
                                       os.path.join(REPO, 'home', 'test', 'font_probe', 'mod.json')),
               'namekey-probe': probe_pkg('namekey-probe', os.path.join(NK, 'namekey_probe.c'),
                                          {'id': 'namekey-probe', 'name': 'namekey probe (test)', 'version': '0.0.1', 'kind': 'code', 'api': 2,
-                                          'scope': 'client', 'game_builds': ['25846389', '27316807', '27498443'], 'platforms': {'mac-arm64': {'entry': 'namekey-probe.dylib'}}})}
+                                          'scope': 'client', 'game_builds': ['25846389', '27316807', '27498443', '27594528'], 'platforms': {'mac-arm64': {'entry': 'namekey-probe.dylib'}}})}
         mods = ['custom-modes', 'multi-bar', 'font-probe', 'namekey-probe']
         HP.kit(X, pk, mods, ['multiplayer'] + mods)
         if LANG:

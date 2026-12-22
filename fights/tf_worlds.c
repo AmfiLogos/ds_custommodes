@@ -146,7 +146,7 @@ static int f_show(void *ud, const char *guid, const char *save_name, int toggle_
 /* ---------------------------------------------------------------- wiki-made saves: no "Lock Consecration" box */
 /* SaveLoadHelper.DeserializeCampaignSaveDataSafely(string json, JsonSerializerSettings, string saveFilePath), static: every
    campaign load reads the file text and hands it here. A wiki-made save gets the fixed text; anything else goes through. */
-/* it returns Refactor.CampaignSaveData, a STRUCT of 0x3B0 bytes (build 25846389) or 0x3F8 bytes (builds 27316807, 27498443):
+/* it returns Refactor.CampaignSaveData, a STRUCT of 0x3B0 bytes (build 25846389) or 0x3F8 bytes (builds 27316807, 27498443, 27594528):
    returned through the caller's result pointer (arm64 x8, x64 hidden first argument), so each known size has a hook typed
    with the matching struct and the size is checked against the runtime before hooking */
 typedef struct { uint8_t b[0x3B0]; } CampaignSaveData25;
@@ -274,7 +274,7 @@ static void title_init(const DSLHost *host, DSLPlugin *self) {
    UserCampaignLog.json is left as it is: a test changes only its PlayerApplicationMinute (minutes the game was on), as
    any session does. */
 typedef struct { Obj tut, items, credits, unlock; } OutGameSaveData4;                  /* 25846389: 4 references */
-typedef struct { Obj tut, items, killed, traits, credits, unlock; } OutGameSaveData6;  /* 27316807 / 27498443: 6 references */
+typedef struct { Obj tut, items, killed, traits, credits, unlock; } OutGameSaveData6;  /* 27316807 / 27498443 / 27594528: 6 references */
 static int32_t off_mf_og = -1, off_og_tut = -1, off_og_items = -1, off_og_kill = -1, off_og_trait = -1, off_og_cred = -1, off_og_unl = -1, off_unl_on = -1, off_unld_on = -1;
 static void *k_mf; static cm_m m_og_create, m_tut_ctor, m_items_ctor, m_kill_ctor, m_trait_ctor, m_cred_ctor;
 static uintptr_t (*x_hnew)(Obj, bool); static Obj (*x_hget)(uintptr_t); static void (*x_hfree)(uintptr_t);
@@ -363,7 +363,7 @@ static void og_init(const DSLHost *host, DSLPlugin *self) {
     m_kill_ctor = cm_il_method("Refactor.Main", "KilledEnemyContainer", ".ctor", 1, NULL);
     m_trait_ctor = cm_il_method("Refactor.Main", "TraitObtainedContainer", ".ctor", 1, NULL);
     m_cred_ctor = cm_il_method("Refactor.Main", "CreditRollRecordContainer", ".ctor", 1, NULL);
-    /* OutGameSaveData: 4 refs (25846389) or 6 refs (27316807 / 27498443: +KilledEnemySaveData, TraitObtainedSaveData) */
+    /* OutGameSaveData: 4 refs (25846389) or 6 refs (27316807 / 27498443 / 27594528: +KilledEnemySaveData, TraitObtainedSaveData) */
     uint32_t og_sz = vsize && k_ogd ? vsize(k_ogd, NULL) : 0;
     int32_t f0 = k_ogd ? cm_il_field(k_ogd, "TutorialSaveData") : -1, p = (int32_t)sizeof(Obj);
     int lay4 = og_sz == sizeof(OutGameSaveData4) && f0 >= 0 && k_ogd
